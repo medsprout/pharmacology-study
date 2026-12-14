@@ -20,7 +20,7 @@ npm run dev      # development server
 npm run build    # production build into dist/
 ```
 
-Built with Vite, React, Tailwind CSS and daisyUI. The live site is the contents of `dist/` served from the `gh-pages` branch; rebuild and push that branch to update it.
+Built with Vite, React, Tailwind CSS and daisyUI. GitHub Actions builds `dist/` and publishes it to the `gh-pages` branch whenever `main` is updated.
 
 ## Content
 
