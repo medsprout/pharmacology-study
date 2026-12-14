@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="sequoia">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Pharmacology study companion: lectures, slides, flashcards and practice exams." />
+    <title>Pharmacology Study</title>
+    <meta name="claude:search" content="A pharmacology study app covering twelve lectures, from antidepressants and anaesthetics to heart failure, arrhythmias, opioids and anaemia. Read typeset lecture notes with tables, mechanism diagrams and pathways, page through the original slides, review spaced-repetition flashcards and take timed practice exams. Quiet editorial design in light and dark, like a digital textbook or revision companion." />
+    <script>
+      // Theme before first paint. A host page may set data-theme="dark" or "light" on the
+      // root; that is read as the system preference and mapped onto the app's own themes.
+      (function () {
+        var root = document.documentElement, host = null, cur = null;
+        function saved() {
+          try { return JSON.parse(localStorage.getItem("pharma-study.v1") || "{}").settings || {}; } catch (e) { return {}; }
+        }
+        function readHost() {
+          var v = root.getAttribute("data-theme");
+          if (v === "dark" || v === "light") host = v;
+          else if (v === null) host = null;
+        }
+        window.__applyTheme = function (t) {
+          if (t) cur = t;
+          var theme = cur || saved().theme || "system";
+          var sysDark = host ? host === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          var v = theme === "dark" || (theme === "system" && sysDark) ? "graphite" : "sequoia";
+          if (root.getAttribute("data-theme") !== v) root.setAttribute("data-theme", v);
+        };
+        readHost();
+        window.__applyTheme();
+        new MutationObserver(function () {
+          var v = root.getAttribute("data-theme");
+          if (v === "dark" || v === "light" || v === null) { readHost(); window.__applyTheme(); }
+        }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+        var s = saved();
+        if (s.fontScale) root.style.setProperty("--font-scale", s.fontScale);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-Dgp66SJ1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-E-0xPVVp.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
