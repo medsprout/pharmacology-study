@@ -63,6 +63,35 @@ function SectionNav({ lecture, active, visited, onJump, className = "" }) {
   );
 }
 
+
+function ArabicExplanation({ explanation }) {
+  const [open, setOpen] = useState(false);
+  if (!explanation?.length) return null;
+  return (
+    <div className="measure mt-6 overflow-hidden rounded-2xl border border-base-content/10 bg-base-200/65">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-right"
+      >
+        <span className="flex items-center gap-2 text-sm font-semibold">
+          <span className="grid size-7 place-items-center rounded-full bg-primary/10 text-primary" aria-hidden="true">ع</span>
+          الشرح بالعربي
+        </span>
+        <span className="text-xs text-muted">{open ? "إخفاء الشرح" : "اضغط لعرض الشرح"}</span>
+      </button>
+      {open && (
+        <div dir="rtl" lang="ar" className="border-t border-base-content/10 px-4 py-4 text-right text-[0.98rem] leading-[1.95]">
+          {explanation.map((paragraph, index) => (
+            <p key={index} className={index ? "mt-3" : ""}>{paragraph}</p>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Notes({ lecture, onSlide }) {
   const { state, markSection } = useStore();
   const [params, setParams] = useSearchParams();
@@ -159,6 +188,7 @@ function Notes({ lecture, onSlide }) {
                 </h2>
               </header>
               <Blocks blocks={s.blocks} section={s} />
+              <ArabicExplanation explanation={s.arabic} />
             </section>
           ))}
 
