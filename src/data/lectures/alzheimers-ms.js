@@ -13,7 +13,6 @@ export default {
       id: "ad-overview",
       title: "Alzheimer's disease: clinical overview",
       slide: 3,
-      arabic: ["مرض Alzheimer يسبب تدهوراً تدريجياً في الذاكرة العرضية (Episodic memory) والقدرة على أداء النشاطات اليومية، وغالباً تبدأ المشكلة بصعوبة تعلم معلومات جديدة وتذكر الأحداث القريبة. الفرق المهم أن Mild Cognitive Impairment لا يعني تلقائياً وجود dementia؛ في الخرف تتأثر الاستقلالية والوظائف اليومية.","قبل تثبيت التشخيص يجب البحث عن أسباب قابلة للعلاج أو حالات تشبهه مثل Delirium والاكتئاب واضطرابات الأدوية. التصوير MRI ومؤشرات Amyloid تُستخدم عندما تكون هناك حاجة سريرية، والعلاج المضاد للأميلويد يتطلب تأكيد وجود amyloid وتقييماً اختصاصياً."],
       blocks: [
         {
           type: "list",
@@ -36,7 +35,6 @@ export default {
       id: "ad-pathology",
       title: "Pathology and neurotransmitters",
       slide: 4,
-      arabic: ["توجد علامتان مرضيتان أساسيتان: Amyloid-β plaques تتجمع خارج الخلايا العصبية، بينما Hyperphosphorylated tau يتجمع داخلها على شكل neurofibrillary tangles ويعطل microtubules والنقل المحوري. مع تقدم المرض تفقد مناطق مثل Hippocampus والقشرة الترابطية المشابك والخلايا العصبية.","فقدان Basal forebrain cholinergic neurons يقلل Acetylcholine، وهذا يفسر استخدام AChE inhibitors لزيادة بقاء ACh. أما Glutamate فينشط مستقبل NMDA؛ وفرط تنشيطه قد يسبب دخول Ca²⁺ بشكل مؤذٍ، وهو الهدف الذي يعدله Memantine. تذكّر أن NMDA مستقبل للغلوتاميت وليس ناقلاً عصبياً مستقلاً."],
       blocks: [
         {
           type: "list",
@@ -68,7 +66,6 @@ export default {
       id: "ad-targets",
       title: "Treatment targets",
       slide: 6,
-      arabic: ["العلاجات هنا لا تعمل كلها بالطريقة نفسها: Donepezil وRivastigmine وGalantamine ترفع توفر ACh وتُحسن الأعراض بشكل متواضع؛ Memantine يعدل نشاط NMDA لتقليل التنبيه السمي؛ أما Lecanemab وDonanemab فيستهدفان Amyloid وقد يبطئان التدهور لدى مرضى مختارين في المراحل المبكرة.","فرّق بين Symptomatic treatment الذي يحسن الأعراض دون إيقاف المرض، وDisease-modifying treatment الذي يستهدف مسار المرض وقد يبطئ التدهور لكنه لا يعيد الذاكرة المفقودة ولا يمثل علاجاً شافياً."],
       blocks: [
         {
           type: "table",
@@ -85,7 +82,6 @@ export default {
       id: "ache",
       title: "Acetylcholinesterase inhibitors",
       slide: 7,
-      arabic: ["إنزيم Acetylcholinesterase يكسر ACh داخل Synaptic cleft. تثبيطه يجعل ACh يبقى مدة أطول وينبه المستقبلات المتبقية، لذلك يكون التحسن المعرفي عادة محدوداً وليس استعادة كاملة للوظيفة.","Donepezil مثبط عكوس لـ AChE ويؤخذ غالباً مرة يومياً؛ Rivastigmine يثبط AChE وButyrylcholinesterase ويتوفر كلاصقة؛ Galantamine يثبط AChE وله تأثير تعديلي على nicotinic receptors. لأن زيادة ACh تؤثر أيضاً على الجهاز المحيطي قد تحدث غثياناً وإسهالاً ونقص وزن وبطء قلب أو إغماء؛ راقب النبض والتداخل مع أدوية إبطاء القلب."],
       blocks: [
         {
           type: "flow",
@@ -138,7 +134,6 @@ export default {
       id: "memantine",
       title: "Memantine and the NMDA receptor",
       slide: 10,
-      arabic: ["مستقبل NMDA قناة أيونية للـ Glutamate. في الحالة الطبيعية يرتبط glutamate وglycine وتسمح إزالة Mg²⁺ block بدخول Ca²⁺ الضروري للـ synaptic plasticity والذاكرة. استمرار فتح القناة بصورة مفرطة يؤدي إلى Ca²⁺ overload وإجهاد وأذية عصبية.","Memantine هو low-affinity uncompetitive open-channel blocker؛ يدخل القناة المفتوحة ويقلل النشاط المرضي المفرط مع حفاظ نسبي على الإشارات الطبيعية القصيرة. فائدته العرضية تكون عادة في Alzheimer المتوسط إلى الشديد، منفرداً أو مضافاً إلى AChE inhibitor بحسب المرحلة والتحمل."],
       blocks: [
         {
           type: "list",
@@ -171,7 +166,6 @@ export default {
       id: "anti-amyloid",
       title: "Anti-amyloid monoclonal antibodies",
       slide: 12,
-      arabic: ["Lecanemab يرتبط بتجمعات Amyloid-β الذائبة ومنها protofibrils، بينما Donanemab يستهدف amyloid المعدل الموجود في اللويحات. ارتباط الجسم المضاد بالأميلويد يساعد على إزالته من الدماغ؛ النتيجة المتوقعة إبطاء معدل التدهور لا استرجاع الذاكرة.","الاستخدام يقتصر على مرضى مختارين لديهم amyloid مؤكد وMCI بسبب Alzheimer أو mild Alzheimer dementia، مع متابعة اختصاصية وتصوير MRI. الخطر الأهم هو ARIA: النوع E يعني oedema والوذمة، والنوع H يعني microhaemorrhages/نزفاً دقيقاً؛ لذلك تُناقش مخاطر APOE ε4 ومضادات التخثر وتُجرى متابعة MRI."],
       blocks: [
         {
           type: "list",
@@ -216,7 +210,6 @@ export default {
       id: "ms-definition",
       title: "Multiple sclerosis: definition and pathophysiology",
       slide: 16,
-      arabic: ["Multiple sclerosis مرض التهابي مناعي مزمن يصيب CNS؛ يهاجم الجهاز المناعي Myelin والخلايا المنتجة له Oligodendrocytes في الدماغ والحبل الشوكي والعصب البصري. إزالة الميالين تبطئ انتقال جهد الفعل أو توقفه، وقد تؤدي الهجمات المتكررة إلى أذية المحور العصبي وتراكم العجز.","الأعراض تعتمد على مكان اللويحات: التهاب العصب البصري قد يسبب ألماً مع حركة العين وضعف الرؤية، وإصابة المسارات الحسية تسبب خدر وتنميل، وإصابة المسارات الحركية تسبب ضعفاً وتشنجاً، كما قد تظهر مشاكل توازن ومثانة. تباعد الهجمات ومواقعها المختلفة يساعد على فهم طبيعة المرض."],
       blocks: [
         {
           type: "list",
@@ -258,7 +251,6 @@ export default {
       id: "ms-treatment",
       title: "MS treatment",
       slide: 19,
-      arabic: ["علاج MS له ثلاثة أهداف مختلفة: علاج الهجمة الحالية، تقليل الهجمات والآفات المستقبلية باستخدام Disease-modifying therapies (DMTs)، والسيطرة على الأعراض مثل التشنج والألم ومشاكل المثانة. لا تخلط بين الستيرويد وDMT: Methylprednisolone يعالج relapse الحاد ولا يمنع وحده نشاط المرض المستقبلي.","تختلف أدوية DMT في آلياتها ومخاطرها؛ Interferon-β وGlatiramer من الخيارات المناعية، Fingolimod يؤثر في خروج اللمفاويات من العقد اللمفاوية، وOcrelizumab يستهدف CD20 على خلايا B. اختيار الدواء يحتاج موازنة فعالية المرض مع العدوى ومراقبة الدم والكبد والقلب أو مخاطر أخرى حسب الدواء."],
       blocks: [
         {
           type: "p",
