@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Check, FileText, Images, Layers, ListC
 import { allFlashcards, allMcqs, categories, lectureById, lectures } from "../data/index.js";
 import { lectureProgress, useStore } from "../lib/store.jsx";
 import Blocks, { Numbering } from "../components/Blocks.jsx";
+import { ArabicPanel, useArabic } from "../components/Arabic.jsx";
 import { numberLecture } from "../components/content/select.js";
 import Flashcards from "../components/Flashcards.jsx";
 import Quiz from "../components/Quiz.jsx";
@@ -64,7 +65,11 @@ function SectionNav({ lecture, active, visited, onJump, className = "" }) {
 }
 
 function Notes({ lecture, onSlide }) {
-  const { state, markSection } = useStore();
+  const { state, markSection, setSetting } = useStore();
+  const arabic = useArabic(lecture.id);
+  const showAll = Boolean(state.settings.showArabic);
+  const [arOpen, setArOpen] = useState({});
+  const arIsOpen = (id) => arOpen[id] ?? showAll;
   const [params, setParams] = useSearchParams();
   const [active, setActive] = useState(lecture.sections[0].id);
   const [toc, setToc] = useState(false);
@@ -136,6 +141,23 @@ function Notes({ lecture, onSlide }) {
     <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_14rem]">
       <Numbering.Provider value={numbers}>
         <article className="reader min-w-0">
+          {arabic && (
+            <div className="measure mb-10 flex items-center justify-between gap-4 border-y border-base-content/10 py-2.5" lang="ar" dir="rtl">
+              <p className="text-[0.92rem] text-muted">شرح عربي لكل قسم، والمصطلحات بالإنجليزية.</p>
+              <label className="flex shrink-0 cursor-pointer items-center gap-2 text-[0.88rem] font-medium">
+                إظهار الكل
+                <input
+                  type="checkbox"
+                  className="toggle toggle-sm toggle-primary"
+                  checked={showAll}
+                  onChange={(e) => {
+                    setArOpen({});
+                    setSetting("showArabic", e.target.checked);
+                  }}
+                />
+              </label>
+            </div>
+          )}
           {lecture.sections.map((s, i) => (
             <section
               key={s.id}
@@ -159,6 +181,7 @@ function Notes({ lecture, onSlide }) {
                 </h2>
               </header>
               <Blocks blocks={s.blocks} section={s} />
+              <ArabicPanel entry={arabic?.[s.id]} id={s.id} open={arIsOpen(s.id)} onToggle={() => setArOpen((o) => ({ ...o, [s.id]: !arIsOpen(s.id) }))} />
             </section>
           ))}
 

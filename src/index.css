@@ -86,6 +86,7 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter",
     "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --font-serif: "New York", "Iowan Old Style", "Charter", "Georgia", serif;
+  --font-arabic: system-ui, "SF Arabic", "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif;
   --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -271,6 +272,157 @@ body {
 }
 [data-theme="graphite"] .segmented .seg-thumb {
   background: #48484c;
+}
+
+/* ---------- Arabic explanation ----------
+   Set apart from the English by a rule on the reading side (right), not a box.
+   English terms inside the Arabic are isolated LTR runs in the Latin face. */
+.ar-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+  font-family: var(--font-arabic);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: start;
+  transition: color 0.15s;
+}
+.ar-toggle:hover,
+.ar-toggle[aria-expanded="true"] {
+  color: var(--color-primary);
+}
+.ar-toggle-mark {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--color-primary);
+  border: 1px solid color-mix(in oklab, var(--color-primary) 45%, transparent);
+}
+.ar {
+  margin-top: 1.1rem;
+  padding-inline-start: 1.15rem;
+  border-inline-start: 2px solid color-mix(in oklab, var(--color-primary) 40%, transparent);
+  font-family: var(--font-arabic);
+  font-size: 1.08rem;
+  line-height: 1.95;
+}
+.ar p + p,
+.ar p + .ar-list,
+.ar .ar-list + p,
+.ar p + .ar-steps,
+.ar .ar-steps + p {
+  margin-top: 0.7em;
+}
+.ar strong {
+  font-weight: 700;
+}
+.ar-h {
+  margin-top: 1.3em;
+  margin-bottom: 0.25em;
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+.ar-list > li,
+.ar-steps > li {
+  position: relative;
+  padding-inline-start: 1.1rem;
+}
+.ar-list > li + li,
+.ar-steps > li + li {
+  margin-top: 0.3em;
+}
+.ar-list > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.1rem;
+  top: 0.95em;
+  width: 0.4rem;
+  height: 1px;
+  background: color-mix(in oklab, var(--color-base-content) 45%, transparent);
+}
+.ar-steps {
+  counter-reset: s;
+}
+.ar-steps > li {
+  counter-increment: s;
+  padding-inline-start: 1.7rem;
+}
+.ar-steps > li::before {
+  content: counter(s, arabic-indic);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.3em;
+  width: 1.25rem;
+  height: 1.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 30%, transparent);
+  font-size: 0.72rem;
+  line-height: 1;
+}
+.ar-term {
+  font-family: var(--font-sans);
+  font-size: 0.9em;
+  font-weight: 560;
+  color: color-mix(in oklab, var(--color-base-content) 88%, var(--color-primary));
+  unicode-bidi: isolate;
+}
+.ar-notes {
+  margin-top: 1.3rem;
+  display: grid;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+}
+@media (min-width: 640px) {
+  .ar-notes {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.75rem;
+  }
+}
+.ar-note-h {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.ar-notes .ar-list,
+.ar-extra .ar-list,
+.ar-review .ar-list {
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+.ar-extra,
+.ar-review {
+  margin-top: 1.1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.6rem;
+}
+.ar-extra {
+  background: color-mix(in oklab, var(--color-info) 6%, transparent);
+  color: color-mix(in oklab, var(--color-base-content) 85%, transparent);
+}
+.ar-extra .ar-note-h {
+  color: var(--color-info);
+}
+.ar-review {
+  background: color-mix(in oklab, var(--color-warning) 8%, transparent);
+}
+.ar-review .ar-note-h {
+  color: var(--color-warning);
 }
 
 /* Glossary terms: a dotted underline says "hover or tap me" without a coloured pill. */
