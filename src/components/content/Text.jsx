@@ -1,4 +1,4 @@
-import { CircleAlert, Info, TriangleAlert } from "lucide-react";
+import { CircleAlert, Info, Lightbulb, TriangleAlert } from "lucide-react";
 import { Inline } from "../ui.jsx";
 import { leadingLabel, splitTop } from "./select.js";
 
@@ -97,9 +97,12 @@ export function Definition({ b }) {
 /** Exam points and key concepts: a marginal note, label on the left, set apart by rules. */
 export function KeyPoint({ b }) {
   return (
-    <aside className="grid gap-x-6 gap-y-1 border-y hairline py-3.5 sm:grid-cols-[8.5rem_1fr]" aria-label={b.title}>
-      <p className="kicker pt-1 !text-primary">{b.title}</p>
-      <p className="text-[1.02rem] leading-relaxed">
+    <aside className="keyconcept" aria-label={b.title}>
+      <p className="flex items-center gap-1.5 text-[0.74rem] font-semibold tracking-[0.06em] text-primary uppercase">
+        <Lightbulb size={14} strokeWidth={2.2} aria-hidden="true" />
+        {b.title}
+      </p>
+      <p className="mt-1 text-[1.04rem] leading-relaxed">
         <Inline text={b.text} />
       </p>
     </aside>

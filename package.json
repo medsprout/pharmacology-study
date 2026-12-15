@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "daisyui": "^5.8.3",
     "lucide-react": "^1.91.0",

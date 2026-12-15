@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BookOpen, Check, FileText, Images, Layers, ListChecks, ListTree, X } from "lucide-react";
-import { allFlashcards, allMcqs, categories, lectureById, lectures } from "../data/index.js";
+import { ArrowLeft, ArrowRight, BookOpen, Check, Clock, FileText, Images, Languages, Layers, ListChecks, ListTree, X } from "lucide-react";
 import { lectureProgress, useStore } from "../lib/store.jsx";
 import Blocks, { Numbering } from "../components/Blocks.jsx";
 import { ArabicPanel, useArabic } from "../components/Arabic.jsx";
 import { numberLecture } from "../components/content/select.js";
+import QuickRecall from "../components/QuickRecall.jsx";
+import { recallBySection } from "../lib/recall.js";
+import { allFlashcards, allMcqs, blockText, categories, lectureById, lectures, stripMarkup } from "../data/index.js";
 import Flashcards from "../components/Flashcards.jsx";
 import Quiz from "../components/Quiz.jsx";
 import SlideViewer from "../components/SlideViewer.jsx";
@@ -33,6 +35,8 @@ function ReadingProgress() {
     </div>
   );
 }
+
+const minutes = (s) => Math.max(1, Math.round(stripMarkup(s.blocks.map(blockText).join(" ")).split(/\s+/).length / 200));
 
 function SectionNav({ lecture, active, visited, onJump, className = "" }) {
   return (
@@ -136,26 +140,36 @@ function Notes({ lecture, onSlide }) {
   const prev = lectures[idx - 1];
   const next = lectures[idx + 1];
   const numbers = useMemo(() => numberLecture(lecture), [lecture]);
+  const recall = useMemo(() => recallBySection(lecture, allFlashcards.filter((c) => c.lectureId === lecture.id)), [lecture]);
+  const activeIdx = lecture.sections.findIndex((s) => s.id === active);
 
   return (
     <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_14rem]">
       <Numbering.Provider value={numbers}>
         <article className="reader min-w-0">
           {arabic && (
-            <div className="measure mb-10 flex items-center justify-between gap-4 border-y border-base-content/10 py-2.5" lang="ar" dir="rtl">
-              <p className="text-[0.92rem] text-muted">شرح عربي لكل قسم، والمصطلحات بالإنجليزية.</p>
-              <label className="flex shrink-0 cursor-pointer items-center gap-2 text-[0.88rem] font-medium">
-                إظهار الكل
-                <input
-                  type="checkbox"
-                  className="toggle toggle-sm toggle-primary"
-                  checked={showAll}
-                  onChange={(e) => {
-                    setArOpen({});
-                    setSetting("showArabic", e.target.checked);
-                  }}
-                />
-              </label>
+            <div className="measure mb-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <p className="flex items-center gap-2 text-[0.86rem] text-muted">
+                <Languages size={15} aria-hidden="true" />
+                <span>
+                  Reading mode <span className="text-faint">·</span>{" "}
+                  <span lang="ar" dir="rtl" className="font-arabic">
+                    الشرح العربي متاح لكل قسم
+                  </span>
+                </span>
+              </p>
+              <Segmented
+                label="Reading mode"
+                value={showAll ? "both" : "en"}
+                onChange={(v) => {
+                  setArOpen({});
+                  setSetting("showArabic", v === "both");
+                }}
+                options={[
+                  { value: "en", label: "English" },
+                  { value: "both", label: "English + عربي" },
+                ]}
+              />
             </div>
           )}
           {lecture.sections.map((s, i) => (
@@ -164,12 +178,23 @@ function Notes({ lecture, onSlide }) {
               id={s.id}
               data-section={s.id}
               ref={(el) => (refs.current[s.id] = el)}
-              className={`scroll-mt-24 ${i ? "mt-14 border-t border-base-content/10 pt-10" : ""}`}
+              className={`lsec scroll-mt-24 ${i ? "mt-20" : ""}`}
               aria-labelledby={`h-${s.id}`}
             >
-              <header className="measure mb-6">
+              <header className="lsec-h measure mb-7">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="kicker tabular-nums">Section {String(i + 1).padStart(2, "0")}</p>
+                  <p className="flex items-center gap-2.5">
+                    <span className="lsec-n tabular-nums" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="kicker">
+                      <span className="sr-only">Section {i + 1} · </span>
+                      {i + 1} of {lecture.sections.length}
+                    </span>
+                    <span className="flex items-center gap-1 text-[0.75rem] text-faint">
+                      <Clock size={12} aria-hidden="true" /> {minutes(s)} min
+                    </span>
+                  </p>
                   {lecture.slides && s.slide && (
                     <button type="button" onClick={() => onSlide(s.slide)} className="inline-flex items-center gap-1 text-[0.78rem] text-muted transition-colors hover:text-primary">
                       <Images size={13} aria-hidden="true" /> Slide {s.slide}
@@ -182,6 +207,7 @@ function Notes({ lecture, onSlide }) {
               </header>
               <Blocks blocks={s.blocks} section={s} />
               <ArabicPanel entry={arabic?.[s.id]} id={s.id} open={arIsOpen(s.id)} onToggle={() => setArOpen((o) => ({ ...o, [s.id]: !arIsOpen(s.id) }))} />
+              <QuickRecall cards={recall[s.id]} />
             </section>
           ))}
 
@@ -243,7 +269,17 @@ function Notes({ lecture, onSlide }) {
         className="glass shadow-float fixed right-4 bottom-[5.6rem] z-30 flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium xl:hidden"
         aria-label="Open contents"
       >
-        <ListTree size={17} /> Contents
+        <span className="relative grid size-[1.35rem] place-items-center" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="absolute inset-0 -rotate-90">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeOpacity=".15" strokeWidth="2.5" />
+            <circle cx="12" cy="12" r="10" fill="none" stroke="var(--color-primary)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={`${(pct / 100) * 62.83} 62.83`} />
+          </svg>
+          <ListTree size={11} />
+        </span>
+        <span className="tabular-nums">
+          {String(activeIdx + 1).padStart(2, "0")}
+          <span className="text-faint"> / {String(lecture.sections.length).padStart(2, "0")}</span>
+        </span>
       </button>
       {toc && (
         <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Contents">
