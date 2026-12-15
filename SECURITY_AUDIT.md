@@ -111,13 +111,15 @@ policy gives rights holders a route to ask for removal.
   `'unsafe-inline'` because Radix's scroll lock and Motion write styles at runtime. This is a known,
   lower-risk trade-off, since script injection remains blocked.
 - **Referrer-Policy:** `strict-origin-when-cross-origin` via `<meta name="referrer">`.
-- **Not possible on GitHub Pages:** HSTS, `X-Frame-Options` / `frame-ancestors`,
+- **HSTS:** already sent by GitHub Pages for `*.github.io` (`Strict-Transport-Security: max-age=31556952`,
+  checked with `curl -I` against the live site).
+- **Not possible on GitHub Pages:** `X-Frame-Options` / `frame-ancestors`,
   `X-Content-Type-Options`, `Permissions-Policy`, COOP and CORP need real response headers. They
   are ready in `public/_headers` for Cloudflare Pages or Netlify. Until then the site can be
   framed. The impact is low (no credentials, payments or one-click destructive actions: Reset asks
   for confirmation), but it is open.
-- **HTTPS:** GitHub Pages serves HTTPS and redirects HTTP. HSTS preload needs a custom domain and
-  a host that sends the header.
+- **HTTPS:** GitHub Pages serves HTTPS and redirects HTTP. HSTS preload for a future custom domain
+  needs a host that sends `includeSubDomains; preload` (in `public/_headers`).
 - **Cookies and CORS:** the app sets no cookies and calls no APIs, so these don't apply yet.
 
 ## 3. Other changes made during the audit
@@ -158,6 +160,7 @@ and IBM Plex Sans Arabic (SIL OFL 1.1), self-hosted.
 | Hostile backup restore | Real Restore file input with `__proto__`/`constructor` pollution, a script tag in the name, unknown IDs, `javascript:` kinds, a CSS-injection `fontScale`, out-of-range goals, a timestamp of 1e30, an invalid date | No prototype pollution; every invalid value dropped or reset; the name stays inert text; the app keeps running |
 | Progress preserved by the sanitiser | Snapshot of real stored progress, reload, field-by-field diff | 0 differences (10 lectures, 28 sections, answers, cards, days, goals) |
 | CSP compatibility | Production build in `vite preview` with a `securitypolicyviolation` listener across 21 routes, the slide viewer, the Arabic panel, the profile menu, fonts and slide images | 0 violations; everything renders |
+| Live headers | `curl -I` against the deployed site | HSTS present (GitHub default); no X-Frame-Options or header CSP (the CSP is delivered by meta) |
 | Premium gate (UI) | Temporarily locked one lecture (previous session) | Lock screen shown; reverted. A UI check only (H2) |
 | Payment states | Plans page and Premium dialog | No card fields, no price, no success state without provider confirmation |
 
@@ -170,7 +173,7 @@ clicked in the test browser), and anything server-side, because there is no serv
 2. **H2 is open by design.** Content can be copied from the bundle and the public repository. Legal
    notices deter but don't prevent it. Premium cannot be sold safely on this architecture.
 3. **M1** is a legal exposure, not a code defect, and needs the lecturers' permission.
-4. Without real headers the site can be framed, and HSTS is not under our control.
+4. Without real headers the site can be framed. HSTS comes from GitHub's default, not our own setting.
 5. `style-src 'unsafe-inline'` remains, as explained in M3.
 6. `localStorage` is readable by any script that runs on the origin and by browser extensions.
    The CSP blocks injected scripts; extensions are outside the site's control.
