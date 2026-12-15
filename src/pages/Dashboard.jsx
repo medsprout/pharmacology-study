@@ -62,9 +62,9 @@ function ContinueCard({ state }) {
           <ul className="mt-1.5 space-y-1">
             {next.map((s, k) => (
               <li key={s.id}>
-                <Link to={`/lecture/${current.id}?s=${s.id}`} className="flex items-center gap-2 text-[0.88rem] font-medium text-base-content/80 hover:text-base-content">
-                  <span className="text-[0.75rem] tabular-nums opacity-60">{String(i + k + 2).padStart(2, "0")}</span>
-                  <span className="truncate">{s.title}</span>
+                <Link to={`/lecture/${current.id}?s=${s.id}`} className="flex min-w-0 items-center gap-2 text-[0.88rem] font-medium text-base-content/80 hover:text-base-content">
+                  <span className="shrink-0 text-[0.75rem] tabular-nums opacity-60">{String(i + k + 2).padStart(2, "0")}</span>
+                  <span className="min-w-0 truncate">{s.title}</span>
                 </Link>
               </li>
             ))}

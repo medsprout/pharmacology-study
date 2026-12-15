@@ -1334,6 +1334,16 @@ html.bars-hidden .toc-fab {
   bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
+/* Grid and flex children default to min-width: auto, so one long unbreakable line (a lecture
+   title, a section name) sets the track's minimum and pushes the whole page wider than a phone.
+   Letting grid items shrink is the same as declaring minmax(0, 1fr) columns everywhere; text
+   inside still wraps or truncates as each component specifies. */
+@layer base {
+  .grid > * {
+    min-width: 0;
+  }
+}
+
 @layer components {
 /* ---------- App chrome ----------
    The reference's signature: an ink frame holding a light, rounded canvas.
