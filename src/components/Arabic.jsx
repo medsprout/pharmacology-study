@@ -640,7 +640,7 @@ export function ArabicPanel({ entry, id, open, onToggle }) {
   const units = parse(entry.body);
   const bits = summary(entry, units);
   return (
-    <div className={`ar-shell measure ${open ? "is-open" : ""}`}>
+    <div className={`ar-shell ${open ? "is-open" : ""}`}>
       <button type="button" className="ar-toggle" aria-expanded={open} aria-controls={panel} onClick={onToggle} lang="ar" dir="rtl">
         <span className="ar-toggle-mark" aria-hidden="true">
           ع
