@@ -18,6 +18,7 @@ import {
 import { categories, lectureById } from "../data/index.js";
 import { subjectProgress, useStore } from "../lib/store.jsx";
 import Spotlight from "./Spotlight.jsx";
+import { COPYRIGHT, LEGAL_DOCS } from "../data/legal.js";
 import { CategoryIcon, TONE } from "./ui.jsx";
 import { Tip } from "./ui/tip.jsx";
 
@@ -51,6 +52,7 @@ const PAGES = {
   profile: "Profile",
   plans: "Plans",
   admin: "Content admin",
+  legal: "Legal",
 };
 const TAB_LABEL = { notes: "Notes", slides: "Slides", cards: "Flashcards", quiz: "Quiz" };
 
@@ -251,6 +253,25 @@ function ProfileButtonStatic({ name, year }) {
   );
 }
 
+function SiteFooter() {
+  return (
+    <footer className="mx-auto flex w-full max-w-[80rem] flex-col gap-2 border-t border-base-content/8 px-4 pt-5 pb-32 text-[0.78rem] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 lg:pb-8">
+      <p>{COPYRIGHT}</p>
+      <nav aria-label="Legal">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1">
+          {LEGAL_DOCS.map((d) => (
+            <li key={d.id}>
+              <Link to={`/legal/${d.id}`} className="hover:text-base-content">
+                {d.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </footer>
+  );
+}
+
 function MobileTabs() {
   const { pathname } = useLocation();
   return (
@@ -361,9 +382,10 @@ export default function Shell({ children }) {
           </header>
 
           <div className="canvas lg:mr-3">
-            <main id="main" className="mx-auto w-full max-w-[80rem] px-4 pt-6 pb-32 sm:px-6 lg:px-8 lg:pt-8 lg:pb-14">
+            <main id="main" className="mx-auto w-full max-w-[80rem] px-4 pt-6 pb-10 sm:px-6 lg:px-8 lg:pt-8">
               {children}
             </main>
+            <SiteFooter />
           </div>
         </div>
 

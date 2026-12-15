@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { allFlashcards, allMcqs, lectureById, lectures } from "../data/index.js";
+import { sanitizeState } from "./sanitize.js";
 
 const KEY = "pharma-study.v1";
 const DAY = 86_400_000;
@@ -14,21 +15,14 @@ const empty = {
   days: [], // ISO dates with activity
   log: {}, // ISO date -> { sections, answered, correct, reviews } (recorded from this version on)
   plan: { examDate: "", items: [] }, // study planner: items { id, lectureId, kind, date, done }
-  settings: { theme: "system", fontScale: 1, sidebarCollapsed: false, year: "", goals: { sections: 3, questions: 10, cards: 20 } },
+  settings: { theme: "system", fontScale: 1, readerScale: 1, sidebarCollapsed: false, showArabic: false, year: "", name: "", goals: { sections: 3, questions: 10, cards: 20 } },
 };
 
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return empty;
-    const data = JSON.parse(raw);
-    return {
-      ...empty,
-      ...data,
-      log: data.log || {},
-      plan: { ...empty.plan, ...data.plan },
-      settings: { ...empty.settings, ...data.settings, goals: { ...empty.settings.goals, ...data.settings?.goals } },
-    };
+    return sanitizeState(JSON.parse(raw), empty);
   } catch {
     return empty;
   }
@@ -118,13 +112,7 @@ export function StoreProvider({ children }) {
 
   // Replace everything with an exported backup (validated by the caller).
   const importData = useCallback((data) => {
-    setState(() => ({
-      ...empty,
-      ...data,
-      log: data.log || {},
-      plan: { ...empty.plan, ...data.plan },
-      settings: { ...empty.settings, ...data.settings, goals: { ...empty.settings.goals, ...data.settings?.goals } },
-    }));
+    setState(() => sanitizeState(data, empty));
   }, []);
 
   const value = useMemo(

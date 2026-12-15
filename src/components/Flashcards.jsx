@@ -40,9 +40,9 @@ export default function Flashcards({ cards: initial, emptyText = "No cards here.
 
   useEffect(() => {
     const onKey = (e) => {
-      if (finished || e.target.closest("input,textarea,select,[contenteditable]")) return;
+      if (finished || e.target.closest?.("input,textarea,select,[contenteditable]")) return;
       if (e.key === " " || e.key === "Enter") {
-        if (e.target.closest("button,a")) return; // native activation handles it
+        if (e.target.closest?.("button,a")) return; // native activation handles it
         e.preventDefault();
         setFlipped((f) => !f);
       } else if (flipped && ["1", "2", "3"].includes(e.key)) rate(+e.key - 1);

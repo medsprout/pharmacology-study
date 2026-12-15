@@ -5,16 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/licenses.mjs && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "licenses": "node scripts/licenses.mjs",
+    "audit": "npm audit --omit=dev && node scripts/licenses.mjs && node scripts/scan-secrets.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
-    "@tailwindcss/vite": "^4.3.5",
     "clsx": "^2.1.1",
-    "daisyui": "^5.8.3",
     "lucide-react": "^1.91.0",
     "motion": "^15.0.2",
     "radix-ui": "^1.8.4",
@@ -23,14 +23,16 @@
     "react-is": "^19.3.1",
     "react-router-dom": "^7.18.7",
     "recharts": "^3.11.3",
-    "tailwind-merge": "^3.7.3",
-    "tailwindcss": "^4.3.5"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "daisyui": "^5.8.3",
     "oxlint": "^1.97.0",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.4.3"
   }
 }

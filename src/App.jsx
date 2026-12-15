@@ -34,6 +34,7 @@ if (typeof window !== "undefined") {
 }
 const ProgressPage = lazy(() => import("./pages/ProgressPage.jsx"));
 const Admin = lazy(() => import("./pages/Admin.jsx"));
+const Legal = lazy(() => import("./pages/Legal.jsx"));
 
 function Loading() {
   return (
@@ -67,6 +68,8 @@ export default function App() {
           <Route path="/profile" element={<Profile />} />
           <Route path="/plans" element={<Plans />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/legal" element={<Navigate to="/legal/terms" replace />} />
+          <Route path="/legal/:doc" element={<Legal />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

@@ -2,12 +2,19 @@
 <html lang="en" data-theme="sequoia">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="noai, noimageai" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)" />
-    <meta name="description" content="Pharmacology study companion: lectures, slides, flashcards and practice exams." />
-    <title>Pharmacology Study</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#101312" />
+    <meta name="application-name" content="MedSprout" />
+    <meta name="apple-mobile-web-app-title" content="MedSprout" />
+    <meta name="copyright" content="© 2026 MedSprout. All rights reserved." />
+    <meta name="description" content="MedSprout Pharmacology: lecture notes, slides, Arabic explanations, flashcards, a question bank and exam practice." />
+    <title>MedSprout · Pharmacology</title>
     <meta name="claude:search" content="A pharmacology study app covering twelve lectures, from antidepressants and anaesthetics to heart failure, arrhythmias, opioids and anaemia. Read typeset lecture notes with tables, mechanism diagrams and pathways, page through the original slides, review spaced-repetition flashcards and take timed practice exams. Quiet editorial design in light and dark, like a digital textbook or revision companion." />
     <script>
       // Theme before first paint. A host page may set data-theme="dark" or "light" on the
@@ -24,7 +31,8 @@
         }
         window.__applyTheme = function (t) {
           if (t) cur = t;
-          var theme = cur || saved().theme || "system";
+          var t2 = cur || saved().theme;
+          var theme = t2 === "light" || t2 === "dark" ? t2 : "system";
           var sysDark = host ? host === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
           var v = theme === "dark" || (theme === "system" && sysDark) ? "graphite" : "sequoia";
           if (root.getAttribute("data-theme") !== v) root.setAttribute("data-theme", v);
@@ -36,7 +44,8 @@
           if (v === "dark" || v === "light" || v === null) { readHost(); window.__applyTheme(); }
         }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
         var s = saved();
-        if (s.fontScale) root.style.setProperty("--font-scale", s.fontScale);
+        var f = Number(s.fontScale);
+        if (f >= 0.9 && f <= 1.2) root.style.setProperty("--font-scale", String(f));
       })();
     </script>
   </head>

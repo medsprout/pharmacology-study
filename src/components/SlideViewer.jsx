@@ -1,7 +1,45 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ImageOff, Maximize2, X } from "lucide-react";
 
-export const slideSrc = (slides, n) => `./slides/${slides.prefix}-${String(n).padStart(2, "0")}.webp`;
+// Every slide ships in three widths, rendered from the lecture PDF at 2880 px:
+//   name-t.webp 320w (thumbnails), name.webp 1280w, name@2x.webp 2560w (Retina / full screen).
+const base = (slides, n) => `./slides/${slides.prefix}-${String(n).padStart(2, "0")}`;
+export const slideSrc = (slides, n) => `${base(slides, n)}.webp`;
+const slideSrcSet = (slides, n) => `${base(slides, n)}-t.webp 320w, ${base(slides, n)}.webp 1280w, ${base(slides, n)}@2x.webp 2560w`;
+
+/** A slide with srcset, a fixed 16:9 box (no layout shift), a loading tint and an error state. */
+function SlideImg({ slides, n, alt, sizes, className = "", loading }) {
+  const [state, setState] = useState("loading");
+  return (
+    <span className={`relative block aspect-[16/9] overflow-hidden bg-white ${className}`}>
+      {state === "loading" && <span className="absolute inset-0 animate-pulse bg-base-content/[0.04]" aria-hidden="true" />}
+      {state === "error" ? (
+        <span className="absolute inset-0 grid place-items-center text-[0.8rem] font-medium text-neutral-500" role="img" aria-label={alt || "Slide could not be loaded"}>
+          <span className="flex flex-col items-center gap-1.5">
+            <ImageOff size={18} aria-hidden="true" />
+            {sizes !== THUMB && "Slide could not be loaded"}
+          </span>
+        </span>
+      ) : (
+        <img
+          src={slideSrc(slides, n)}
+          srcSet={slideSrcSet(slides, n)}
+          sizes={sizes}
+          width={1280}
+          height={720}
+          alt={alt}
+          loading={loading}
+          decoding="async"
+          draggable={false}
+          onLoad={() => setState("ok")}
+          onError={() => setState("error")}
+          className={`absolute inset-0 size-full object-contain transition-opacity duration-300 ${state === "ok" ? "opacity-100" : "opacity-0"}`}
+        />
+      )}
+    </span>
+  );
+}
+const THUMB = "112px";
 
 export default function SlideViewer({ slides, title, page, onPage }) {
   const [full, setFull] = useState(false);
@@ -11,7 +49,7 @@ export default function SlideViewer({ slides, title, page, onPage }) {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.target.closest("input,textarea")) return;
+      if (e.target.closest?.("input,textarea")) return;
       if (e.key === "ArrowRight") go(n + 1);
       else if (e.key === "ArrowLeft") go(n - 1);
       else if (e.key === "Escape") setFull(false);
@@ -20,6 +58,15 @@ export default function SlideViewer({ slides, title, page, onPage }) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  // Warm the next slide using the same srcset choice the visible one used.
+  useEffect(() => {
+    if (n >= slides.count) return;
+    const img = new Image();
+    img.sizes = "(min-width: 1024px) min(64rem, calc(100vw - 19rem)), 100vw";
+    img.srcset = slideSrcSet(slides, n + 1);
+    img.src = slideSrc(slides, n + 1);
+  }, [n, slides]);
+
   useEffect(() => {
     strip.current?.querySelector(`[data-n="${n}"]`)?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
   }, [n]);
@@ -27,7 +74,7 @@ export default function SlideViewer({ slides, title, page, onPage }) {
   return (
     <div className="space-y-3">
       <div className="card-surface relative overflow-hidden !rounded-2xl">
-        <img key={n} src={slideSrc(slides, n)} alt={`${title}, slide ${n} of ${slides.count}`} className="animate-fade aspect-[16/9] w-full bg-white object-contain" />
+        <SlideImg key={n} slides={slides} n={n} alt={`${title}, slide ${n} of ${slides.count}`} sizes="(min-width: 1024px) min(64rem, calc(100vw - 19rem)), 100vw" />
         <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-2.5">
           <button type="button" className="btn btn-circle btn-sm glass border-0 shadow-sm" onClick={() => go(n - 1)} disabled={n === 1} aria-label="Previous slide">
             <ChevronLeft size={18} />
@@ -57,7 +104,7 @@ export default function SlideViewer({ slides, title, page, onPage }) {
             onClick={() => go(k)}
             className={`relative shrink-0 overflow-hidden rounded-lg ring-2 transition-all duration-200 ${k === n ? "ring-primary" : "opacity-70 ring-transparent hover:opacity-100"}`}
           >
-            <img src={slideSrc(slides, k)} alt="" loading="lazy" className="aspect-[16/9] w-28 bg-white object-cover" />
+            <SlideImg slides={slides} n={k} alt="" sizes={THUMB} loading="lazy" className="w-28" />
             <span className="absolute right-1 bottom-1 rounded bg-black/55 px-1 text-[0.6rem] font-semibold text-white">{k}</span>
           </button>
         ))}
@@ -73,7 +120,7 @@ export default function SlideViewer({ slides, title, page, onPage }) {
             </button>
           </div>
           <div className="relative flex flex-1 items-center justify-center p-2 sm:p-6">
-            <img src={slideSrc(slides, n)} alt={`Slide ${n}`} className="max-h-full max-w-full rounded-lg bg-white object-contain" />
+            <SlideImg key={n} slides={slides} n={n} alt={`${title}, slide ${n}`} sizes="100vw" className="max-h-full w-full max-w-[min(100%,calc((100dvh-7rem)*16/9))] rounded-lg" />
             <button type="button" className="btn btn-circle absolute left-3 border-0 bg-white/15 text-white hover:bg-white/25" onClick={() => go(n - 1)} disabled={n === 1} aria-label="Previous slide">
               <ChevronLeft />
             </button>

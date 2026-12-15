@@ -187,7 +187,7 @@ export default function Quiz({ questions: initial, mode = "practice", minutes, t
   useEffect(() => {
     if (done) return;
     const onKey = (e) => {
-      if (e.target.closest("input,textarea,[contenteditable]")) return;
+      if (e.target.closest?.("input,textarea,[contenteditable]")) return;
       const k = e.key.toUpperCase();
       const n = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : "ABCD".indexOf(k);
       if (n >= 0 && q && n < q.options.length) {

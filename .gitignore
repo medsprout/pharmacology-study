@@ -23,3 +23,21 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets, private config and personal data: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+credentials*.json
+service-account*.json
+# Progress backups exported from Profile and settings contain personal study data
+medsprout-progress*.json
+medsprout-backup*.json
+pharma-study-backup*.json
+# Source maps would publish the full source
+*.map

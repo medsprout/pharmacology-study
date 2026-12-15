@@ -23,7 +23,7 @@ function ContinueCard({ state }) {
   const t = TONE[categories[current.category].tone];
   const next = current.sections.slice(i + 1, i + 3);
   return (
-    <section className={`relative h-full overflow-hidden rounded-[1.75rem] p-6 sm:p-7 ${t.tile}`} aria-labelledby="continue">
+    <section className={`relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-6 sm:p-7 ${t.tile}`} aria-labelledby="continue">
       <span className="pointer-events-none absolute -top-16 -right-16 size-56 rounded-full bg-base-100/30" aria-hidden="true" />
       <div className="relative flex items-start gap-5">
         <div className="min-w-0 flex-1">
@@ -46,7 +46,9 @@ function ContinueCard({ state }) {
           <Play size={22} className="translate-x-0.5 fill-current" aria-hidden="true" />
         </Link>
       </div>
-      <div className="relative mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+      {/* Title block on top, progress and "up next" pinned to the bottom, so the card reads evenly at any height. */}
+      <div className="relative mt-auto pt-6">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <span className="inline-flex items-center gap-2 rounded-full bg-base-100 px-3.5 py-1.5 text-[0.82rem] font-semibold text-base-content">
           <BookOpen size={14} aria-hidden="true" /> {pct}% read
         </span>
@@ -55,7 +57,7 @@ function ContinueCard({ state }) {
         </span>
       </div>
       {next.length > 0 && (
-        <div className="relative mt-5 border-t border-base-content/10 pt-4">
+        <div className="mt-5 border-t border-base-content/10 pt-4">
           <p className="text-[0.72rem] font-semibold tracking-wide uppercase opacity-80">Up next</p>
           <ul className="mt-1.5 space-y-1">
             {next.map((s, k) => (
@@ -69,6 +71,7 @@ function ContinueCard({ state }) {
           </ul>
         </div>
       )}
+      </div>
     </section>
   );
 }
