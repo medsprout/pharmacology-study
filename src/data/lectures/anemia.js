@@ -160,6 +160,7 @@ export default {
           title: "Danger: folic acid alone",
           text: "Folic acid alone reverses the haematological abnormality and so **masks B₁₂ deficiency**, which can progress to severe neurological dysfunction.",
         },
+        { type: "diagram", name: "b12-folate" },
         {
           type: "list",
           items: [

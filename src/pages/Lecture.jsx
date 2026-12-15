@@ -33,7 +33,7 @@ function ReadingProgress() {
     };
   }, []);
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[45] h-[3px]" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-x-0 top-[env(safe-area-inset-top)] z-[45] h-[3px]" aria-hidden="true">
       <div className="h-full bg-primary" style={{ width: `${p}%`, transition: "width .12s linear" }} />
     </div>
   );
@@ -349,7 +349,7 @@ function Notes({ lecture, onSlide }) {
       <button
         type="button"
         onClick={() => setToc(true)}
-        className="toc-fab glass shadow-float fixed right-4 bottom-[calc(5.4rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-transform active:scale-95 xl:hidden"
+        className="toc-fab glass shadow-float fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(5.4rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-transform active:scale-95 xl:hidden"
         aria-label="Open contents"
       >
         <span className="relative grid size-[1.35rem] place-items-center" aria-hidden="true">
@@ -377,7 +377,7 @@ function Notes({ lecture, onSlide }) {
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.7 }}
             onDragEnd={(_, i) => (i.offset.y > 90 || i.velocity.y > 500) && setToc(false)}
-            className="glass-strong shadow-float absolute inset-x-2 bottom-2 flex max-h-[75dvh] flex-col overflow-hidden rounded-3xl sm:inset-x-auto sm:right-4 sm:w-96"
+            className="glass-strong shadow-float absolute right-[max(0.5rem,env(safe-area-inset-right))] bottom-[max(0.5rem,env(safe-area-inset-bottom))] left-[max(0.5rem,env(safe-area-inset-left))] flex max-h-[min(75dvh,calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-1.5rem))] flex-col overflow-hidden rounded-3xl sm:left-auto sm:right-[max(1rem,env(safe-area-inset-right))] sm:w-96"
           >
             <div className="shrink-0 touch-none px-3 pt-2" onPointerDown={(e) => drag.start(e)}>
               <span className="mx-auto mb-1.5 block h-1.5 w-9 cursor-grab rounded-full bg-base-content/20" aria-hidden="true" />

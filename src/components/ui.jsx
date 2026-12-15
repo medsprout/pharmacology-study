@@ -206,8 +206,8 @@ export function Modal({ open, onClose, title, children, wide = false, labelledBy
   return (
     <AnimatePresence>
       {open && (
-    <div className="fixed inset-0 z-50 flex items-start justify-center p-3 pt-[10vh] sm:p-6 sm:pt-[12vh]" role="dialog" aria-modal="true" aria-labelledby={labelledBy} aria-label={labelledBy ? undefined : title}>
-      <m.div {...fade} className="absolute inset-0 bg-black/25 backdrop-blur-[3px]" onClick={onClose} aria-hidden="true" />
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain pt-[max(10vh,calc(env(safe-area-inset-top)+0.75rem))] pr-[max(0.75rem,env(safe-area-inset-right))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] sm:pt-[max(12vh,calc(env(safe-area-inset-top)+1.5rem))]" role="dialog" aria-modal="true" aria-labelledby={labelledBy} aria-label={labelledBy ? undefined : title}>
+      <m.div {...fade} className="fixed inset-0 bg-black/25 backdrop-blur-[3px]" onClick={onClose} aria-hidden="true" />
       <m.div {...pop} ref={panel} className={`glass-strong shadow-float relative w-full overflow-hidden rounded-2xl ${wide ? "max-w-2xl" : "max-w-md"}`}>
         {title && (
           <div className="flex items-center justify-between border-b hairline px-5 py-3.5">

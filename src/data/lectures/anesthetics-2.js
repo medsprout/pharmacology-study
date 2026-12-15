@@ -111,6 +111,7 @@ export default {
           title: "Clinical consequence",
           text: "Small pain and temperature fibres are blocked first; motor function is blocked last.",
         },
+        { type: "diagram", name: "fibre-block" },
       ],
     },
     {
@@ -170,6 +171,7 @@ export default {
           title: "Caution",
           text: "Use vasoconstrictor-containing LAs cautiously in areas with **end arteries** (fingers, toes): risk of ischaemia and necrosis.",
         },
+        { type: "diagram", name: "local-anaesthetic" },
       ],
     },
     {

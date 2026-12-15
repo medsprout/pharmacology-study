@@ -104,6 +104,7 @@ export default {
             "**Respiratory depression:** suppress the hypoxic and chemoreceptor response to CO₂; overdose → respiratory depression and death.",
           ],
         },
+        { type: "diagram", name: "gaba-barbiturate" },
         { type: "h", text: "Therapeutic uses" },
         {
           type: "table",

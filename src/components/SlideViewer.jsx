@@ -110,7 +110,7 @@ export default function SlideViewer({ slides, title, page, onPage }) {
         ))}
       </div>
       {full && (
-        <div className="animate-fade fixed inset-0 z-[60] flex flex-col bg-black/90 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Slide viewer">
+        <div className="animate-fade fixed inset-0 z-[60] flex flex-col bg-black/90 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Slide viewer">
           <div className="flex items-center justify-between p-3 text-white">
             <span className="text-sm font-medium tabular-nums">
               {title} · {n} / {slides.count}

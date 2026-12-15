@@ -104,6 +104,7 @@ export default {
             ["IV. Medullary depression", "Profound overdose with severe respiratory and cardiovascular depression; potentially fatal without immediate intervention"],
           ],
         },
+        { type: "diagram", name: "anaesthesia-depth" },
       ],
     },
     {

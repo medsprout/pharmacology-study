@@ -275,7 +275,7 @@ function SiteFooter() {
 function MobileTabs() {
   const { pathname } = useLocation();
   return (
-    <nav className="tabbar fixed inset-x-3 bottom-[calc(0.6rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-[1.75rem] text-frame-content lg:hidden" aria-label="Main">
+    <nav className="tabbar fixed right-[max(0.75rem,env(safe-area-inset-right))] bottom-[calc(0.6rem+env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))] z-40 mx-auto max-w-md rounded-[1.75rem] text-frame-content lg:hidden" aria-label="Main">
       <ul className="grid grid-cols-5 px-1.5 py-1.5">
         {MOBILE.map((n) => {
           const on = n.match(pathname);
@@ -349,7 +349,8 @@ export default function Shell({ children }) {
 
   return (
     <>
-      <div className="min-h-dvh">
+      {/* viewport-fit=cover lets the frame colour run under the notch; content stays inside the safe area. */}
+      <div className="min-h-dvh pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-content">
           Skip to content
         </a>

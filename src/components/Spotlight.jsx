@@ -122,8 +122,8 @@ export default function Spotlight({ open, onClose }) {
   return (
     <AnimatePresence>
       {open && (
-    <div className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-[9vh] sm:pt-[14vh]" role="dialog" aria-modal="true" aria-label="Search">
-      <m.div {...fade} className="absolute inset-0 bg-black/20 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain pt-[max(9vh,calc(env(safe-area-inset-top)+0.75rem))] pr-[max(0.75rem,env(safe-area-inset-right))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] sm:pt-[max(14vh,calc(env(safe-area-inset-top)+1.5rem))]" role="dialog" aria-modal="true" aria-label="Search">
+      <m.div {...fade} className="fixed inset-0 bg-black/20 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
       <m.div {...pop} ref={panel} className="glass-strong shadow-float relative w-full max-w-xl overflow-hidden rounded-2xl">
         <div className="flex items-center gap-3 px-4">
           <Search size={20} className="shrink-0 text-muted" aria-hidden="true" />

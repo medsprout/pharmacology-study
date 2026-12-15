@@ -260,8 +260,9 @@ function Licenses() {
         <ul className="mt-4 grid gap-x-6 text-[0.84rem] sm:grid-cols-2">
           {list.map((p) => (
             <li key={p.name} className="flex items-baseline justify-between gap-3 border-b border-base-content/6 py-1.5">
-              <span className="min-w-0 truncate font-medium" title={p.copyright || undefined}>
-                {p.name} <span className="text-faint tabular-nums">{p.version}</span>
+              <span className="flex min-w-0 items-baseline gap-1.5" title={p.copyright || undefined}>
+                <span className="min-w-0 truncate font-medium">{p.name}</span>
+                <span className="shrink-0 text-[0.75rem] text-faint tabular-nums">{p.version}</span>
               </span>
               <span className="shrink-0 text-[0.75rem] text-muted">{p.license}</span>
             </li>

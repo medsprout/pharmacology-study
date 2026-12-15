@@ -76,6 +76,7 @@ export default {
             ["Remove amyloid", "Bind abnormal Aβ → plaque clearance", "Lecanemab, donanemab", "Disease-modifying in selected early AD"],
           ],
         },
+        { type: "diagram", name: "ad-synapse" },
       ],
     },
     {

@@ -28,7 +28,8 @@ const Planner = lazy(pages.Planner);
 const Profile = lazy(pages.Profile);
 const Plans = lazy(pages.Plans);
 if (typeof window !== "undefined") {
-  const warm = () => Object.values(pages).forEach((load) => load());
+  // A failed prefetch (flaky network) is ignored: the page loads again when it is opened.
+  const warm = () => Object.values(pages).forEach((load) => load().catch(() => {}));
   if ("requestIdleCallback" in window) requestIdleCallback(warm, { timeout: 4000 });
   else setTimeout(warm, 2500);
 }
