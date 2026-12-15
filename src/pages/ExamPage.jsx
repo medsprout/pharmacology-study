@@ -3,7 +3,8 @@ import { ArrowLeft, Check, ClipboardCheck, Timer } from "lucide-react";
 import { allMcqs, categories, lectures } from "../data/index.js";
 import { useStore } from "../lib/store.jsx";
 import Quiz from "../components/Quiz.jsx";
-import { Segmented, shuffle } from "../components/ui.jsx";
+import { CategoryIcon, Segmented, TONE, shuffle } from "../components/ui.jsx";
+import { PageHeader } from "../components/campus.jsx";
 
 export default function ExamPage() {
   const { state } = useStore();
@@ -31,7 +32,7 @@ export default function ExamPage() {
     return (
       <div className="mx-auto max-w-3xl space-y-4">
         <div className="flex items-center gap-3">
-          <button type="button" className="btn btn-ghost btn-sm rounded-full" onClick={() => setRun(null)}>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setRun(null)}>
             <ArrowLeft size={16} /> Setup
           </button>
           <h1 className="text-lg font-semibold tracking-tight">{run.mode === "exam" ? "Practice exam" : "Practice questions"}</h1>
@@ -41,16 +42,13 @@ export default function ExamPage() {
     );
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <header className="animate-rise">
-        <h1 className="text-[1.9rem] leading-tight font-semibold tracking-tight">Practice exam</h1>
-        <p className="mt-1 text-muted">Build a mixed MCQ set from any lectures. Exam mode hides feedback until you submit.</p>
-      </header>
+    <div className="space-y-7">
+      <PageHeader kicker="Exam simulation" title="Practice exam" sub="Build a mixed set from any lectures. Timed mode hides feedback until you submit, like the real thing." />
 
-      <div className="animate-rise space-y-7 border-t hairline pt-6">
-        <div>
+      <div className="animate-rise grid gap-5 lg:grid-cols-[1fr_22rem]">
+        <section className="surface p-5 sm:p-6" aria-label="Lectures">
           <div className="mb-2.5 flex items-center justify-between">
-            <p className="kicker">Lectures · {picked.size} of {lectures.length}</p>
+            <h2 className="h-section">Lectures <span className="text-[0.85rem] font-semibold text-muted">{picked.size} of {lectures.length}</span></h2>
             <div className="flex gap-1">
               <button type="button" className="btn btn-ghost btn-xs rounded-full" onClick={() => setPicked(new Set(lectures.map((l) => l.id)))}>
                 All
@@ -62,7 +60,7 @@ export default function ExamPage() {
           </div>
           {Object.entries(categories).map(([k, c]) => (
             <div key={k} className="mb-3">
-              <p className="mb-1.5 text-[0.7rem] font-semibold tracking-wider text-faint uppercase">{c.label}</p>
+              <p className="mt-4 mb-2 flex items-center gap-2 text-[0.78rem] font-semibold text-muted"><span className={`grid size-6 place-items-center rounded-full ${TONE[c.tone].tile}`}><CategoryIcon category={k} size={12} /></span>{c.label}</p>
               <div className="flex flex-wrap gap-1.5">
                 {lectures
                   .filter((l) => l.category === k)
@@ -75,7 +73,7 @@ export default function ExamPage() {
                         aria-pressed={on}
                         onClick={() => toggle(l.id)}
                         className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.82rem] font-medium ring-1 ring-inset transition-[background-color,color,box-shadow,transform] duration-200 active:scale-95 ${
-                          on ? "bg-primary/10 text-primary ring-primary/25" : "bg-transparent text-base-content/55 ring-base-content/12 hover:ring-base-content/25"
+                          on ? "bg-mint text-mint-ink ring-transparent" : "bg-transparent text-base-content/60 ring-base-content/12 hover:ring-base-content/25"
                         }`}
                       >
                         <Check size={13} strokeWidth={2.6} className={`transition-all duration-200 ${on ? "w-[13px] opacity-100" : "w-0 opacity-0"}`} aria-hidden="true" />
@@ -87,10 +85,12 @@ export default function ExamPage() {
               </div>
             </div>
           ))}
-        </div>
+        </section>
 
-        <div className="divide-y divide-base-content/8 border-y hairline">
-          <div className="flex flex-wrap items-center justify-between gap-3 py-3">
+        <aside className="surface flex flex-col p-5 sm:p-6 lg:sticky lg:top-24 lg:self-start" aria-label="Exam settings">
+          <h2 className="h-section">Settings</h2>
+        <div className="mt-2 divide-y divide-base-content/6">
+          <div className="flex flex-col gap-2 py-3.5">
             <p className="font-medium">Questions</p>
             <Segmented
               label="Number of questions"
@@ -104,7 +104,7 @@ export default function ExamPage() {
               ]}
             />
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 py-3">
+          <div className="flex flex-col gap-2 py-3.5">
             <p className="font-medium">Mode</p>
             <Segmented
               label="Mode"
@@ -116,7 +116,7 @@ export default function ExamPage() {
               ]}
             />
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 py-3">
+          <div className="flex flex-col gap-2 py-3.5">
             <p className="font-medium">Focus</p>
             <Segmented
               label="Question focus"
@@ -130,8 +130,8 @@ export default function ExamPage() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+        <div className="mt-5 rounded-[1.25rem] bg-frame p-4 text-frame-content">
+          <p className="frame-muted flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.85rem]">
             <span className="inline-flex items-center gap-1.5">
               <ClipboardCheck size={15} /> {n} of {pool.length} available questions
             </span>
@@ -141,10 +141,11 @@ export default function ExamPage() {
               </span>
             )}
           </p>
-          <button type="button" className="btn btn-primary rounded-full px-6" disabled={!n} onClick={start}>
+          <button type="button" className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-mint font-semibold text-mint-ink transition-transform active:scale-[0.98] disabled:opacity-40" disabled={!n} onClick={start}>
             Start {mode === "exam" ? "exam" : "practice"}
           </button>
         </div>
+        </aside>
       </div>
     </div>
   );

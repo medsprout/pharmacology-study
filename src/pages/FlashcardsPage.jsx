@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw, Sparkles } from "lucide-react";
+import { PageHeader, SectionHeader } from "../components/campus.jsx";
 import { allFlashcards, categories, lectures } from "../data/index.js";
 import { dueCards, reviewedDueCards, useStore } from "../lib/store.jsx";
 import Flashcards from "../components/Flashcards.jsx";
@@ -7,20 +8,23 @@ import { Bar, CategoryIcon, TONE, shuffle } from "../components/ui.jsx";
 
 const SESSION = 20;
 
-function Queue({ label, count, action, tone, disabled, onStart, className = "" }) {
+function Queue({ label, count, sub, action, tile, disabled, onStart, icon: Icon }) {
   return (
-    <div className={`flex items-end justify-between gap-4 py-5 ${className}`}>
-      <div>
-        <p className="kicker">{label}</p>
-        <p className="mt-1.5 text-[2.1rem] leading-none font-medium tracking-[-0.02em] tabular-nums">{count}</p>
-      </div>
+    <div className={`relative flex flex-col overflow-hidden rounded-[1.75rem] p-6 ${tile}`}>
+      <span className="pointer-events-none absolute -top-12 -right-10 size-40 rounded-full bg-base-100/30" aria-hidden="true" />
+      <span className="relative grid size-11 place-items-center rounded-full bg-base-100/75">
+        <Icon size={19} aria-hidden="true" />
+      </span>
+      <p className="relative mt-5 text-[0.85rem] font-semibold">{label}</p>
+      <p className="relative mt-1 text-[2.6rem] leading-none font-bold tracking-[-0.035em] text-base-content tabular-nums">{count}</p>
+      <p className="relative mt-1.5 text-[0.82rem] font-medium opacity-80">{sub}</p>
       <button
         type="button"
         disabled={disabled}
         onClick={onStart}
-        className={`rounded-full px-4 py-1.5 text-sm font-medium transition-transform active:scale-[0.97] disabled:opacity-40 ${tone === "secondary" ? "bg-secondary text-secondary-content" : "bg-primary text-primary-content"}`}
+        className="relative mt-6 inline-flex h-11 items-center justify-center gap-2 self-start rounded-full bg-frame px-5 text-[0.88rem] font-semibold text-frame-content transition-transform active:scale-[0.97] disabled:opacity-40"
       >
-        {action}
+        {action} <ArrowRight size={15} aria-hidden="true" />
       </button>
     </div>
   );
@@ -49,7 +53,7 @@ export default function FlashcardsPage() {
     return (
       <div className="space-y-5">
         <div className="flex items-center gap-3">
-          <button type="button" className="btn btn-ghost btn-sm rounded-full" onClick={() => setDeck(null)}>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setDeck(null)}>
             <ArrowLeft size={16} /> Decks
           </button>
           <h1 className="truncate text-lg font-semibold tracking-tight">{deck.title}</h1>
@@ -62,64 +66,60 @@ export default function FlashcardsPage() {
     );
 
   return (
-    <div>
-      <header className="animate-rise">
-        <h1 className="text-[1.9rem] font-semibold tracking-[-0.02em]">Flashcards</h1>
-        <p className="text-muted">Spaced repetition: cards you find hard come back sooner; easy ones wait longer.</p>
-      </header>
+    <div className="space-y-7">
+      <PageHeader kicker="Spaced repetition" title="Flashcards" sub="Cards you find hard come back sooner; easy ones wait longer. Rate each card honestly and the schedule does the rest." />
 
-      <section className="animate-rise mt-8 grid border-y border-base-content/20 sm:grid-cols-2 sm:divide-x sm:divide-base-content/10" aria-label="Study queues">
+      <section className="animate-rise grid gap-5 sm:grid-cols-2" aria-label="Study queues">
         <Queue
+          icon={RotateCcw}
+          tile="bg-lav text-lav-ink"
           label="Due for review"
           count={due.length}
+          sub={due.length ? "Cards scheduled for today" : "Nothing due right now"}
           action="Review"
-          tone="secondary"
           disabled={!due.length}
           onStart={() => setDeck({ title: "Due for review", cards: shuffle(due).slice(0, SESSION * 2) })}
-          className="sm:pr-8"
         />
         <Queue
+          icon={Sparkles}
+          tile="bg-mint text-mint-ink"
           label="New cards"
           count={fresh.length}
+          sub={`Sessions of up to ${SESSION}`}
           action={`Learn ${Math.min(SESSION, fresh.length)}`}
           disabled={!fresh.length}
           onStart={() => setDeck({ title: "New cards", cards: fresh.slice(0, SESSION) })}
-          className="border-t border-base-content/10 sm:border-t-0 sm:pl-8"
         />
       </section>
 
-      <section className="mt-10" aria-labelledby="decks">
-        <h2 id="decks" className="kicker mb-2">
-          Decks by lecture
-        </h2>
-        <ul className="grid border-t border-base-content/12 lg:grid-cols-2 lg:gap-x-10">
+      <section aria-labelledby="decks">
+        <SectionHeader id="decks" title="Decks by lecture" sub="A card counts as mastered once it reaches box 4 or 5." />
+        <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {stats.map(({ l, total, seen, mastered, due: d }) => {
             const tone = categories[l.category].tone;
             return (
-              <li key={l.id} className="border-b border-base-content/8">
-                <button type="button" onClick={() => setDeck({ title: l.title, cards: allFlashcards.filter((c) => c.lectureId === l.id) })} className="group grid w-full grid-cols-[1fr_7rem] items-center gap-4 py-3 text-left">
-                  <span className="min-w-0">
-                    <span className="flex items-center gap-1.5 font-semibold tracking-[-0.005em] transition-colors group-hover:text-primary">
-                      <CategoryIcon category={l.category} size={13} className={TONE[tone].text} />
-                      <span className="truncate">{l.short}</span>
-                    </span>
-                    <span className="mt-0.5 block text-xs text-muted">
-                      {total} cards · {seen} studied
-                      {d ? <span className="font-medium text-secondary"> · {d} due</span> : ""}
-                    </span>
+              <li key={l.id}>
+                <button type="button" onClick={() => setDeck({ title: l.title, cards: allFlashcards.filter((c) => c.lectureId === l.id) })} className="surface surface-hover group flex w-full items-center gap-3.5 p-4 text-left">
+                  <span className={`grid size-10 shrink-0 place-items-center rounded-full ${TONE[tone].tile}`}>
+                    <CategoryIcon category={l.category} size={17} />
                   </span>
-                  <span aria-label={`${mastered} of ${total} mastered`}>
-                    <span className="mb-1 block text-right text-[0.72rem] text-muted tabular-nums">
-                      {mastered}/{total} mastered
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="truncate font-semibold transition-colors group-hover:text-primary">{l.short}</span>
+                      {d ? <span className="chip chip-active !py-0.5">{d} due</span> : null}
                     </span>
-                    <Bar value={Math.round((mastered / total) * 100)} tone="secondary" />
+                    <span className="mt-0.5 block text-[0.76rem] text-muted">
+                      {total} cards · {seen} studied · {mastered} mastered
+                    </span>
+                    <span className="mt-2 block" aria-label={`${mastered} of ${total} mastered`}>
+                      <Bar value={Math.round((mastered / total) * 100)} tone={tone} />
+                    </span>
                   </span>
                 </button>
               </li>
             );
           })}
         </ul>
-        <p className="mt-3 text-xs text-faint">A card counts as mastered once it reaches box 4 or 5.</p>
       </section>
     </div>
   );

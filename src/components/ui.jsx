@@ -15,6 +15,12 @@ export const TONE = {
   warning: { text: "text-warning", bg: "bg-warning", soft: "bg-warning/10", ring: "ring-warning/25", border: "border-warning/25" },
   success: { text: "text-success", bg: "bg-success", soft: "bg-success/10", ring: "ring-success/25", border: "border-success/25" },
   info: { text: "text-info", bg: "bg-info", soft: "bg-info/10", ring: "ring-info/25", border: "border-info/25" },
+  // Subject pastels: soft is the surface, text/bg the paired ink.
+  lav: { text: "text-lav-ink", bg: "bg-lav-ink", soft: "bg-lav", ring: "ring-lav-ink/20", border: "border-lav-ink/20", tile: "bg-lav text-lav-ink" },
+  sky: { text: "text-sky-ink", bg: "bg-sky-ink", soft: "bg-sky", ring: "ring-sky-ink/20", border: "border-sky-ink/20", tile: "bg-sky text-sky-ink" },
+  rose: { text: "text-rose-ink", bg: "bg-rose-ink", soft: "bg-rose", ring: "ring-rose-ink/20", border: "border-rose-ink/20", tile: "bg-rose text-rose-ink" },
+  butter: { text: "text-butter-ink", bg: "bg-butter-ink", soft: "bg-butter", ring: "ring-butter-ink/20", border: "border-butter-ink/20", tile: "bg-butter text-butter-ink" },
+  mint: { text: "text-mint-ink", bg: "bg-mint-ink", soft: "bg-mint", ring: "ring-mint-ink/20", border: "border-mint-ink/20", tile: "bg-mint text-mint-ink" },
 };
 
 export function CategoryIcon({ category, size = 18, className = "" }) {

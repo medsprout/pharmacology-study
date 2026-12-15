@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChartColumn, ClipboardCheck, CornerDownLeft, FileText, House, Layers, Library, Search, StickyNote } from "lucide-react";
+import { CalendarDays, ChartColumn, ClipboardCheck, CornerDownLeft, Crown, FileText, House, Layers, LayoutGrid, Library, ListChecks, Search, StickyNote, UserRound } from "lucide-react";
 import { lectures, searchIndex } from "../data/index.js";
 import { AppIcon } from "./ui.jsx";
 import { AnimatePresence, fade, m, pop, useFocusTrap } from "./motion.jsx";
@@ -9,8 +9,13 @@ const PAGES = [
   { title: "Home", to: "/", icon: House, keywords: "dashboard home start" },
   { title: "All lectures", to: "/library", icon: Library, keywords: "library lectures browse" },
   { title: "Flashcard review", to: "/flashcards", icon: Layers, keywords: "flashcards review spaced repetition cards" },
-  { title: "Practice exam", to: "/exam", icon: ClipboardCheck, keywords: "exam test quiz mcq practice" },
-  { title: "Progress", to: "/progress", icon: ChartColumn, keywords: "progress statistics stats" },
+  { title: "Exam simulation", to: "/exam", icon: ClipboardCheck, keywords: "exam test quiz mcq practice" },
+  { title: "Analytics", to: "/progress", icon: ChartColumn, keywords: "progress statistics stats analytics charts" },
+  { title: "Subjects", to: "/subjects", icon: LayoutGrid, keywords: "subjects modules systems cns cardio anesthesia hematology" },
+  { title: "Question bank", to: "/questions", icon: ListChecks, keywords: "questions mcq bank practice incorrect" },
+  { title: "Study planner", to: "/planner", icon: CalendarDays, keywords: "planner plan schedule exam date goals" },
+  { title: "Profile and settings", to: "/profile", icon: UserRound, keywords: "profile settings name year theme text size reset" },
+  { title: "Plans", to: "/plans", icon: Crown, keywords: "premium subscription plans billing" },
 ];
 
 function snippet(text, q) {

@@ -6,7 +6,10 @@
   logs: false;
 }
 
-/* ---------- Light: macOS Sequoia-inspired ---------- */
+/* ---------- MedSprout design tokens ----------
+   Light "campus": warm white canvas, ink frame, emerald for action and success,
+   one restrained blue for information. Subject identities use four pastels
+   (lavender, sky, rose, butter), each paired with an ink that passes WCAG AA on it. */
 @plugin "daisyui/theme" {
   name: "sequoia";
   default: true;
@@ -14,29 +17,29 @@
   color-scheme: light;
 
   --color-base-100: #ffffff;
-  --color-base-200: #f5f5f7;
-  --color-base-300: #e8e8ed;
-  --color-base-content: #1d1d1f;
-  --color-primary: #0071e3;
+  --color-base-200: #f2f3ef;
+  --color-base-300: #e4e7e0;
+  --color-base-content: #121513;
+  --color-primary: #0e7f4a;
   --color-primary-content: #ffffff;
-  --color-secondary: #8944c9;
+  --color-secondary: #2f5fc4;
   --color-secondary-content: #ffffff;
-  --color-accent: #0b7d91;
+  --color-accent: #6d43b8;
   --color-accent-content: #ffffff;
-  --color-neutral: #1d1d1f;
-  --color-neutral-content: #f5f5f7;
-  --color-info: #0a6fd6;
+  --color-neutral: #121513;
+  --color-neutral-content: #f2f3ef;
+  --color-info: #2f5fc4;
   --color-info-content: #ffffff;
-  --color-success: #1a7f37;
+  --color-success: #17804a;
   --color-success-content: #ffffff;
-  --color-warning: #a35800;
+  --color-warning: #8f5600;
   --color-warning-content: #ffffff;
-  --color-error: #d1291f;
+  --color-error: #c2352a;
   --color-error-content: #ffffff;
 
-  --radius-selector: 0.5rem;
-  --radius-field: 0.625rem;
-  --radius-box: 1rem;
+  --radius-selector: 999px;
+  --radius-field: 0.875rem;
+  --radius-box: 1.5rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
@@ -44,37 +47,37 @@
   --noise: 0;
 }
 
-/* ---------- Dark: layered graphite ---------- */
+/* Dark: the same campus at night, ink surfaces with lifted pastels. */
 @plugin "daisyui/theme" {
   name: "graphite";
   default: false;
   prefersdark: true;
   color-scheme: dark;
 
-  --color-base-100: #1e1e20;
-  --color-base-200: #161617;
-  --color-base-300: #2c2c2f;
-  --color-base-content: #f2f2f5;
-  --color-primary: #0a84ff;
-  --color-primary-content: #ffffff;
-  --color-secondary: #bf5af2;
-  --color-secondary-content: #1a0a24;
-  --color-accent: #40c8e0;
-  --color-accent-content: #04232a;
-  --color-neutral: #3a3a3c;
-  --color-neutral-content: #f2f2f5;
-  --color-info: #64d2ff;
-  --color-info-content: #04202c;
-  --color-success: #30d158;
-  --color-success-content: #052a10;
-  --color-warning: #ffb340;
+  --color-base-100: #191c1a;
+  --color-base-200: #111312;
+  --color-base-300: #262a27;
+  --color-base-content: #eef1ed;
+  --color-primary: #4ccf8f;
+  --color-primary-content: #04210f;
+  --color-secondary: #8aa9ff;
+  --color-secondary-content: #0a1633;
+  --color-accent: #c4a6ff;
+  --color-accent-content: #1d0f38;
+  --color-neutral: #2a2e2b;
+  --color-neutral-content: #eef1ed;
+  --color-info: #8aa9ff;
+  --color-info-content: #0a1633;
+  --color-success: #4ccf8f;
+  --color-success-content: #04210f;
+  --color-warning: #f2bf5c;
   --color-warning-content: #2b1a00;
-  --color-error: #ff6961;
+  --color-error: #ff7d70;
   --color-error-content: #2d0503;
 
-  --radius-selector: 0.5rem;
-  --radius-field: 0.625rem;
-  --radius-box: 1rem;
+  --radius-selector: 999px;
+  --radius-field: 0.875rem;
+  --radius-box: 1.5rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
@@ -82,10 +85,64 @@
   --noise: 0;
 }
 
+:root,
+[data-theme="sequoia"] {
+  --frame: #101312;
+  --frame-2: #1b1f1d;
+  --frame-content: #f3f5f2;
+  --mint: #d9f3de;
+  --mint-ink: #19683c;
+  --lav: #ece2fb;
+  --lav-ink: #5f37a6;
+  --sky: #dcecfa;
+  --sky-ink: #1d5a8f;
+  --rose: #fbe3de;
+  --rose-ink: #9e3a2b;
+  --butter: #faefc7;
+  --butter-ink: #6f5000;
+  --e-1: 0 1px 2px rgb(18 21 19 / 0.05);
+  --e-2: 0 1px 2px rgb(18 21 19 / 0.04), 0 12px 32px -16px rgb(18 21 19 / 0.14);
+  --e-3: 0 2px 4px rgb(18 21 19 / 0.04), 0 24px 56px -22px rgb(18 21 19 / 0.28);
+}
+[data-theme="graphite"] {
+  --frame: #070807;
+  --frame-2: #151816;
+  --frame-content: #eef1ed;
+  --mint: #163524;
+  --mint-ink: #94e6b8;
+  --lav: #2a2340;
+  --lav-ink: #d2bcff;
+  --sky: #162a3c;
+  --sky-ink: #a1cdf3;
+  --rose: #3b221f;
+  --rose-ink: #ffb6a9;
+  --butter: #342b11;
+  --butter-ink: #f0d27e;
+  --e-1: 0 1px 2px rgb(0 0 0 / 0.3);
+  --e-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  --e-3: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 56px -22px rgb(0 0 0 / 0.75);
+}
+
+@theme inline {
+  --color-frame: var(--frame);
+  --color-frame-2: var(--frame-2);
+  --color-frame-content: var(--frame-content);
+  --color-mint: var(--mint);
+  --color-mint-ink: var(--mint-ink);
+  --color-lav: var(--lav);
+  --color-lav-ink: var(--lav-ink);
+  --color-sky: var(--sky);
+  --color-sky-ink: var(--sky-ink);
+  --color-rose: var(--rose);
+  --color-rose-ink: var(--rose-ink);
+  --color-butter: var(--butter);
+  --color-butter-ink: var(--butter-ink);
+}
+
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter",
-    "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-  --font-serif: "New York", "Iowan Old Style", "Charter", "Georgia", serif;
+  --font-sans: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  /* One family for UI and reading keeps the platform typographically consistent. */
+  --font-serif: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-arabic: "IBM Plex Sans Arabic", "SF Arabic", "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif;
   --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
@@ -101,7 +158,7 @@ html {
 
 body {
   @apply font-sans text-base-content;
-  letter-spacing: -0.006em;
+  letter-spacing: -0.008em;
   min-height: 100dvh;
   background-color: var(--color-base-200);
 }
@@ -131,20 +188,14 @@ body {
 }
 
 @utility card-surface {
-  background: color-mix(in oklab, var(--color-base-100) 82%, transparent);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 8%, transparent);
+  background: var(--color-base-100);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 6%, transparent);
   border-radius: var(--radius-box);
-  box-shadow:
-    0 1px 2px color-mix(in oklab, black 6%, transparent),
-    0 8px 24px -12px color-mix(in oklab, black 18%, transparent);
+  box-shadow: var(--e-2);
 }
 
 @utility shadow-float {
-  box-shadow:
-    0 1px 1px color-mix(in oklab, black 4%, transparent),
-    0 12px 40px -12px color-mix(in oklab, black 28%, transparent);
+  box-shadow: var(--e-3);
 }
 
 @utility hairline {
@@ -276,8 +327,8 @@ body {
 .ar-shell {
   --hair: color-mix(in oklab, var(--color-base-content) 9%, transparent);
   margin-top: 2.5rem;
-  border-radius: 0.9rem;
-  background: var(--color-base-100);
+  border-radius: 1.25rem;
+  background: color-mix(in oklab, var(--color-base-200) 70%, var(--color-base-100));
   border: 1px solid var(--hair);
 }
 .ar-toggle {
@@ -1283,27 +1334,76 @@ html.bars-hidden .toc-fab {
   bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
+@layer components {
 /* ---------- App chrome ----------
-   Translucent bars with one hairline, as on iOS: the top bar sits flush on phones
-   and floats inset beside the sidebar on desktop. */
-.chrome {
-  background: color-mix(in oklab, var(--color-base-200) 80%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
+   The reference's signature: an ink frame holding a light, rounded canvas.
+   Navigation lives on the frame; content lives on the canvas. */
+html {
+  background: var(--frame);
 }
-.topbar {
-  border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 9%, transparent);
+body {
+  background: var(--frame);
 }
-.tabbar {
-  border-top: 1px solid color-mix(in oklab, var(--color-base-content) 9%, transparent);
+.canvas {
+  background: var(--color-base-200);
+  border-radius: 1.5rem 1.5rem 0 0;
+  min-height: calc(100dvh - 3.5rem - env(safe-area-inset-top));
 }
 @media (min-width: 1024px) {
-  .topbar {
-    background: color-mix(in oklab, var(--color-base-100) 72%, transparent);
-    border: 1px solid color-mix(in oklab, var(--color-base-content) 8%, transparent);
-    border-radius: 1rem;
+  .canvas {
+    border-radius: 1.75rem;
+    min-height: calc(100dvh - 4.25rem);
+    margin-bottom: 0.75rem;
   }
 }
+.chrome {
+  background: var(--frame);
+  color: var(--frame-content);
+}
+.on-frame {
+  --tw-ring-offset-color: var(--frame);
+}
+.frame-btn {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  color: color-mix(in oklab, var(--frame-content) 78%, transparent);
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+.frame-btn:hover {
+  background: color-mix(in oklab, var(--frame-content) 10%, transparent);
+  color: var(--frame-content);
+}
+.frame-btn:active {
+  transform: scale(0.94);
+}
+.frame-link {
+  color: color-mix(in oklab, var(--frame-content) 66%, transparent);
+  transition: background-color 0.2s, color 0.2s;
+}
+.frame-link:hover {
+  background: color-mix(in oklab, var(--frame-content) 7%, transparent);
+  color: var(--frame-content);
+}
+.frame-link[aria-current="page"],
+.frame-link.active {
+  background: color-mix(in oklab, var(--frame-content) 10%, transparent);
+  color: var(--frame-content);
+}
+.frame-muted {
+  color: color-mix(in oklab, var(--frame-content) 52%, transparent);
+}
+/* Floating dark tab bar, as in the reference's tool dock. */
+.tabbar {
+  background: color-mix(in oklab, var(--frame) 94%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.45);
+}
+}
+
 @media (max-width: 479px) {
   .seg-compact > button {
     padding-inline: 0.75rem;
@@ -1318,4 +1418,174 @@ html.bars-hidden .toc-fab {
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+@layer components {
+/* ---------- Campus components ----------
+   Shared pieces of the MedSprout system. Radii: 1.5rem surfaces, 1.25rem tiles,
+   0.875rem fields, pills for chips and buttons. Elevation: --e-1 rest, --e-2 card, --e-3 floating. */
+.btn {
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.btn-ink {
+  background: var(--frame);
+  color: var(--frame-content);
+  border-color: transparent;
+}
+.btn-ink:hover {
+  background: var(--frame-2);
+}
+.input,
+.select,
+.textarea {
+  border-radius: 0.875rem;
+}
+
+.h-display {
+  font-size: clamp(1.75rem, 1.15rem + 1.9vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.08;
+}
+.h-section {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.h-card {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+}
+
+.surface {
+  background: var(--color-base-100);
+  border-radius: 1.5rem;
+  box-shadow: var(--e-1);
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 5%, transparent);
+}
+.surface-hover {
+  transition: box-shadow 0.3s var(--ease-spring), transform 0.3s var(--ease-spring);
+}
+.surface-hover:hover {
+  box-shadow: var(--e-2);
+  transform: translateY(-1px);
+}
+.surface-hover:active {
+  transform: translateY(0) scale(0.995);
+}
+
+.tile {
+  border-radius: 1.25rem;
+  padding: 1rem 1.1rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.chip-done {
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+.chip-active {
+  background: var(--sky);
+  color: var(--sky-ink);
+}
+.chip-todo {
+  background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+  color: color-mix(in oklab, var(--color-base-content) 64%, transparent);
+}
+.chip-locked {
+  background: var(--butter);
+  color: var(--butter-ink);
+}
+
+/* Small round icon badge that sits in a card corner, as in the reference. */
+.badge-ic {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-base-content) 5%, transparent);
+  transition: background-color 0.2s, transform 0.15s;
+}
+.icon-btn:hover {
+  background: color-mix(in oklab, var(--color-base-content) 9%, transparent);
+}
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* The dotted learning path that links plan items. */
+.path-line {
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--color-primary) 55%, transparent) 1.2px, transparent 1.6px);
+  background-size: 2px 8px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
+
+.field-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: color-mix(in oklab, var(--color-base-content) 64%, transparent);
+}
+
+.skeleton-line {
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--color-base-content) 7%, transparent);
+  animation: pulse-soft 1.4s ease-in-out infinite;
+}
+@keyframes pulse-soft {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+}
+
+/* Recharts: inherit the system type and colours. */
+.recharts-wrapper,
+.recharts-surface {
+  font-family: var(--font-sans);
+}
+.recharts-cartesian-axis-tick-value {
+  fill: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+  font-size: 0.7rem;
+}
+.recharts-cartesian-grid line {
+  stroke: color-mix(in oklab, var(--color-base-content) 8%, transparent);
+}
+.recharts-tooltip-cursor {
+  fill: color-mix(in oklab, var(--color-base-content) 5%, transparent);
+}
+
+/* Radix popovers (shadcn menu, tooltip) */
+.menu-pop {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin, var(--radix-tooltip-content-transform-origin, center));
+  animation: pop 0.18s var(--ease-spring);
+}
+.menu-pop[data-state="closed"] {
+  animation: fade 0.12s reverse;
 }

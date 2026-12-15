@@ -6,6 +6,8 @@ import Blocks, { Numbering } from "../components/Blocks.jsx";
 import { ArabicPanel, useArabic } from "../components/Arabic.jsx";
 import { numberLecture } from "../components/content/select.js";
 import QuickRecall from "../components/QuickRecall.jsx";
+import { isLocked } from "../data/plans.js";
+import { LockedLecture } from "../components/PremiumGate.jsx";
 import { AnimatePresence, fade, m, pop, sheet, useDragControls, useFocusTrap } from "../components/motion.jsx";
 import { recallBySection } from "../lib/recall.js";
 import { allFlashcards, allMcqs, blockText, categories, lectureById, lectures, stripMarkup } from "../data/index.js";
@@ -257,7 +259,7 @@ function Notes({ lecture, onSlide }) {
   return (
     <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_14rem]">
       <Numbering.Provider value={numbers}>
-        <article className="reader min-w-0" style={{ zoom: state.settings.readerScale || 1 }}>
+        <article className="reader surface min-w-0 px-5 py-8 sm:px-9 sm:py-10 lg:px-12" style={{ zoom: state.settings.readerScale || 1 }}>
           {lecture.sections.map((s, i) => (
             <section
               key={s.id}
@@ -347,7 +349,7 @@ function Notes({ lecture, onSlide }) {
       <button
         type="button"
         onClick={() => setToc(true)}
-        className="toc-fab glass shadow-float fixed right-4 bottom-[calc(4.4rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-transform active:scale-95 xl:hidden"
+        className="toc-fab glass shadow-float fixed right-4 bottom-[calc(5.4rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-transform active:scale-95 xl:hidden"
         aria-label="Open contents"
       >
         <span className="relative grid size-[1.35rem] place-items-center" aria-hidden="true">
@@ -426,17 +428,19 @@ export default function Lecture() {
     { value: "quiz", label: "Quiz", icon: ListChecks },
   ];
 
+  if (isLocked(lecture.id)) return <LockedLecture lecture={lecture} />;
+
   return (
     <div>
       {tab === "notes" && <ReadingProgress />}
       <header className="animate-rise mb-8">
         <div className="flex flex-col gap-4 py-1 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <p className={`kicker flex items-center gap-1.5 ${TONE[categories[lecture.category].tone].text}`}>
+            <Link to={`/subjects/${lecture.category}`} className={`chip ${TONE[categories[lecture.category].tone].tile} transition-transform active:scale-95`}>
               <CategoryIcon category={lecture.category} size={13} />
               {categories[lecture.category].label}
-            </p>
-            <h1 className="mt-2 text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.02em] sm:text-[2.2rem]">{lecture.title}</h1>
+            </Link>
+            <h1 className="h-display mt-3">{lecture.title}</h1>
             <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted">
               <span>{lecture.lecturer}</span>
               <span aria-hidden="true">·</span>
@@ -450,7 +454,7 @@ export default function Lecture() {
             {tab === "notes" && <ReadingControls hasArabic />}
           </div>
         </div>
-        {tab === "notes" && <p className="mt-6 max-w-3xl border-t border-base-content/10 pt-5 font-serif text-[1.15rem] leading-relaxed text-base-content/80">{lecture.summary}</p>}
+        {tab === "notes" && <p className="mt-5 max-w-3xl text-[1.08rem] leading-relaxed text-base-content/75">{lecture.summary}</p>}
       </header>
 
       <div key={tab} className="animate-rise">

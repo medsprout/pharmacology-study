@@ -11,12 +11,12 @@ import heartFailure from "./lectures/heart-failure.js";
 import arrhythmias from "./lectures/arrhythmias.js";
 import anemia from "./lectures/anemia.js";
 
-// Category colours are DaisyUI semantic tokens, so they adapt to light and dark themes.
+// Each subject has its own pastel identity (see the campus tokens in index.css).
 export const categories = {
-  cns: { label: "CNS Pharmacology", tone: "primary", icon: "Brain" },
-  anesthesia: { label: "Anesthesia", tone: "secondary", icon: "Syringe" },
-  cardio: { label: "Cardiovascular & Renal", tone: "error", icon: "HeartPulse" },
-  hematology: { label: "Hematology", tone: "accent", icon: "Droplets" },
+  cns: { label: "CNS Pharmacology", short: "CNS", tone: "lav", icon: "Brain", blurb: "Mood, psychosis, anxiety, movement disorders, dementia and pain." },
+  anesthesia: { label: "Anesthesia", short: "Anesthesia", tone: "sky", icon: "Syringe", blurb: "General and local anaesthetics: agents, mechanisms and safety." },
+  cardio: { label: "Cardiovascular & Renal", short: "Cardio-renal", tone: "rose", icon: "HeartPulse", blurb: "Diuretics, heart failure and antiarrhythmic drugs." },
+  hematology: { label: "Hematology", short: "Hematology", tone: "butter", icon: "Droplets", blurb: "Anaemias and the drugs that treat them." },
 };
 
 export const lectures = [
