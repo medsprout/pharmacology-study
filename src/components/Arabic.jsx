@@ -423,7 +423,7 @@ function Para({ text }) {
 function Unit({ unit }) {
   const k = kindOf(unit.title);
   const memory = isMemory(unit.title);
-  const framed = k && ["caution", "concept", "compare"].includes(k.kind);
+  const framed = k?.kind === "caution";
   return (
     <section className={`ar-unit ${k ? `kind-${k.kind}` : ""} ${framed ? "is-framed" : ""}`}>
       {unit.title && (
@@ -470,17 +470,20 @@ function Tip({ text, reveal }) {
   const shown = open || reveal;
   if (!parts)
     return (
-      <li className="ar-tip">
+      <li>
         <ArText text={text} />
       </li>
     );
   return (
-    <li className={`ar-tip is-recall ${shown ? "is-open" : ""}`}>
+    <li className={`ar-tip ${shown ? "is-open" : ""}`}>
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={shown}>
-        <span className="ar-tip-q">
+        <span className="flex-1">
           <ArText text={parts.q} />
         </span>
-        <span className="ar-tip-cta">{shown ? "إخفاء" : "الجواب"}</span>
+        <span className="ar-tip-cta">
+          {shown ? "إخفاء" : "الجواب"}
+          <ChevronDown size={14} className="transition-transform duration-300" style={{ transform: shown ? "rotate(180deg)" : "none" }} aria-hidden="true" />
+        </span>
       </button>
       <div className="ar-reveal" style={{ gridTemplateRows: shown ? "1fr" : "0fr" }}>
         <div className="overflow-hidden" inert={!shown}>
@@ -493,27 +496,19 @@ function Tip({ text, reveal }) {
   );
 }
 
-function ExamTips({ items }) {
-  const [all, setAll] = useState(false);
-  const recall = items.some((x) => splitTip(x));
+/** One grouped list, like a Settings screen: a small header per group, rows below. */
+function Group({ icon: Icon, tone, label, sub, action, children }) {
   return (
-    <section className="ar-kit ar-kit-tips" aria-label="Exam Tips">
-      <header className="ar-kit-h">
-        <span className="ar-kicker" dir="ltr">
-          <ListOrdered size={13} aria-hidden="true" /> Exam Tips
+    <section className="ar-group" aria-label={label}>
+      <header className="ar-group-h">
+        <Icon size={14} strokeWidth={2.1} className={tone} aria-hidden="true" />
+        <span dir="ltr" className="ar-group-label">
+          {label}
         </span>
-        <span className="ar-kit-sub">{recall ? "فكّر بالجواب قبل أن تكشفه" : "لأسئلة MCQ"}</span>
-        {recall && (
-          <button type="button" className="ar-chip-btn ms-auto" onClick={() => setAll((a) => !a)}>
-            {all ? "إخفاء الأجوبة" : "كشف الكل"}
-          </button>
-        )}
+        {sub && <span className="ar-group-sub">· {sub}</span>}
+        {action}
       </header>
-      <ul role="list">
-        {items.map((x, i) => (
-          <Tip key={i} text={x} reveal={all} />
-        ))}
-      </ul>
+      {children}
     </section>
   );
 }
@@ -523,65 +518,66 @@ function Kit({ entry }) {
   const tips = entry.examTips || [];
   const conf = entry.confusions || [];
   const clin = entry.clinical || [];
+  const [all, setAll] = useState(false);
   if (!hy.length && !tips.length && !conf.length && !clin.length) return null;
+  const recall = tips.some((x) => splitTip(x));
   return (
-    <div className="ar-kitgrid">
+    <div className="ar-kit">
       {hy.length > 0 && (
-        <section className="ar-kit ar-kit-hy" aria-label="High-Yield">
-          <header className="ar-kit-h">
-            <span className="ar-kicker" dir="ltr">
-              <Star size={13} aria-hidden="true" /> High-Yield
-            </span>
-            <span className="ar-kit-sub">للحفظ قبل الامتحان</span>
-          </header>
-          <ol role="list">
+        <Group icon={Star} tone="text-primary" label="High-Yield" sub="للحفظ">
+          <ol className="ar-rows is-numbered">
             {hy.map((x, i) => (
-              <li key={i} className={isMemory(x) ? "is-memory" : ""}>
-                <span className="ar-hy-n" aria-hidden="true">
-                  {arNum(i + 1)}
-                </span>
+              <li key={i}>
                 <span>
                   <ArText text={x} />
                 </span>
               </li>
             ))}
           </ol>
-        </section>
+        </Group>
       )}
-      {tips.length > 0 && <ExamTips items={tips} />}
+      {tips.length > 0 && (
+        <Group
+          icon={ListOrdered}
+          tone="text-secondary"
+          label="Exam Tips"
+          sub={recall ? "فكّر بالجواب أولاً" : "لأسئلة MCQ"}
+          action={
+            recall && (
+              <button type="button" className="ar-link ms-auto" onClick={() => setAll((v) => !v)}>
+                {all ? "إخفاء الأجوبة" : "كشف الكل"}
+              </button>
+            )
+          }
+        >
+          <ul className="ar-rows">
+            {tips.map((x, i) => (
+              <Tip key={i} text={x} reveal={all} />
+            ))}
+          </ul>
+        </Group>
+      )}
       {conf.length > 0 && (
-        <section className="ar-kit ar-kit-conf" aria-label="Common Confusions">
-          <header className="ar-kit-h">
-            <span className="ar-kicker" dir="ltr">
-              <ArrowLeftRight size={13} aria-hidden="true" /> Common Confusions
-            </span>
-            <span className="ar-kit-sub">فروقات يخلط بينها الطلاب</span>
-          </header>
-          <ul role="list">
+        <Group icon={ArrowLeftRight} tone="text-warning" label="Common Confusions">
+          <ul className="ar-rows">
             {conf.map((x, i) => (
               <li key={i}>
                 <ArText text={x} />
               </li>
             ))}
           </ul>
-        </section>
+        </Group>
       )}
       {clin.length > 0 && (
-        <section className="ar-kit ar-kit-clin" aria-label="Clinical Pearl">
-          <header className="ar-kit-h">
-            <span className="ar-kicker" dir="ltr">
-              <Stethoscope size={13} aria-hidden="true" /> Clinical Pearl
-            </span>
-            <span className="ar-kit-sub">الربط السريري</span>
-          </header>
-          <ul role="list">
+        <Group icon={Stethoscope} tone="text-success" label="Clinical Pearl">
+          <ul className="ar-rows">
             {clin.map((x, i) => (
               <li key={i}>
                 <ArText text={x} />
               </li>
             ))}
           </ul>
-        </section>
+        </Group>
       )}
     </div>
   );

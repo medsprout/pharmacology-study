@@ -54,7 +54,7 @@ export default function FlashcardsPage() {
           </button>
           <h1 className="truncate text-lg font-semibold tracking-tight">{deck.title}</h1>
         </div>
-        <Flashcards cards={deck.cards} onDone={() => setDeck(null)} emptyText="Nothing due. Nice work!" />
+        <Flashcards cards={deck.cards} onDone={() => setDeck(null)} emptyText="Nothing due right now." />
         <p className="text-center text-xs text-faint">
           <kbd className="kbd kbd-xs">Space</kbd> flip · <kbd className="kbd kbd-xs">1</kbd> Again · <kbd className="kbd kbd-xs">2</kbd> Good · <kbd className="kbd kbd-xs">3</kbd> Easy
         </p>

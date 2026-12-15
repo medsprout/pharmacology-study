@@ -46,7 +46,6 @@ function Results({ questions, answers, onRetry, onRetryWrong, title, elapsed }) 
   const correct = questions.filter((q) => answers[q.id] === q.answer).length;
   const pct = Math.round((correct / questions.length) * 100);
   const [open, setOpen] = useState(null);
-  const verdict = pct >= 85 ? "Excellent work" : pct >= 70 ? "Solid result" : pct >= 50 ? "Getting there" : "Keep practising";
   const wrong = questions.filter((q) => answers[q.id] !== q.answer);
 
   return (
@@ -59,9 +58,11 @@ function Results({ questions, answers, onRetry, onRetryWrong, title, elapsed }) 
           <p className="flex items-center justify-center gap-2 text-sm text-muted sm:justify-start">
             <Trophy size={15} /> {title}
           </p>
-          <h3 className="mt-0.5 text-2xl font-semibold tracking-tight">{verdict}</h3>
-          <p className="mt-1 text-muted">
+          <h3 className="mt-0.5 text-2xl font-semibold tracking-tight">
             {correct} of {questions.length} correct
+          </h3>
+          <p className="mt-1 text-muted">
+            {wrong.length ? `${wrong.length} to review below` : "None missed"}
             {elapsed != null && ` · ${Math.floor(elapsed / 60)}m ${String(elapsed % 60).padStart(2, "0")}s`}
           </p>
         </div>

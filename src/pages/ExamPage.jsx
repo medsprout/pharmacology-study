@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { ArrowLeft, ClipboardCheck, GraduationCap, Timer } from "lucide-react";
+import { ArrowLeft, Check, ClipboardCheck, Timer } from "lucide-react";
 import { allMcqs, categories, lectures } from "../data/index.js";
 import { useStore } from "../lib/store.jsx";
 import Quiz from "../components/Quiz.jsx";
-import { CategoryIcon, Segmented, TONE, shuffle } from "../components/ui.jsx";
+import { Segmented, shuffle } from "../components/ui.jsx";
 
 export default function ExamPage() {
   const { state } = useStore();
@@ -42,20 +42,15 @@ export default function ExamPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <header className="animate-rise flex items-start gap-4">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/12 text-primary">
-          <GraduationCap size={24} />
-        </span>
-        <div>
-          <h1 className="text-[1.9rem] leading-tight font-semibold tracking-tight">Practice exam</h1>
-          <p className="text-muted">Build a mixed MCQ set from any lectures. Exam mode hides feedback until you submit.</p>
-        </div>
+      <header className="animate-rise">
+        <h1 className="text-[1.9rem] leading-tight font-semibold tracking-tight">Practice exam</h1>
+        <p className="mt-1 text-muted">Build a mixed MCQ set from any lectures. Exam mode hides feedback until you submit.</p>
       </header>
 
-      <div className="card-surface animate-rise space-y-6 p-5 sm:p-6">
+      <div className="animate-rise space-y-7 border-t hairline pt-6">
         <div>
           <div className="mb-2.5 flex items-center justify-between">
-            <p className="font-semibold">Lectures</p>
+            <p className="kicker">Lectures · {picked.size} of {lectures.length}</p>
             <div className="flex gap-1">
               <button type="button" className="btn btn-ghost btn-xs rounded-full" onClick={() => setPicked(new Set(lectures.map((l) => l.id)))}>
                 All
@@ -73,18 +68,17 @@ export default function ExamPage() {
                   .filter((l) => l.category === k)
                   .map((l) => {
                     const on = picked.has(l.id);
-                    const t = TONE[c.tone];
                     return (
                       <button
                         key={l.id}
                         type="button"
                         aria-pressed={on}
                         onClick={() => toggle(l.id)}
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.82rem] font-medium ring-1 ring-inset transition-all duration-200 ${
-                          on ? `${t.soft} ${t.text} ${t.ring}` : "bg-transparent text-base-content/55 ring-base-content/12 hover:ring-base-content/25"
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.82rem] font-medium ring-1 ring-inset transition-[background-color,color,box-shadow,transform] duration-200 active:scale-95 ${
+                          on ? "bg-primary/10 text-primary ring-primary/25" : "bg-transparent text-base-content/55 ring-base-content/12 hover:ring-base-content/25"
                         }`}
                       >
-                        <CategoryIcon category={k} size={14} />
+                        <Check size={13} strokeWidth={2.6} className={`transition-all duration-200 ${on ? "w-[13px] opacity-100" : "w-0 opacity-0"}`} aria-hidden="true" />
                         {l.short}
                         <span className="opacity-60 tabular-nums">{l.mcqs.length}</span>
                       </button>
@@ -95,9 +89,9 @@ export default function ExamPage() {
           ))}
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-3">
-          <div>
-            <p className="mb-2 text-sm font-semibold">Questions</p>
+        <div className="divide-y divide-base-content/8 border-y hairline">
+          <div className="flex flex-wrap items-center justify-between gap-3 py-3">
+            <p className="font-medium">Questions</p>
             <Segmented
               label="Number of questions"
               value={count}
@@ -110,8 +104,8 @@ export default function ExamPage() {
               ]}
             />
           </div>
-          <div>
-            <p className="mb-2 text-sm font-semibold">Mode</p>
+          <div className="flex flex-wrap items-center justify-between gap-3 py-3">
+            <p className="font-medium">Mode</p>
             <Segmented
               label="Mode"
               value={mode}
@@ -122,8 +116,8 @@ export default function ExamPage() {
               ]}
             />
           </div>
-          <div>
-            <p className="mb-2 text-sm font-semibold">Focus</p>
+          <div className="flex flex-wrap items-center justify-between gap-3 py-3">
+            <p className="font-medium">Focus</p>
             <Segmented
               label="Question focus"
               value={focus}
@@ -136,7 +130,7 @@ export default function ExamPage() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t hairline pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
             <span className="inline-flex items-center gap-1.5">
               <ClipboardCheck size={15} /> {n} of {pool.length} available questions

@@ -40,7 +40,7 @@ export default function Dashboard() {
 
   const figures = [
     { label: "Sections read", value: `${stats.sectionsRead}`, sub: `of ${stats.sectionsTotal} · ${stats.readPct}%` },
-    { label: "Quiz accuracy", value: stats.accuracy == null ? "–" : `${stats.accuracy}%`, sub: `${stats.answered} questions answered` },
+    { label: "Quiz accuracy", value: stats.accuracy == null ? "–" : `${stats.accuracy}%`, sub: `${stats.answered} ${stats.answered === 1 ? "question" : "questions"} answered` },
     { label: "Cards mastered", value: `${stats.mastered}`, sub: `${stats.cardsSeen} of ${stats.cardsTotal} studied` },
     { label: "Study streak", value: `${stats.streak} ${stats.streak === 1 ? "day" : "days"}`, sub: `${stats.studyDays} active days` },
   ];
@@ -54,7 +54,7 @@ export default function Dashboard() {
           {name ? `, ${name}` : ""}
         </h1>
         <p className="mt-1 text-muted">
-          {stats.streak > 1 ? `You're on a ${stats.streak}-day streak. Keep it going.` : `${lectures.length} lectures, ${stats.cardsTotal} flashcards and ${allMcqs.length} practice questions are ready for you.`}
+          {stats.streak > 1 ? `${stats.streak}-day study streak.` : `${lectures.length} lectures, ${stats.cardsTotal} flashcards and ${allMcqs.length} practice questions.`}
         </p>
       </header>
 

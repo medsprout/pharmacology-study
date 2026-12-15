@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BookOpen, Check, Clock, FileText, Images, Languages, Layers, ListChecks, ListTree, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, Clock, FileText, Images, Layers, ListChecks, ListTree, X } from "lucide-react";
 import { lectureProgress, useStore } from "../lib/store.jsx";
 import Blocks, { Numbering } from "../components/Blocks.jsx";
 import { ArabicPanel, useArabic } from "../components/Arabic.jsx";
@@ -38,6 +38,87 @@ function ReadingProgress() {
 
 const minutes = (s) => Math.max(1, Math.round(stripMarkup(s.blocks.map(blockText).join(" ")).split(/\s+/).length / 200));
 
+const SIZES = [0.9, 1, 1.1, 1.2];
+const THEMES = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "system", label: "Auto" },
+];
+
+/** Apple Books-style "Aa": text size, the Arabic layer and appearance, in one small popover. */
+function ReadingControls() {
+  const { state, setSetting } = useStore();
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+  const size = state.settings.readerScale || 1;
+  const i = Math.max(0, SIZES.indexOf(size));
+  useEffect(() => {
+    if (!open) return;
+    const off = (e) => !box.current?.contains(e.target) && setOpen(false);
+    const esc = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", off);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", off);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+  return (
+    <div ref={box} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-label="Reading settings"
+        className={`grid h-[2.15rem] w-[2.6rem] place-items-center rounded-[0.6rem] font-serif text-[0.98rem] font-semibold transition-[background-color,transform] duration-200 active:scale-95 ${open ? "bg-primary/12 text-primary" : "bg-base-content/7 hover:bg-base-content/10"}`}
+      >
+        <span aria-hidden="true">
+          A<span className="text-[0.75em]">a</span>
+        </span>
+      </button>
+      {open && (
+        <div className="aa-pop animate-pop" role="dialog" aria-label="Reading settings">
+          <div className="aa-row">
+            <p className="aa-label">Text size</p>
+            <div className="aa-size">
+              <button type="button" onClick={() => setSetting("readerScale", SIZES[i - 1])} disabled={i === 0} aria-label="Smaller text" className="text-[0.82rem]">
+                A
+              </button>
+              <span className="aa-dots" aria-hidden="true">
+                {SIZES.map((x, k) => (
+                  <span key={x} className={k <= i ? "on" : ""} />
+                ))}
+              </span>
+              <button type="button" onClick={() => setSetting("readerScale", SIZES[i + 1])} disabled={i === SIZES.length - 1} aria-label="Larger text" className="text-[1.15rem]">
+                A
+              </button>
+            </div>
+          </div>
+          <div className="aa-row">
+            <p className="aa-label">Arabic explanation</p>
+            <Segmented
+              label="Arabic explanation"
+              value={state.settings.showArabic ? "both" : "en"}
+              onChange={(v) => setSetting("showArabic", v === "both")}
+              options={[
+                { value: "en", label: "On tap" },
+                { value: "both", label: "Always open" },
+              ]}
+            />
+          </div>
+          <div className="aa-row">
+            <p className="aa-label">Appearance</p>
+            <Segmented label="Appearance" value={state.settings.theme} onChange={(v) => setSetting("theme", v)} options={THEMES} />
+          </div>
+          <p className="mt-3 hidden text-[0.72rem] text-faint lg:block">
+            <kbd className="kbd kbd-xs">J</kbd> <kbd className="kbd kbd-xs">K</kbd> next and previous section
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function SectionNav({ lecture, active, visited, onJump, className = "" }) {
   return (
     <nav aria-label="Sections" className={className}>
@@ -74,6 +155,8 @@ function Notes({ lecture, onSlide }) {
   const showAll = Boolean(state.settings.showArabic);
   const [arOpen, setArOpen] = useState({});
   const arIsOpen = (id) => arOpen[id] ?? showAll;
+  // Switching the reading mode applies to every section again.
+  useEffect(() => setArOpen({}), [showAll]);
   const [params, setParams] = useSearchParams();
   const [active, setActive] = useState(lecture.sections[0].id);
   const [toc, setToc] = useState(false);
@@ -143,35 +226,28 @@ function Notes({ lecture, onSlide }) {
   const recall = useMemo(() => recallBySection(lecture, allFlashcards.filter((c) => c.lectureId === lecture.id)), [lecture]);
   const activeIdx = lecture.sections.findIndex((s) => s.id === active);
 
+  // J / K move to the next / previous section, as in a reader app.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.("input,textarea,select,[contenteditable]")) return;
+      const k = e.key.toLowerCase();
+      if (k !== "j" && k !== "k") return;
+      const i = lecture.sections.findIndex((x) => x.id === active) + (k === "j" ? 1 : -1);
+      const to = lecture.sections[i];
+      if (to) {
+        e.preventDefault();
+        jump(to.id);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, lecture]);
+
   return (
     <div className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_14rem]">
       <Numbering.Provider value={numbers}>
-        <article className="reader min-w-0">
-          {arabic && (
-            <div className="measure mb-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              <p className="flex items-center gap-2 text-[0.86rem] text-muted">
-                <Languages size={15} aria-hidden="true" />
-                <span>
-                  Reading mode <span className="text-faint">·</span>{" "}
-                  <span lang="ar" dir="rtl" className="font-arabic">
-                    الشرح العربي متاح لكل قسم
-                  </span>
-                </span>
-              </p>
-              <Segmented
-                label="Reading mode"
-                value={showAll ? "both" : "en"}
-                onChange={(v) => {
-                  setArOpen({});
-                  setSetting("showArabic", v === "both");
-                }}
-                options={[
-                  { value: "en", label: "English" },
-                  { value: "both", label: "English + عربي" },
-                ]}
-              />
-            </div>
-          )}
+        <article className="reader min-w-0" style={{ zoom: state.settings.readerScale || 1 }}>
           {lecture.sections.map((s, i) => (
             <section
               key={s.id}
@@ -183,17 +259,12 @@ function Notes({ lecture, onSlide }) {
             >
               <header className="lsec-h measure mb-7">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="flex items-center gap-2.5">
-                    <span className="lsec-n tabular-nums" aria-hidden="true">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="kicker">
-                      <span className="sr-only">Section {i + 1} · </span>
-                      {i + 1} of {lecture.sections.length}
-                    </span>
-                    <span className="flex items-center gap-1 text-[0.75rem] text-faint">
-                      <Clock size={12} aria-hidden="true" /> {minutes(s)} min
-                    </span>
+                  <p className="kicker flex items-center gap-1.5 tabular-nums">
+                    <span className="lsec-n">Section {i + 1}</span>
+                    <span>of {lecture.sections.length}</span>
+                    <span aria-hidden="true">·</span>
+                    <Clock size={11} aria-hidden="true" />
+                    <span>{minutes(s)} min</span>
                   </p>
                   {lecture.slides && s.slide && (
                     <button type="button" onClick={() => onSlide(s.slide)} className="inline-flex items-center gap-1 text-[0.78rem] text-muted transition-colors hover:text-primary">
@@ -266,7 +337,7 @@ function Notes({ lecture, onSlide }) {
       <button
         type="button"
         onClick={() => setToc(true)}
-        className="glass shadow-float fixed right-4 bottom-[5.6rem] z-30 flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium xl:hidden"
+        className="toc-fab glass shadow-float fixed right-4 bottom-[calc(4.4rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-transform active:scale-95 xl:hidden"
         aria-label="Open contents"
       >
         <span className="relative grid size-[1.35rem] place-items-center" aria-hidden="true">
@@ -347,7 +418,10 @@ export default function Lecture() {
               </span>
             </p>
           </div>
-          <Segmented label="Lecture view" value={tab} onChange={setTab} options={options} className="shrink-0 self-start lg:self-auto" />
+          <div className="flex shrink-0 items-center gap-2 self-start lg:self-auto">
+            <Segmented label="Lecture view" value={tab} onChange={setTab} options={options} className="seg-compact" />
+            {tab === "notes" && <ReadingControls hasArabic />}
+          </div>
         </div>
         {tab === "notes" && <p className="mt-6 max-w-3xl border-t border-base-content/10 pt-5 font-serif text-[1.15rem] leading-relaxed text-base-content/80">{lecture.summary}</p>}
       </header>

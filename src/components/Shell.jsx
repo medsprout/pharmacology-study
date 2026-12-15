@@ -95,7 +95,7 @@ function Sidebar({ collapsed, onToggle }) {
 
   return (
     <aside
-      className={`glass shadow-float fixed top-3 bottom-3 left-3 z-40 hidden flex-col overflow-hidden rounded-[1.35rem] transition-[width] duration-500 ease-[var(--ease-spring)] lg:flex ${collapsed ? "w-[4.25rem]" : "w-[16.5rem]"}`}
+      className={`glass fixed top-3 bottom-3 left-3 z-40 hidden flex-col overflow-hidden rounded-[1.35rem] transition-[width] duration-500 ease-[var(--ease-spring)] lg:flex ${collapsed ? "w-[4.25rem]" : "w-[16.5rem]"}`}
       aria-label="Sidebar"
     >
       <div className={`flex items-center gap-2.5 px-3.5 pt-4 pb-3 ${collapsed ? "justify-center px-0" : ""}`}>
@@ -129,11 +129,11 @@ function Sidebar({ collapsed, onToggle }) {
                 title={collapsed ? n.label : undefined}
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-[0.7rem] px-2.5 py-[0.45rem] text-[0.9rem] font-medium transition-all duration-200 ${collapsed ? "justify-center" : ""} ${
-                    isActive ? "bg-primary text-primary-content shadow-sm" : "text-base-content/80 hover:bg-base-content/6"
+                    isActive ? "bg-primary/12 text-primary" : "text-base-content/80 hover:bg-base-content/6 active:bg-base-content/10"
                   }`
                 }
               >
-                <n.icon size={18} strokeWidth={1.9} aria-hidden="true" />
+                <n.icon size={18} strokeWidth={1.8} aria-hidden="true" />
                 {!collapsed && n.label}
               </NavLink>
             </li>
@@ -189,17 +189,23 @@ function Sidebar({ collapsed, onToggle }) {
 
 function MobileTabs() {
   return (
-    <nav className="glass shadow-float fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 rounded-[1.35rem] lg:hidden" aria-label="Main">
-      <ul className="grid grid-cols-5">
+    <nav className="tabbar chrome fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Main">
+      <ul className="mx-auto grid max-w-lg grid-cols-5">
         {NAV.map((n) => (
           <li key={n.to}>
             <NavLink
               to={n.to}
               end={n.end}
-              className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-[0.66rem] font-medium transition-colors ${isActive ? "text-primary" : "text-base-content/60"}`}
+              className={({ isActive }) =>
+                `group flex flex-col items-center gap-[3px] pt-2 pb-1.5 text-[0.65rem] font-medium tracking-[0.01em] transition-colors duration-200 ${isActive ? "text-primary" : "text-base-content/55"}`
+              }
             >
-              <n.icon size={21} strokeWidth={1.9} aria-hidden="true" />
-              {n.label}
+              {({ isActive }) => (
+                <>
+                  <n.icon size={23} strokeWidth={isActive ? 2.2 : 1.7} className="transition-transform duration-200 group-active:scale-90" aria-hidden="true" />
+                  {n.label}
+                </>
+              )}
             </NavLink>
           </li>
         ))}
@@ -237,6 +243,26 @@ export default function Shell({ children }) {
     window.scrollTo({ top: 0 });
   }, [pathname]);
 
+  // While reading a lecture, the tab bar steps aside on the way down and comes back on the way up.
+  const reading = pathname.startsWith("/lecture/") && !/\/(quiz|cards|slides)$/.test(pathname);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!reading) return root.classList.remove("bars-hidden");
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      const nearEnd = y + innerHeight > document.documentElement.scrollHeight - 80;
+      if (y < 160 || nearEnd || y < last - 6) root.classList.remove("bars-hidden");
+      else if (y > last + 6) root.classList.add("bars-hidden");
+      last = y;
+    };
+    window.addEventListener("scroll", on, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", on);
+      root.classList.remove("bars-hidden");
+    };
+  }, [reading]);
+
   const closeSpot = useCallback(() => setSpot(false), []);
   const closeSettings = useCallback(() => setSettings(false), []);
   const ThemeIcon = THEME_ICON[state.settings.theme];
@@ -250,8 +276,8 @@ export default function Shell({ children }) {
       <Sidebar collapsed={collapsed} onToggle={() => setSetting("sidebarCollapsed", !collapsed)} />
 
       <div className={`transition-[padding] duration-500 ease-[var(--ease-spring)] ${collapsed ? "lg:pl-[5.5rem]" : "lg:pl-[18.25rem]"}`}>
-        <header className="sticky top-0 z-30 px-3 pt-3 lg:pr-3 lg:pl-0">
-          <div className="glass shadow-float flex h-13 items-center gap-2 rounded-[1.1rem] pr-2 pl-3 sm:gap-3 sm:pl-4">
+        <header className="sticky top-0 z-30 lg:pt-3 lg:pr-3">
+          <div className="topbar chrome box-content flex h-12 items-center gap-2 pt-[env(safe-area-inset-top)] pr-2 pl-3 sm:gap-3 sm:pl-4 lg:h-13 lg:pt-0">
             <Link to="/" className="shrink-0 lg:hidden" aria-label="Home">
               <img src="./favicon.svg" alt="" className="size-7 rounded-[0.5rem]" />
             </Link>
@@ -285,7 +311,7 @@ export default function Shell({ children }) {
               <button
                 type="button"
                 onClick={() => setSettings(true)}
-                className="ml-0.5 grid size-8 place-items-center rounded-full bg-gradient-to-br from-primary to-secondary text-[0.72rem] font-semibold text-white shadow-sm"
+                className="ml-0.5 grid size-8 place-items-center rounded-full bg-primary/12 text-[0.75rem] font-semibold text-primary transition-transform active:scale-95"
                 aria-label="Profile and settings"
               >
                 {(state.settings.name || "Student").slice(0, 1).toUpperCase()}
@@ -294,7 +320,7 @@ export default function Shell({ children }) {
           </div>
         </header>
 
-        <main id="main" className="mx-auto w-full max-w-[78rem] px-3 pt-5 pb-28 sm:px-5 lg:px-6 lg:pb-12">
+        <main id="main" className="mx-auto w-full max-w-[78rem] px-4 pt-6 pb-28 sm:px-5 lg:px-6 lg:pb-12">
           {children}
         </main>
       </div>

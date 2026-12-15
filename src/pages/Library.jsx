@@ -50,7 +50,7 @@ export default function Library() {
             {lectures.length} lectures · {lectures.reduce((n, l) => n + l.sections.length, 0)} sections
           </p>
         </div>
-        <div className="-mx-3 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0">
+        <div className="no-scrollbar -mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
           <Segmented
             label="Filter by category"
             value={cat}
