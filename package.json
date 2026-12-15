@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "node scripts/licenses.mjs && vite build",
     "lint": "oxlint",
+    "test:responsive": "node scripts/responsive-audit.mjs",
     "preview": "vite preview",
     "licenses": "node scripts/licenses.mjs",
     "audit": "npm audit --omit=dev && node scripts/licenses.mjs && node scripts/scan-secrets.mjs"

@@ -130,7 +130,7 @@ export function D2Occupancy() {
           {Array.from({ length: receptors }, (_, i) => (
             <div
               key={i}
-              className={`grid aspect-square place-items-center rounded-lg text-[0.65rem] font-semibold transition-all duration-300 ${
+              className={`grid aspect-square place-items-center rounded-lg text-[0.6875rem] font-semibold transition-all duration-300 ${
                 i < blocked ? "bg-primary text-primary-content scale-95" : "bg-base-content/7 text-base-content/40"
               }`}
             >
@@ -180,7 +180,7 @@ function Enzyme({ name, blocked, by }) {
         ↓
       </span>
       <span className={`rounded-full px-2 py-0.5 font-semibold transition-colors ${blocked ? "bg-error/15 text-error line-through decoration-2" : "bg-warning/15 text-warning"}`}>{name}</span>
-      {blocked && <span className="animate-pop text-[0.68rem] font-medium text-error">blocked by {by}</span>}
+      {blocked && <span className="animate-pop text-[0.6875rem] font-medium text-error">blocked by {by}</span>}
       <span className="text-faint" aria-hidden="true">
         ↓
       </span>

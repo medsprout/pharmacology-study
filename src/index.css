@@ -465,7 +465,7 @@ body {
   gap: 0.3rem;
   margin-inline-end: 0.5rem;
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0.06em;
@@ -1046,8 +1046,11 @@ body {
 .flip-scene {
   perspective: 1600px;
 }
+/* Both faces share one grid cell, so the card is as tall as its longer face: a long answer
+   grows the card instead of being cut off by a fixed height. */
 .flip-card {
   position: relative;
+  display: grid;
   transform-style: preserve-3d;
   transition: transform 0.7s var(--ease-spring);
 }
@@ -1055,8 +1058,8 @@ body {
   transform: rotateY(180deg);
 }
 .flip-face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  min-width: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
@@ -1195,7 +1198,7 @@ body {
   width: 1.3rem;
   height: 1.3rem;
   border-radius: 99px;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 650;
   color: var(--color-secondary);
   background: color-mix(in oklab, var(--color-secondary) 11%, transparent);

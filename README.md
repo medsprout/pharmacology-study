@@ -18,7 +18,10 @@ Lecture content lives as structured data in `src/data/lectures/`. Each block (ta
 npm install
 npm run dev      # development server
 npm run build    # production build into dist/
+npm run test:responsive   # with the dev server running: layout audit at 13 screen sizes
 ```
+
+`test:responsive` opens every page and the main overlays (search, menus, contents sheet, Arabic panels, flashcard back) in an installed Chrome or Edge, from a 320px phone to a 2560px display, and fails on sideways overflow, content poking out of the screen, clipped text, text under 11px, touch targets under 24px and overlapping controls. Pass `--shots <dir>` to save a screenshot of each check.
 
 Built with Vite, React, Tailwind CSS and daisyUI. The live site is the contents of `dist/` served from the `gh-pages` branch; rebuild and push that branch to update it.
 

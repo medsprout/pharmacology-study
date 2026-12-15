@@ -177,13 +177,13 @@ function Sidebar({ collapsed, onToggle }) {
 
       <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pb-4">
         <nav aria-label="Main">
-          {!collapsed && <p className="frame-muted mb-1.5 px-3 text-[0.68rem] font-semibold tracking-wider uppercase">Study</p>}
+          {!collapsed && <p className="frame-muted mb-1.5 px-3 text-[0.6875rem] font-semibold tracking-wider uppercase">Study</p>}
           <ul className="space-y-0.5">
             {STUDY.map((n) => (
               <NavItem key={n.to} item={n} collapsed={collapsed} pathname={pathname} />
             ))}
           </ul>
-          {!collapsed ? <p className="frame-muted mt-5 mb-1.5 px-3 text-[0.68rem] font-semibold tracking-wider uppercase">Plan</p> : <div className="mx-auto my-3 h-px w-6 bg-frame-content/12" />}
+          {!collapsed ? <p className="frame-muted mt-5 mb-1.5 px-3 text-[0.6875rem] font-semibold tracking-wider uppercase">Plan</p> : <div className="mx-auto my-3 h-px w-6 bg-frame-content/12" />}
           <ul className="space-y-0.5">
             {PLAN.map((n) => (
               <NavItem key={n.to} item={n} collapsed={collapsed} pathname={pathname} />
@@ -193,7 +193,7 @@ function Sidebar({ collapsed, onToggle }) {
 
         {!collapsed && (
           <div className="mt-5">
-            <p className="frame-muted mb-1.5 px-3 text-[0.68rem] font-semibold tracking-wider uppercase">Your subjects</p>
+            <p className="frame-muted mb-1.5 px-3 text-[0.6875rem] font-semibold tracking-wider uppercase">Your subjects</p>
             <ul className="space-y-0.5">
               {Object.entries(categories).map(([k, c]) => {
                 const p = subjectProgress(state, k);
@@ -255,7 +255,7 @@ function ProfileButtonStatic({ name, year }) {
 
 function SiteFooter() {
   return (
-    <footer className="mx-auto flex w-full max-w-[80rem] flex-col gap-2 border-t border-base-content/8 px-4 pt-5 pb-32 text-[0.78rem] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 lg:pb-8">
+    <footer className="mx-auto flex w-full max-w-[clamp(80rem,70vw,100rem)] flex-col gap-2 border-t border-base-content/8 px-4 pt-5 pb-32 text-[0.78rem] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 lg:pb-8">
       <p>{COPYRIGHT}</p>
       <nav aria-label="Legal">
         <ul className="flex flex-wrap gap-x-4 gap-y-1">
@@ -284,7 +284,7 @@ function MobileTabs() {
               <Link
                 to={n.to}
                 aria-current={on ? "page" : undefined}
-                className={`group flex flex-col items-center gap-0.5 rounded-[1.2rem] py-1 text-[0.64rem] font-semibold transition-colors ${on ? "text-frame-content" : "frame-muted"}`}
+                className={`group flex flex-col items-center gap-0.5 rounded-[1.2rem] py-1 text-[0.6875rem] font-semibold transition-colors ${on ? "text-frame-content" : "frame-muted"}`}
               >
                 <span className={`grid h-8 w-12 place-items-center rounded-full transition-[background-color,transform] duration-200 group-active:scale-90 ${on ? "bg-mint text-mint-ink" : ""}`}>
                   <n.icon size={20} strokeWidth={on ? 2.2 : 1.8} aria-hidden="true" />
@@ -367,12 +367,12 @@ export default function Shell({ children }) {
                 <button
                   type="button"
                   onClick={() => setSpot(true)}
-                  className="hidden h-10 items-center gap-2.5 rounded-full bg-frame-content/8 pr-2 pl-4 text-[0.85rem] text-frame-content/60 transition-colors hover:bg-frame-content/12 md:flex"
+                  className="hidden h-10 w-[clamp(18rem,30vw,22rem)] items-center gap-2.5 rounded-full bg-frame-content/8 pr-2 pl-4 text-[0.85rem] text-frame-content/60 transition-colors hover:bg-frame-content/12 md:flex"
                   aria-label="Search"
                 >
-                  <Search size={16} aria-hidden="true" />
-                  <span className="w-32 text-left lg:w-52">Search lectures, drugs…</span>
-                  <kbd className="rounded-full bg-frame-content/10 px-2 py-0.5 text-[0.7rem] font-semibold text-frame-content/70">{isMac ? "⌘K" : "Ctrl K"}</kbd>
+                  <Search size={16} className="shrink-0" aria-hidden="true" />
+                  <span className="min-w-0 flex-1 truncate text-left">Search lectures, drugs…</span>
+                  <kbd className="shrink-0 rounded-full bg-frame-content/10 px-2 py-0.5 text-[0.7rem] font-semibold whitespace-nowrap text-frame-content/70">{isMac ? "⌘K" : "Ctrl K"}</kbd>
                 </button>
                 <button type="button" onClick={() => setSpot(true)} className="frame-btn md:hidden" aria-label="Search">
                   <Search size={19} />
@@ -383,7 +383,7 @@ export default function Shell({ children }) {
           </header>
 
           <div className="canvas lg:mr-3">
-            <main id="main" className="mx-auto w-full max-w-[80rem] px-4 pt-6 pb-10 sm:px-6 lg:px-8 lg:pt-8">
+            <main id="main" className="mx-auto w-full max-w-[clamp(80rem,70vw,100rem)] px-4 pt-6 pb-10 sm:px-6 lg:px-8 lg:pt-8">
               {children}
             </main>
             <SiteFooter />

@@ -23,23 +23,24 @@ function ContinueCard({ state }) {
   const t = TONE[categories[current.category].tone];
   const next = current.sections.slice(i + 1, i + 3);
   return (
-    <section className={`relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-6 sm:p-7 ${t.tile}`} aria-labelledby="continue">
+    <section className={`@container relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-6 sm:p-7 ${t.tile}`} aria-labelledby="continue">
       <span className="pointer-events-none absolute -top-16 -right-16 size-56 rounded-full bg-base-100/30" aria-hidden="true" />
-      <div className="relative flex items-start gap-5">
-        <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1.5 text-[0.8rem] font-semibold">
-            <CategoryIcon category={current.category} size={14} /> {recent.length ? "Continue learning" : "Start here"} · {categories[current.category].short}
-          </p>
-          <h2 id="continue" className="mt-3 text-[1.7rem] leading-[1.1] font-bold tracking-[-0.03em] text-base-content sm:text-[2.05rem]">
-            {current.title}
-          </h2>
-          <p className="mt-2 text-[0.92rem] font-medium text-base-content/70">
-            Section {i + 1} of {current.sections.length}: {sec.title}
-          </p>
-        </div>
+      {/* Laid out by the card's own width. Narrow (a phone): the play button shares the short kicker
+          line and the title gets the full width under it. From 26rem: the button sits beside the
+          whole title block. Either way the title never runs under the button. */}
+      <div className="relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 @[26rem]:items-start">
+        <p className="flex items-center gap-1.5 text-[0.8rem] font-semibold">
+          <CategoryIcon category={current.category} size={14} /> {recent.length ? "Continue learning" : "Start here"} · {categories[current.category].short}
+        </p>
+        <h2 id="continue" className="col-span-2 mt-3 text-[clamp(1.6rem,1rem+3.2cqi,2.05rem)] leading-[1.1] font-bold tracking-[-0.03em] break-words text-base-content @[26rem]:col-span-1">
+          {current.title}
+        </h2>
+        <p className="col-span-2 mt-2 text-[0.92rem] font-medium text-base-content/70 @[26rem]:col-span-1">
+          Section {i + 1} of {current.sections.length}: {sec.title}
+        </p>
         <Link
           to={`/lecture/${current.id}?s=${sec.id}`}
-          className="group relative grid size-16 shrink-0 place-items-center rounded-full bg-base-100 text-base-content shadow-[var(--e-2)] transition-transform duration-300 ease-[var(--ease-spring)] hover:scale-105 active:scale-95 sm:size-[4.5rem]"
+          className="group relative col-start-2 row-start-1 grid size-14 shrink-0 place-items-center rounded-full bg-base-100 text-base-content shadow-[var(--e-2)] transition-transform duration-300 ease-[var(--ease-spring)] hover:scale-105 active:scale-95 @[26rem]:row-span-3 @[26rem]:size-16 sm:@[26rem]:size-[4.5rem]"
           aria-label={`${recent.length ? "Resume" : "Begin"} ${current.title}`}
         >
           <span className="absolute inset-[-6px] rounded-full border-2 border-base-100/70" aria-hidden="true" />
@@ -147,7 +148,7 @@ export default function Dashboard() {
           <ContinueCard state={state} />
         </div>
 
-        <div className="animate-rise grid gap-5" style={{ animationDelay: "80ms" }}>
+        <div className="animate-rise grid gap-5 md:grid-cols-2 lg:grid-cols-1" style={{ animationDelay: "80ms" }}>
           <section className="surface p-5" aria-labelledby="streak">
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -178,7 +179,7 @@ export default function Dashboard() {
 
       <section className="animate-rise" style={{ animationDelay: "120ms" }} aria-labelledby="subjects">
         <SectionHeader id="subjects" title="Your subjects" sub="Pharmacology, organised by body system" action={<TextLink to="/subjects">All subjects</TextLink>} />
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-3 sm:gap-4">
           {Object.keys(categories).map((k) => (
             <SubjectTile key={k} k={k} progress={subjectProgress(state, k)} />
           ))}
@@ -193,7 +194,7 @@ export default function Dashboard() {
           </Suspense>
         </section>
 
-        <div className="grid gap-5">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-1">
           <section className="surface p-5" aria-labelledby="revision">
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -212,7 +213,7 @@ export default function Dashboard() {
               {upcoming.map((u, i) => (
                 <div key={i} className="flex flex-1 flex-col items-center gap-1">
                   <div className={`w-full rounded-md ${i === 0 ? "bg-lav-ink" : "bg-lav"}`} style={{ height: `${Math.max(4, (u.count / maxUp) * 44)}px`, transition: "height .8s var(--ease-spring)" }} title={`${u.count} cards`} />
-                  <span className="text-[0.62rem] font-medium text-faint">{i === 0 ? "Today" : new Date(Date.now() + i * 864e5).toLocaleDateString(undefined, { weekday: "short" })}</span>
+                  <span className="text-[0.6875rem] font-medium text-faint">{i === 0 ? "Today" : new Date(Date.now() + i * 864e5).toLocaleDateString(undefined, { weekday: "short" })}</span>
                 </div>
               ))}
             </div>

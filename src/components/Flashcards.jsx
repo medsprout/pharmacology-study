@@ -122,7 +122,7 @@ export default function Flashcards({ cards: initial, emptyText = "No cards here.
         <button
           type="button"
           onClick={() => setFlipped((f) => !f)}
-          className={`flip-card block h-[17rem] w-full text-left sm:h-[19rem] ${flipped ? "is-flipped" : ""}`}
+          className={`flip-card min-h-[17rem] w-full text-left sm:min-h-[19rem] ${flipped ? "is-flipped" : ""}`}
           aria-label={flipped ? "Show question" : "Show answer"}
         >
           <div className="flip-face card-surface flex flex-col p-6 sm:p-8">
@@ -137,7 +137,7 @@ export default function Flashcards({ cards: initial, emptyText = "No cards here.
           </div>
           <div className="flip-face flip-back card-surface flex flex-col border-t-2 !border-t-secondary p-6 sm:p-8" aria-hidden={!flipped}>
             <p className="kicker !text-secondary">Answer</p>
-            <p className="m-auto max-w-lg overflow-y-auto text-center text-[1.08rem] leading-relaxed sm:text-[1.2rem]">
+            <p className="m-auto max-w-lg text-center text-[1.08rem] leading-relaxed text-pretty break-words sm:text-[1.2rem]">
               <Inline text={card.a} />
             </p>
           </div>

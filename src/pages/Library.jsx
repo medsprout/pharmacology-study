@@ -90,7 +90,7 @@ export default function Library() {
       </div>
 
       {list.length ? (
-        <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <ol className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-4">
           {list.map((l) => (
             <LectureCard key={l.id} l={l} n={lectures.indexOf(l) + 1} state={state} />
           ))}

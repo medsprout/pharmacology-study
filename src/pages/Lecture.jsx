@@ -279,7 +279,7 @@ function Notes({ lecture, onSlide }) {
                     <span>{minutes(s)} min</span>
                   </p>
                   {lecture.slides && s.slide && (
-                    <button type="button" onClick={() => onSlide(s.slide)} className="inline-flex items-center gap-1 text-[0.78rem] text-muted transition-colors hover:text-primary">
+                    <button type="button" onClick={() => onSlide(s.slide)} className="inline-flex min-h-6 items-center gap-1 text-[0.78rem] text-muted transition-colors hover:text-primary">
                       <Images size={13} aria-hidden="true" /> Slide {s.slide}
                     </button>
                   )}
@@ -431,7 +431,8 @@ export default function Lecture() {
   if (isLocked(lecture.id)) return <LockedLecture lecture={lecture} />;
 
   return (
-    <div>
+    // Reading keeps a book-like width on very wide screens; other pages use the wider canvas.
+    <div className="mx-auto max-w-[80rem]">
       {tab === "notes" && <ReadingProgress />}
       <header className="animate-rise mb-8">
         <div className="flex flex-col gap-4 py-1 lg:flex-row lg:items-end lg:justify-between">

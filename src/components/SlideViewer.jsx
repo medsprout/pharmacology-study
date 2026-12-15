@@ -105,7 +105,7 @@ export default function SlideViewer({ slides, title, page, onPage }) {
             className={`relative shrink-0 overflow-hidden rounded-lg ring-2 transition-all duration-200 ${k === n ? "ring-primary" : "opacity-70 ring-transparent hover:opacity-100"}`}
           >
             <SlideImg slides={slides} n={k} alt="" sizes={THUMB} loading="lazy" className="w-28" />
-            <span className="absolute right-1 bottom-1 rounded bg-black/55 px-1 text-[0.6rem] font-semibold text-white">{k}</span>
+            <span className="absolute right-1 bottom-1 rounded bg-black/55 px-1 text-[0.6875rem] font-semibold text-white">{k}</span>
           </button>
         ))}
       </div>

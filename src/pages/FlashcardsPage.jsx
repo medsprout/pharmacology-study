@@ -94,7 +94,7 @@ export default function FlashcardsPage() {
 
       <section aria-labelledby="decks">
         <SectionHeader id="decks" title="Decks by lecture" sub="A card counts as mastered once it reaches box 4 or 5." />
-        <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-3">
           {stats.map(({ l, total, seen, mastered, due: d }) => {
             const tone = categories[l.category].tone;
             return (

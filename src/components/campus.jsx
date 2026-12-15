@@ -50,7 +50,7 @@ export function SectionHeader({ title, sub, action, id }) {
 
 export function TextLink({ to, children }) {
   return (
-    <Link to={to} className="group inline-flex shrink-0 items-center gap-1 text-[0.85rem] font-semibold text-primary">
+    <Link to={to} className="group inline-flex min-h-6 shrink-0 items-center gap-1 text-[0.85rem] font-semibold text-primary">
       {children}
       <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
     </Link>
@@ -87,11 +87,15 @@ export function SubjectTile({ k, progress, className = "" }) {
   const c = categories[k];
   const t = TONE[c.tone];
   return (
-    <Link to={`/subjects/${k}`} className={`group relative flex min-h-[9.5rem] flex-col rounded-[1.5rem] p-4 sm:min-h-[10.5rem] sm:p-5 transition-transform duration-300 ease-[var(--ease-spring)] hover:-translate-y-0.5 active:scale-[0.99] ${t.tile} ${className}`}>
-      <span className="absolute top-3.5 right-3.5 grid size-9 place-items-center rounded-full bg-base-100/70 sm:top-4 sm:right-4 sm:size-10 transition-transform duration-300 group-hover:scale-105">
-        <CategoryIcon category={k} size={18} />
+    <Link to={`/subjects/${k}`} className={`@container group relative flex min-h-[9.5rem] flex-col rounded-[1.5rem] p-4 sm:min-h-[10.5rem] sm:p-5 transition-transform duration-300 ease-[var(--ease-spring)] hover:-translate-y-0.5 active:scale-[0.99] ${t.tile} ${className}`}>
+      {/* The tile lays itself out by its own width: when narrow, the badge sits above
+          the title; wide enough, beside it. Either way it is in the flow, so it never covers the name. */}
+      <span className="flex flex-col-reverse gap-2.5 @[13rem]:flex-row @[13rem]:items-start @[13rem]:justify-between @[13rem]:gap-3">
+        <span className="min-w-0 text-[1rem] leading-tight font-bold tracking-[-0.02em] break-words text-base-content @[12rem]:text-[1.12rem]">{c.label}</span>
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-base-100/70 transition-transform duration-300 group-hover:scale-105 sm:size-10">
+          <CategoryIcon category={k} size={18} />
+        </span>
       </span>
-      <span className="pr-10 text-[1rem] leading-tight font-bold sm:pr-12 sm:text-[1.12rem] tracking-[-0.02em] text-base-content">{c.label}</span>
       <span className="mt-1 text-[0.8rem] font-medium">
         {progress.lectures.length} lectures · {progress.done} completed
       </span>
@@ -126,7 +130,7 @@ export function WeekStreak({ days }) {
           >
             {x.on ? <Check size={14} strokeWidth={3} aria-hidden="true" /> : null}
           </span>
-          <span className={`text-[0.68rem] font-semibold ${x.today ? "text-base-content" : "text-base-content/45"}`}>{x.label}</span>
+          <span className={`text-[0.6875rem] font-semibold ${x.today ? "text-base-content" : "text-base-content/45"}`}>{x.label}</span>
         </li>
       ))}
     </ol>
