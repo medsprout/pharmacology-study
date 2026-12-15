@@ -35,7 +35,7 @@ Severity uses the OWASP risk rating (likelihood × impact) for this product as d
 
 | ID | Severity | Finding | Status |
 | --- | --- | --- | --- |
-| H1 | High (privacy) | Owner's personal email address in the author metadata of 14 public commits on `main` | **Open: needs owner approval** |
+| H1 | High (privacy) | Owner's personal email address in the author metadata of 14 public commits on `main` | **Fixed (history rewritten); GitHub's cached copies remain** |
 | H2 | High (IP, by design) | All educational content ships in public JavaScript and in the public source repository | **Open: architectural** |
 | M1 | Medium (legal) | Lecture slides and lecture material belong to the lecturers and the college; permission to publish them is not recorded | **Open: owner action** |
 | M2 | Medium | State from `localStorage` and restored backups was merged into the store without validation | **Fixed and tested** |
@@ -55,10 +55,18 @@ Severity uses the OWASP risk rating (likelihood × impact) for this product as d
   0 matches across all historical blobs. `gh-pages` is clean.
 - **Risk:** anyone can read it from the commit pages or `.patch` URLs and use it for spam, phishing
   or account targeting, and it links the product to the person.
-- **Fix (prepared, not run):** rewrite those commits' author and committer to the GitHub noreply
-  address, then force-push `main`. This changes commit IDs, and GitHub may keep cached views of the
-  old commits for a while. Then turn on GitHub › Settings › Emails › "Keep my email addresses
-  private" and "Block command line pushes that expose my email".
+- **Fix (done 15 December 2026, approved by the owner):** `git filter-branch --env-filter` rewrote
+  the author and committer of those 14 commits to `364790016+medsprout@users.noreply.github.com`,
+  and `main` was force-pushed with `--force-with-lease`. The file tree is identical and all 24
+  commits are kept. Afterwards the GitHub API listed only the no-reply address (48 author and
+  committer entries), and the owner's name and email matched 0 lines across the rewritten metadata and
+  patches. The 6 remaining "gmail" matches are open-source authors' copyright lines in the licence record.
+- **Residual risk:** GitHub still serves the orphaned pre-rewrite commits to anyone with their exact
+  IDs, which the repository's public activity feed exposes. Only GitHub Support can purge them
+  (request "remove cached views of sensitive data" for `medsprout/pharmacology-study`). Existing
+  clones or forks keep the old history.
+- **Owner settings:** turn on GitHub › Settings › Emails › "Keep my email addresses private" and
+  "Block command line pushes that expose my email", so web edits and pushes can't reintroduce it.
 
 ### H2. Content is public by construction
 
@@ -169,7 +177,7 @@ clicked in the test browser), and anything server-side, because there is no serv
 
 ## 6. Remaining risks
 
-1. **H1 is open** until the history rewrite is approved and pushed.
+1. **H1 residual:** GitHub keeps cached copies of the old commits until GitHub Support purges them.
 2. **H2 is open by design.** Content can be copied from the bundle and the public repository. Legal
    notices deter but don't prevent it. Premium cannot be sold safely on this architecture.
 3. **M1** is a legal exposure, not a code defect, and needs the lecturers' permission.
