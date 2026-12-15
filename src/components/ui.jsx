@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Brain, Droplets, HeartPulse, Syringe, X } from "lucide-react";
 import { categories } from "../data/index.js";
+import { AnimatePresence, fade, m, pop, useFocusTrap } from "./motion.jsx";
 import { lookupTerm } from "../data/glossary.js";
 
 const ICONS = { Brain, Syringe, HeartPulse, Droplets };
@@ -195,11 +196,13 @@ export function Modal({ open, onClose, title, children, wide = false, labelledBy
       prev?.focus?.();
     };
   }, [open, onClose]);
-  if (!open) return null;
+  useFocusTrap(panel, open);
   return (
+    <AnimatePresence>
+      {open && (
     <div className="fixed inset-0 z-50 flex items-start justify-center p-3 pt-[10vh] sm:p-6 sm:pt-[12vh]" role="dialog" aria-modal="true" aria-labelledby={labelledBy} aria-label={labelledBy ? undefined : title}>
-      <div className="animate-fade absolute inset-0 bg-black/25 backdrop-blur-[3px]" onClick={onClose} aria-hidden="true" />
-      <div ref={panel} className={`glass-strong shadow-float animate-pop relative w-full overflow-hidden rounded-2xl ${wide ? "max-w-2xl" : "max-w-md"}`}>
+      <m.div {...fade} className="absolute inset-0 bg-black/25 backdrop-blur-[3px]" onClick={onClose} aria-hidden="true" />
+      <m.div {...pop} ref={panel} className={`glass-strong shadow-float relative w-full overflow-hidden rounded-2xl ${wide ? "max-w-2xl" : "max-w-md"}`}>
         {title && (
           <div className="flex items-center justify-between border-b hairline px-5 py-3.5">
             <h2 className="text-[0.95rem] font-semibold">{title}</h2>
@@ -209,8 +212,10 @@ export function Modal({ open, onClose, title, children, wide = false, labelledBy
           </div>
         )}
         {children}
-      </div>
+      </m.div>
     </div>
+      )}
+    </AnimatePresence>
   );
 }
 

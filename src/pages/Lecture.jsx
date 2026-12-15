@@ -6,6 +6,7 @@ import Blocks, { Numbering } from "../components/Blocks.jsx";
 import { ArabicPanel, useArabic } from "../components/Arabic.jsx";
 import { numberLecture } from "../components/content/select.js";
 import QuickRecall from "../components/QuickRecall.jsx";
+import { AnimatePresence, fade, m, pop, sheet, useDragControls, useFocusTrap } from "../components/motion.jsx";
 import { recallBySection } from "../lib/recall.js";
 import { allFlashcards, allMcqs, blockText, categories, lectureById, lectures, stripMarkup } from "../data/index.js";
 import Flashcards from "../components/Flashcards.jsx";
@@ -76,8 +77,9 @@ function ReadingControls() {
           A<span className="text-[0.75em]">a</span>
         </span>
       </button>
+      <AnimatePresence>
       {open && (
-        <div className="aa-pop animate-pop" role="dialog" aria-label="Reading settings">
+        <m.div {...pop} className="aa-pop" role="dialog" aria-label="Reading settings">
           <div className="aa-row">
             <p className="aa-label">Text size</p>
             <div className="aa-size">
@@ -113,8 +115,9 @@ function ReadingControls() {
           <p className="mt-3 hidden text-[0.72rem] text-faint lg:block">
             <kbd className="kbd kbd-xs">J</kbd> <kbd className="kbd kbd-xs">K</kbd> next and previous section
           </p>
-        </div>
+        </m.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -160,6 +163,9 @@ function Notes({ lecture, onSlide }) {
   const [params, setParams] = useSearchParams();
   const [active, setActive] = useState(lecture.sections[0].id);
   const [toc, setToc] = useState(false);
+  const drag = useDragControls();
+  const sheetRef = useRef(null);
+  useFocusTrap(sheetRef, toc);
   const refs = useRef({});
   const visited = state.lectures[lecture.id]?.visited || [];
   const pct = lectureProgress(state, lecture.id);
@@ -193,14 +199,18 @@ function Notes({ lecture, onSlide }) {
 
   useEffect(() => {
     const io = new IntersectionObserver(
-      (entries) => {
+      () => {
         if (pending.current) return;
-        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (vis[0]) {
-          const id = vis[0].target.dataset.section;
-          setActive(id);
-          markSection(lecture.id, id);
+        // The current section is the last one whose top has passed the reading line (45% down),
+        // so a long section that is still on screen does not hold the marker after a jump.
+        const line = window.innerHeight * 0.45;
+        let id = lecture.sections[0].id;
+        for (const sec of lecture.sections) {
+          const el = refs.current[sec.id];
+          if (el && el.getBoundingClientRect().top <= line) id = sec.id;
         }
+        setActive(id);
+        markSection(lecture.id, id);
       },
       { rootMargin: "-90px 0px -55% 0px" },
     );
@@ -352,20 +362,37 @@ function Notes({ lecture, onSlide }) {
           <span className="text-faint"> / {String(lecture.sections.length).padStart(2, "0")}</span>
         </span>
       </button>
+      <AnimatePresence>
       {toc && (
         <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Contents">
-          <div className="animate-fade absolute inset-0 bg-black/25 backdrop-blur-[2px]" onClick={() => setToc(false)} />
-          <div className="glass-strong shadow-float animate-rise absolute inset-x-2 bottom-2 max-h-[75dvh] overflow-y-auto rounded-3xl p-3 sm:inset-x-auto sm:right-4 sm:w-96">
-            <div className="mb-2 flex items-center justify-between px-2.5 pt-1">
+          <m.div {...fade} className="absolute inset-0 bg-black/25 backdrop-blur-[2px]" onClick={() => setToc(false)} />
+          <m.div
+            {...sheet}
+            ref={sheetRef}
+            drag="y"
+            dragListener={false}
+            dragControls={drag}
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0, bottom: 0.7 }}
+            onDragEnd={(_, i) => (i.offset.y > 90 || i.velocity.y > 500) && setToc(false)}
+            className="glass-strong shadow-float absolute inset-x-2 bottom-2 flex max-h-[75dvh] flex-col overflow-hidden rounded-3xl sm:inset-x-auto sm:right-4 sm:w-96"
+          >
+            <div className="shrink-0 touch-none px-3 pt-2" onPointerDown={(e) => drag.start(e)}>
+              <span className="mx-auto mb-1.5 block h-1.5 w-9 cursor-grab rounded-full bg-base-content/20" aria-hidden="true" />
+            <div className="mb-2 flex items-center justify-between px-2.5">
               <p className="font-semibold">Contents</p>
               <button type="button" className="btn btn-ghost btn-sm btn-circle" onClick={() => setToc(false)} aria-label="Close" autoFocus>
                 <X size={17} />
               </button>
             </div>
-            <SectionNav lecture={lecture} active={active} visited={visited} onJump={jump} />
-          </div>
+            </div>
+            <div className="overflow-y-auto overscroll-contain px-3 pb-3">
+              <SectionNav lecture={lecture} active={active} visited={visited} onJump={jump} />
+            </div>
+          </m.div>
         </div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

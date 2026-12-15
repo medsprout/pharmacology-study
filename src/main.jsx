@@ -8,12 +8,15 @@ import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
 import "./index.css";
 import App from "./App.jsx";
 import { StoreProvider } from "./lib/store.jsx";
+import { MotionProvider } from "./components/motion.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <HashRouter>
       <StoreProvider>
-        <App />
+        <MotionProvider>
+          <App />
+        </MotionProvider>
       </StoreProvider>
     </HashRouter>
   </StrictMode>,

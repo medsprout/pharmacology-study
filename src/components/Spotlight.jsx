@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ChartColumn, ClipboardCheck, CornerDownLeft, FileText, House, Layers, Library, Search, StickyNote } from "lucide-react";
 import { lectures, searchIndex } from "../data/index.js";
 import { AppIcon } from "./ui.jsx";
+import { AnimatePresence, fade, m, pop, useFocusTrap } from "./motion.jsx";
 
 const PAGES = [
   { title: "Home", to: "/", icon: House, keywords: "dashboard home start" },
@@ -68,6 +69,7 @@ export default function Spotlight({ open, onClose }) {
   const [sel, setSel] = useState(0);
   const input = useRef(null);
   const list = useRef(null);
+  const panel = useRef(null);
   const nav = useNavigate();
   const results = useSearch(q);
 
@@ -90,8 +92,7 @@ export default function Spotlight({ open, onClose }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
-
-  if (!open) return null;
+  useFocusTrap(panel, open);
 
   const go = (r) => {
     nav(r.to);
@@ -114,9 +115,11 @@ export default function Spotlight({ open, onClose }) {
   const suggestions = ["serotonin syndrome", "digoxin toxicity", "malignant hyperthermia", "naloxone", "atrial flutter", "clozapine"];
 
   return (
+    <AnimatePresence>
+      {open && (
     <div className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-[9vh] sm:pt-[14vh]" role="dialog" aria-modal="true" aria-label="Search">
-      <div className="animate-fade absolute inset-0 bg-black/20 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
-      <div className="glass-strong shadow-float animate-pop relative w-full max-w-xl overflow-hidden rounded-2xl">
+      <m.div {...fade} className="absolute inset-0 bg-black/20 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
+      <m.div {...pop} ref={panel} className="glass-strong shadow-float relative w-full max-w-xl overflow-hidden rounded-2xl">
         <div className="flex items-center gap-3 px-4">
           <Search size={20} className="shrink-0 text-muted" aria-hidden="true" />
           <input
@@ -185,7 +188,9 @@ export default function Spotlight({ open, onClose }) {
             </div>
           </div>
         )}
-      </div>
+      </m.div>
     </div>
+      )}
+    </AnimatePresence>
   );
 }
