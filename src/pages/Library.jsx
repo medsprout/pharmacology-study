@@ -6,7 +6,7 @@ import { lectureAccuracy, lectureProgress, lectureStatus, useStore } from "../li
 import { isLocked } from "../data/plans.js";
 import { CategoryIcon, Segmented, TONE } from "../components/ui.jsx";
 import { EmptyState, PageHeader, StatusChip } from "../components/campus.jsx";
-import { Tip } from "../components/ui/tooltip.jsx";
+import { Tip } from "../components/ui/tip.jsx";
 
 /** One lecture as a card in the reference's style: title, line, status chip, corner badge and quick actions. */
 function LectureCard({ l, n, state }) {

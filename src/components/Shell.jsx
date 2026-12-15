@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
-import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   CalendarDays,
   ChartColumn,
@@ -7,34 +7,19 @@ import {
   ChevronRight,
   ClipboardCheck,
   Crown,
-  Database,
   House,
   Layers,
   LayoutGrid,
   Library,
   ListChecks,
-  Monitor,
-  Moon,
   PanelLeft,
   Search,
-  Sun,
-  UserRound,
 } from "lucide-react";
 import { categories, lectureById } from "../data/index.js";
 import { subjectProgress, useStore } from "../lib/store.jsx";
 import Spotlight from "./Spotlight.jsx";
 import { CategoryIcon, TONE } from "./ui.jsx";
-import { TooltipProvider, Tip } from "./ui/tooltip.jsx";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "./ui/dropdown-menu.jsx";
+import { Tip } from "./ui/tip.jsx";
 
 const STUDY = [
   { to: "/", label: "Home", icon: House, match: (p) => p === "/" },
@@ -240,54 +225,29 @@ function Sidebar({ collapsed, onToggle }) {
   );
 }
 
-const THEME_ICON = { light: Sun, dark: Moon, system: Monitor };
+// The menu needs Radix, so it loads just after first paint; the same button stands in until then.
+const ProfileMenu = lazy(() => import("./ProfileMenu.jsx"));
 
-function ProfileMenu() {
-  const { state, setSetting } = useStore();
-  const nav = useNavigate();
+function ProfileSlot() {
+  const { state } = useStore();
   const name = state.settings.name?.trim() || "Student";
-  const year = state.settings.year;
-  const ThemeIcon = THEME_ICON[state.settings.theme];
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button type="button" className="frame-link flex items-center gap-2.5 rounded-full py-1 pr-2 pl-1 outline-none" aria-label="Profile menu">
-          <span className="grid size-8 place-items-center rounded-full bg-mint text-[0.8rem] font-bold text-mint-ink">{name.slice(0, 1).toUpperCase()}</span>
-          <span className="hidden min-w-0 text-left leading-tight xl:block">
-            <span className="block max-w-[9rem] truncate text-[0.85rem] font-semibold text-frame-content">{name}</span>
-            <span className="frame-muted block text-[0.7rem]">{year ? `Year ${year}` : "Free plan"}</span>
-          </span>
-          <ChevronDown size={15} className="hidden xl:block" aria-hidden="true" />
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuLabel>{name}</DropdownMenuLabel>
-        <DropdownMenuItem onSelect={() => nav("/profile")}>
-          <UserRound size={16} /> Profile and settings
-        </DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => nav("/planner")}>
-          <CalendarDays size={16} /> Study planner
-        </DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => nav("/progress")}>
-          <ChartColumn size={16} /> Analytics
-        </DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => nav("/plans")}>
-          <Crown size={16} /> Plans and billing
-        </DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => nav("/admin")}>
-          <Database size={16} /> Content admin
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel className="flex items-center gap-1.5">
-          <ThemeIcon size={12} /> Appearance
-        </DropdownMenuLabel>
-        <DropdownMenuRadioGroup value={state.settings.theme} onValueChange={(v) => setSetting("theme", v)}>
-          <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="system">Match system</DropdownMenuRadioItem>
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Suspense fallback={<ProfileButtonStatic name={name} year={state.settings.year} />}>
+      <ProfileMenu />
+    </Suspense>
+  );
+}
+
+function ProfileButtonStatic({ name, year }) {
+  return (
+    <button type="button" className="frame-link flex items-center gap-2.5 rounded-full py-1 pr-2 pl-1 outline-none" aria-label="Profile menu" aria-busy="true">
+      <span className="grid size-8 place-items-center rounded-full bg-mint text-[0.8rem] font-bold text-mint-ink">{name.slice(0, 1).toUpperCase()}</span>
+      <span className="hidden min-w-0 text-left leading-tight xl:block">
+        <span className="block max-w-[9rem] truncate text-[0.85rem] font-semibold text-frame-content">{name}</span>
+        <span className="frame-muted block text-[0.7rem]">{year ? `Year ${year}` : "Free plan"}</span>
+      </span>
+      <ChevronDown size={15} className="hidden xl:block" aria-hidden="true" />
+    </button>
   );
 }
 
@@ -367,7 +327,7 @@ export default function Shell({ children }) {
   const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
   return (
-    <TooltipProvider>
+    <>
       <div className="min-h-dvh">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-content">
           Skip to content
@@ -395,7 +355,7 @@ export default function Shell({ children }) {
                 <button type="button" onClick={() => setSpot(true)} className="frame-btn md:hidden" aria-label="Search">
                   <Search size={19} />
                 </button>
-                <ProfileMenu />
+                <ProfileSlot />
               </div>
             </div>
           </header>
@@ -410,6 +370,6 @@ export default function Shell({ children }) {
         <MobileTabs />
         <Spotlight open={spot} onClose={closeSpot} />
       </div>
-    </TooltipProvider>
+    </>
   );
 }

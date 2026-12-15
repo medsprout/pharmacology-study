@@ -2,18 +2,36 @@ import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import Shell from "./components/Shell.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
-import Library from "./pages/Library.jsx";
-import Lecture from "./pages/Lecture.jsx";
-import FlashcardsPage from "./pages/FlashcardsPage.jsx";
-import ExamPage from "./pages/ExamPage.jsx";
-import Subjects from "./pages/Subjects.jsx";
-import Subject from "./pages/Subject.jsx";
-import QuestionBank from "./pages/QuestionBank.jsx";
-import Planner from "./pages/Planner.jsx";
-import Profile from "./pages/Profile.jsx";
-import Plans from "./pages/Plans.jsx";
 
-// Chart-heavy and rarely visited pages load on demand, keeping Recharts out of the first paint.
+// Only the home page ships in the first download; every other page is fetched when first
+// opened (and prefetched while the browser is idle, so later navigation stays instant).
+const pages = {
+  Library: () => import("./pages/Library.jsx"),
+  Lecture: () => import("./pages/Lecture.jsx"),
+  FlashcardsPage: () => import("./pages/FlashcardsPage.jsx"),
+  ExamPage: () => import("./pages/ExamPage.jsx"),
+  Subjects: () => import("./pages/Subjects.jsx"),
+  Subject: () => import("./pages/Subject.jsx"),
+  QuestionBank: () => import("./pages/QuestionBank.jsx"),
+  Planner: () => import("./pages/Planner.jsx"),
+  Profile: () => import("./pages/Profile.jsx"),
+  Plans: () => import("./pages/Plans.jsx"),
+};
+const Library = lazy(pages.Library);
+const Lecture = lazy(pages.Lecture);
+const FlashcardsPage = lazy(pages.FlashcardsPage);
+const ExamPage = lazy(pages.ExamPage);
+const Subjects = lazy(pages.Subjects);
+const Subject = lazy(pages.Subject);
+const QuestionBank = lazy(pages.QuestionBank);
+const Planner = lazy(pages.Planner);
+const Profile = lazy(pages.Profile);
+const Plans = lazy(pages.Plans);
+if (typeof window !== "undefined") {
+  const warm = () => Object.values(pages).forEach((load) => load());
+  if ("requestIdleCallback" in window) requestIdleCallback(warm, { timeout: 4000 });
+  else setTimeout(warm, 2500);
+}
 const ProgressPage = lazy(() => import("./pages/ProgressPage.jsx"));
 const Admin = lazy(() => import("./pages/Admin.jsx"));
 
