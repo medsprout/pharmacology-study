@@ -1,13 +1,21 @@
 <!doctype html>
 <html lang="en" data-theme="sequoia">
   <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0MBK4aivQpw3zRNhnkA0QEC3PoBEHZ8TZRGq9cCRAOs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; media-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="noai, noimageai" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)" />
-    <meta name="description" content="Pharmacology study companion: lectures, slides, flashcards and practice exams." />
-    <title>Pharmacology Study</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#101312" />
+    <meta name="application-name" content="MedSprout" />
+    <meta name="apple-mobile-web-app-title" content="MedSprout" />
+    <meta name="copyright" content="© 2026 MedSprout. All rights reserved." />
+    <meta name="description" content="MedSprout Pharmacology: lecture notes, slides, Arabic explanations, flashcards, a question bank and exam practice." />
+    <title>MedSprout · Pharmacology</title>
     <meta name="claude:search" content="A pharmacology study app covering twelve lectures, from antidepressants and anaesthetics to heart failure, arrhythmias, opioids and anaemia. Read typeset lecture notes with tables, mechanism diagrams and pathways, page through the original slides, review spaced-repetition flashcards and take timed practice exams. Quiet editorial design in light and dark, like a digital textbook or revision companion." />
     <script>
       // Theme before first paint. A host page may set data-theme="dark" or "light" on the
@@ -24,7 +32,8 @@
         }
         window.__applyTheme = function (t) {
           if (t) cur = t;
-          var theme = cur || saved().theme || "system";
+          var t2 = cur || saved().theme;
+          var theme = t2 === "light" || t2 === "dark" ? t2 : "system";
           var sysDark = host ? host === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
           var v = theme === "dark" || (theme === "system" && sysDark) ? "graphite" : "sequoia";
           if (root.getAttribute("data-theme") !== v) root.setAttribute("data-theme", v);
@@ -36,17 +45,20 @@
           if (v === "dark" || v === "light" || v === null) { readHost(); window.__applyTheme(); }
         }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
         var s = saved();
-        if (s.fontScale) root.style.setProperty("--font-scale", s.fontScale);
+        var f = Number(s.fontScale);
+        if (f >= 0.9 && f <= 1.2) root.style.setProperty("--font-scale", String(f));
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-9MWpuSkf.js"></script>
+    <script type="module" crossorigin src="./assets/index-NQAJSluo.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="./assets/react-BpztGQMd.js">
+    <link rel="modulepreload" crossorigin href="./assets/crown-Bo0XNu64.js">
     <link rel="modulepreload" crossorigin href="./assets/content-Byr-vCKE.js">
-    <link rel="modulepreload" crossorigin href="./assets/data-DmXgpbXH.js">
+    <link rel="modulepreload" crossorigin href="./assets/data-DOrQe2cm.js">
     <link rel="modulepreload" crossorigin href="./assets/SwitchLayoutGroupContext-ZlqCj9RR.js">
-    <link rel="modulepreload" crossorigin href="./assets/ui-DVOiiH4-.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-AJ_lAC17.css">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
+    <link rel="modulepreload" crossorigin href="./assets/ui-HOOhuseP.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CdBwA6Tb.css">
   </head>
   <body>
     <div id="root"></div>
