@@ -41,7 +41,8 @@ export const allFlashcards = lectures.flatMap((l) =>
 );
 
 export const allMcqs = lectures.flatMap((l) =>
-  l.mcqs.map((m, i) => ({ ...m, id: `${l.id}:${i}`, lectureId: l.id })),
+  // mcqWhy: per-option reasoning for questions written before options carried their own `why`.
+  l.mcqs.map((m, i) => ({ ...m, why: m.why || l.mcqWhy?.[i], id: `${l.id}:${i}`, lectureId: l.id })),
 );
 
 // Plain text of a block, for search indexing.
@@ -66,7 +67,7 @@ export function blockText(b) {
     case "expand":
       return `${b.title} ${b.blocks.map(blockText).join(" ")}`;
     case "case":
-      return `${b.title} ${b.question} ${b.answer}`;
+      return [b.title, b.question, b.ask, ...(b.options || []), b.answer, b.explanation].filter((x) => typeof x === "string").join(" ");
     case "bars":
       return b.rows.map((r) => r[0]).join(" ");
     default:

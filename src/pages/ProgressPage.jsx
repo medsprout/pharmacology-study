@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { allFlashcards, categories, lectures } from "../data/index.js";
+import { allFlashcards, allMcqs, categories, lectures } from "../data/index.js";
 import { activitySeries, cardBoxes, lectureAccuracy, lectureProgress, overallStats, useStore } from "../lib/store.jsx";
 import { ActivityChart, AccuracyChart, MemoryChart } from "../components/charts.jsx";
 import { Bar, CategoryIcon, Segmented, TONE } from "../components/ui.jsx";
 import { EmptyState, PageHeader, SectionHeader } from "../components/campus.jsx";
-import { ListChecks } from "lucide-react";
+import { Layers, ListChecks, Star, Target } from "lucide-react";
 
 function Heatmap({ days }) {
   const set = new Set(days);
@@ -26,6 +26,66 @@ function Heatmap({ days }) {
         ))}
       </div>
     </div>
+  );
+}
+
+/**
+ * Weak areas: lectures where quiz accuracy is under 70% (3+ answers) or flashcards keep
+ * dropping back to box 1. Each links to the lecture's high-yield review, its quiz and cards.
+ */
+function weakAreas(state) {
+  return lectures
+    .map((l) => {
+      const qs = allMcqs.filter((m) => m.lectureId === l.id);
+      const answered = qs.filter((m) => state.answers[m.id]);
+      const missed = answered.filter((m) => !state.answers[m.id].correct).length;
+      const pct = answered.length ? Math.round(((answered.length - missed) / answered.length) * 100) : null;
+      const shaky = allFlashcards.filter((c) => c.lectureId === l.id && state.cards[c.id]?.box === 1 && state.cards[c.id].reviews >= 2).length;
+      const weakQuiz = answered.length >= 3 && pct < 70;
+      return { l, pct, missed, shaky, weak: weakQuiz || shaky >= 3, review: l.sections.find((x) => x.id === "exam-review") };
+    })
+    .filter((x) => x.weak)
+    .sort((a, b) => (a.pct ?? 100) - (b.pct ?? 100) || b.shaky - a.shaky);
+}
+
+function WeakAreas({ state }) {
+  const list = weakAreas(state);
+  return (
+    <section aria-labelledby="weak">
+      <SectionHeader id="weak" title="Weak areas" sub="Lectures under 70% quiz accuracy (after 3+ answers) or with cards you keep forgetting" />
+      {list.length ? (
+        <ul className="surface divide-y divide-base-content/6 overflow-hidden">
+          {list.map(({ l, pct, missed, shaky, review }) => (
+            <li key={l.id} className="flex flex-col gap-2.5 px-5 py-3.5 sm:flex-row sm:items-center">
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-semibold">{l.title}</p>
+                <p className="text-[0.8rem] text-muted tabular-nums">
+                  {pct != null ? `Quiz ${pct}% · ${missed} missed` : "No quiz answers yet"}
+                  {shaky > 0 && ` · ${shaky} shaky ${shaky === 1 ? "card" : "cards"}`}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {review && (
+                  <Link to={`/lecture/${l.id}?s=${review.id}`} className="btn btn-soft-neutral btn-sm rounded-full">
+                    <Star size={14} aria-hidden="true" /> High-yield review
+                  </Link>
+                )}
+                <Link to={`/lecture/${l.id}/quiz`} className="btn btn-soft-neutral btn-sm rounded-full">
+                  <ListChecks size={14} aria-hidden="true" /> Quiz
+                </Link>
+                <Link to={`/lecture/${l.id}/cards`} className="btn btn-soft-neutral btn-sm rounded-full">
+                  <Layers size={14} aria-hidden="true" /> Cards
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <EmptyState icon={Target} title="No weak areas yet">
+          Answer at least three questions in a lecture and review its flashcards; lectures that need more work will appear here with direct links to revise them.
+        </EmptyState>
+      )}
+    </section>
   );
 }
 
@@ -82,6 +142,8 @@ export default function ProgressPage() {
           <Heatmap days={state.days} />
         </section>
       </div>
+
+      <WeakAreas state={state} />
 
       <div className="grid gap-5 lg:grid-cols-2">
         <section className="surface p-5 sm:p-6" aria-labelledby="acc">

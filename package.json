@@ -10,7 +10,8 @@
     "test:responsive": "node scripts/responsive-audit.mjs",
     "preview": "vite preview",
     "licenses": "node scripts/licenses.mjs",
-    "audit": "npm audit --omit=dev && node scripts/licenses.mjs && node scripts/scan-secrets.mjs"
+    "audit": "npm audit --omit=dev && node scripts/licenses.mjs && node scripts/scan-secrets.mjs",
+    "check:content": "node scripts/check-content.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",

@@ -4,6 +4,7 @@ import { ArrowLeft, Check, ChevronDown, ClipboardCheck, Play, Search, X } from "
 import { allMcqs, categories, lectureById, lectures } from "../data/index.js";
 import { useStore } from "../lib/store.jsx";
 import Quiz from "../components/Quiz.jsx";
+import { OptionReasons } from "../components/content/Figures.jsx";
 import { Inline, Segmented, TONE, shuffle } from "../components/ui.jsx";
 import { EmptyState, PageHeader, StatTrio } from "../components/campus.jsx";
 
@@ -75,6 +76,7 @@ function Question({ m, n }) {
                 <Inline text={m.explanation} />
               </p>
             )}
+            {answered && <OptionReasons options={m.options} correct={m.answer} chosen={pick} why={m.why} />}
           </div>
         </div>
       </div>

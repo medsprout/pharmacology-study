@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BookOpen, Check, Clock, FileText, Images, Layers, ListChecks, ListTree, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, BookPlus, Check, Clock, FileText, Images, Layers, ListChecks, ListTree, Stethoscope, X } from "lucide-react";
 import { lectureProgress, useStore } from "../lib/store.jsx";
 import Blocks, { Numbering } from "../components/Blocks.jsx";
+import { Case } from "../components/content/Figures.jsx";
 import { ArabicPanel, useArabic } from "../components/Arabic.jsx";
 import { numberLecture } from "../components/content/select.js";
 import QuickRecall from "../components/QuickRecall.jsx";
@@ -277,6 +278,11 @@ function Notes({ lecture, onSlide }) {
                     <span aria-hidden="true">·</span>
                     <Clock size={11} aria-hidden="true" />
                     <span>{minutes(s)} min</span>
+                    {s.extra && (
+                      <span className="extra-chip ml-1 normal-case tracking-normal">
+                        <BookPlus size={11} aria-hidden="true" /> Beyond the slides
+                      </span>
+                    )}
                   </p>
                   {lecture.slides && s.slide && (
                     <button type="button" onClick={() => onSlide(s.slide)} className="inline-flex min-h-6 items-center gap-1 text-[0.78rem] text-muted transition-colors hover:text-primary">
@@ -399,7 +405,41 @@ function Notes({ lecture, onSlide }) {
   );
 }
 
-const TABS = ["notes", "slides", "cards", "quiz"];
+const TABS = ["notes", "slides", "cards", "quiz", "cases"];
+
+/** Every clinical case in a lecture, in reading order, with the section it belongs to. */
+function lectureCases(lecture) {
+  const out = [];
+  const walk = (blocks, section) =>
+    blocks.forEach((b) => {
+      if (b.type === "case") out.push({ b, section });
+      else if (b.type === "expand") walk(b.blocks, section);
+    });
+  lecture.sections.forEach((s) => walk(s.blocks, s));
+  return out;
+}
+
+function Cases({ lecture }) {
+  const list = useMemo(() => lectureCases(lecture), [lecture]);
+  if (!list.length) return <p className="text-muted">No clinical cases for this lecture yet.</p>;
+  return (
+    <div className="surface px-5 py-6 sm:px-8">
+      <p className="measure text-[0.95rem] text-muted">
+        Read the scenario, commit to an answer, then check the reasoning. Each case links back to the notes that teach it.
+      </p>
+      <ol className="mt-4 space-y-6">
+        {list.map(({ b, section }, i) => (
+          <li key={i} className="measure">
+            <Case b={b} />
+            <Link to={`/lecture/${lecture.id}?s=${section.id}`} className="mt-1.5 inline-flex items-center gap-1 text-[0.82rem] text-muted hover:text-primary">
+              <FileText size={13} aria-hidden="true" /> {section.title}
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
 export default function Lecture() {
   const { id, tab = "notes" } = useParams();
@@ -418,6 +458,8 @@ export default function Lecture() {
   );
 
   if (!lecture || !TABS.includes(tab)) return <Navigate to="/library" replace />;
+  const hasCases = lectureCases(lecture).length > 0;
+  if (tab === "cases" && !hasCases) return <Navigate to={`/lecture/${id}`} replace />;
   if (tab === "slides" && !lecture.slides) return <Navigate to={`/lecture/${id}`} replace />;
 
   const setTab = (v) => nav(v === "notes" ? `/lecture/${id}` : `/lecture/${id}/${v}`);
@@ -426,6 +468,7 @@ export default function Lecture() {
     ...(lecture.slides ? [{ value: "slides", label: "Slides", icon: Images }] : []),
     { value: "cards", label: "Cards", icon: Layers },
     { value: "quiz", label: "Quiz", icon: ListChecks },
+    ...(hasCases ? [{ value: "cases", label: "Cases", icon: Stethoscope }] : []),
   ];
 
   if (isLocked(lecture.id)) return <LockedLecture lecture={lecture} />;
@@ -456,6 +499,15 @@ export default function Lecture() {
           </div>
         </div>
         {tab === "notes" && <p className="mt-5 max-w-3xl text-[1.08rem] leading-relaxed text-base-content/75">{lecture.summary}</p>}
+        {tab === "notes" && (
+          <p className="mt-3 flex max-w-3xl flex-wrap items-center gap-x-1.5 gap-y-1 text-[0.82rem] text-muted">
+            Unmarked notes follow the lecture slides. Material labelled
+            <span className="extra-chip">
+              <BookPlus size={11} aria-hidden="true" /> Beyond the slides
+            </span>
+            was added from standard pharmacology references to explain and connect them.
+          </p>
+        )}
       </header>
 
       <div key={tab} className="animate-rise">
@@ -482,6 +534,11 @@ export default function Lecture() {
           </div>
         )}
         {tab === "cards" && <Flashcards cards={cards} />}
+        {tab === "cases" && (
+          <div className="mx-auto max-w-3xl">
+            <Cases lecture={lecture} />
+          </div>
+        )}
         {tab === "quiz" && (
           <div className="mx-auto max-w-3xl">
             <Quiz questions={mcqs} mode="practice" title={`${lecture.short} quiz`} onRestart={() => setQuizKey((k) => k + 1)} />

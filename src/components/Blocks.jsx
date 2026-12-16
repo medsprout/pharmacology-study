@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { BookPlus, ChevronDown } from "lucide-react";
 import { Inline } from "./ui.jsx";
 import Diagram from "./diagrams/index.jsx";
 import { blockContexts, chooseLayout } from "./content/select.js";
@@ -104,14 +104,47 @@ function gapBefore(b, prev) {
   return structural(b) || structural(prev) ? "mt-7" : "mt-4";
 }
 
+/** Material added beyond the lecture slides: one quiet rule and label per run of blocks. */
+export function ExtraMark({ children }) {
+  return (
+    <div className="extra-run">
+      <p className="extra-label">
+        <BookPlus size={12} aria-hidden="true" /> Beyond the slides
+      </p>
+      {children}
+    </div>
+  );
+}
+
 export default function Blocks({ blocks, section, heading }) {
   const ctxs = blockContexts(blocks, section, heading);
-  return blocks.map((b, i) => {
+  const one = (b, i, first) => {
     const layout = chooseLayout(b, ctxs[i]);
     return (
-      <div key={i} data-layout={layout.key + (layout.variant ? `:${layout.variant}` : "")} className={`${layout.width === "text" ? "measure" : ""} ${gapBefore(b, blocks[i - 1])}`}>
+      <div key={i} data-layout={layout.key + (layout.variant ? `:${layout.variant}` : "")} className={`${layout.width === "text" ? "measure" : ""} ${first ? "" : gapBefore(b, blocks[i - 1])}`}>
         <Block b={b} layout={layout} ctx={ctxs[i]} />
       </div>
     );
-  });
+  };
+  // Consecutive blocks marked src: "extra" share one "Beyond the slides" marker.
+  const out = [];
+  for (let i = 0; i < blocks.length; i++) {
+    if (blocks[i].src !== "extra" || section?.extra) {
+      out.push(one(blocks[i], i));
+      continue;
+    }
+    const start = i;
+    const run = [];
+    while (i < blocks.length && blocks[i].src === "extra") {
+      run.push(one(blocks[i], i, i === start));
+      i++;
+    }
+    i--;
+    out.push(
+      <div key={`x${start}`} className={gapBefore(blocks[start], blocks[start - 1]) || ""}>
+        <ExtraMark>{run}</ExtraMark>
+      </div>,
+    );
+  }
+  return out;
 }

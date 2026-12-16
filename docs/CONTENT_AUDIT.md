@@ -1,0 +1,60 @@
+# Pharmacology content audit
+
+Every lecture was compared, slide by slide, with its source deck (`public/slides/`, OCR'd and read
+against `src/data/lectures/*.js` and the Arabic layer in `src/data/arabic/lectures/*.js`).
+
+## How additions are marked
+
+* Notes that restate the slides are unmarked, as before.
+* Anything added beyond the slides is labelled **Beyond the slides** in the English notes
+  (`src: "extra"` on a block, or `extra: true` on a whole section) and appears in the Arabic panel
+  under **توضيح إضافي من خارج المحاضرة**, or in a section whose header carries the same label.
+* Additions follow standard references (Katzung *Basic & Clinical Pharmacology*, Goodman & Gilman,
+  Rang & Dale, Lippincott Illustrated Reviews, BNF). Nothing in the slides was removed or reworded
+  to change its meaning; where a slide statement looks disputable it is flagged, not silently changed.
+
+## Progress compatibility
+
+Flashcards and MCQs are stored by position (`<lecture>:<index>`). New items are only appended, and
+`npm run check:content` fails if a section id disappears or a card/MCQ is removed, and warns if an
+existing item's wording changes. Per-option reasoning for the original MCQs lives in `mcqWhy`.
+
+## Teaching structure added to every lecture
+
+| Element | Where it lives |
+| --- | --- |
+| Basic understanding (why the topic matters, terms, physiology) | a *Foundations* section near the start |
+| Classification, MOA, PK, PD | inside each drug-class section, marked where beyond the slides |
+| Why adverse effects happen, interactions, contraindications | inside each drug-class section |
+| Comparison tables | a *Comparing…* section or inline tables |
+| Clinical cases (choose → check → per-option reasoning) | *Clinical cases and exam review* section, also gathered in the lecture's **Cases** tab |
+| High-yield associations and MCQ traps | *Clinical cases and exam review* section (id `exam-review`, linked from **Analytics → Weak areas**) |
+| Flashcards and MCQs | appended; new MCQs explain every option |
+
+---
+
+## Diuretics (14 slides)
+
+**Coverage of the slides:** complete. Classification (s3), loop MOA/indications/AEs (s5–7), thiazide
+MOA/indications/AEs (s8–10), K⁺-sparing MOA/indications/AEs (s11–13) and other diuretics (s14) were
+all present and accurate.
+
+**Gaps found**
+
+* Slide figures show K⁺ recycling and the lumen-positive voltage (s5), TRPV5 and enhanced Ca²⁺
+  reabsorption (s8), and aldosterone-regulated proteins (s11), but the notes never explained them, so
+  "loop ↑ Ca²⁺ / thiazide ↓ Ca²⁺" had to be memorised rather than understood.
+* Adverse effects listed without a reason: hypokalaemic alkalosis, ototoxicity, hyperuricaemia,
+  hyponatraemia, hyperglycaemia.
+* No nephron physiology (share of Na⁺ reabsorbed per segment) to explain relative efficacy.
+* No pharmacokinetics (bioavailability, onset, secretion into the lumen, GFR limits, CYP3A4 for
+  eplerenone), no interactions (aminoglycosides, digoxin, lithium, NSAIDs, ACEi/ARB), no
+  contraindications.
+* Acetazolamide and mannitol: mechanism, acid–base effect and safety absent.
+* No clinical cases; MCQ explanations did not address wrong options.
+
+**Changes:** new *Foundations* section; mechanism-of-adverse-effect, PK and interaction blocks in
+each class; class comparison matrix; 4 interactive cases; high-yield table and MCQ traps;
+11 flashcards and 7 MCQs added; per-option reasoning for the 8 original MCQs; Arabic for all new
+material.
+

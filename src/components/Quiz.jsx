@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, ChevronDown, CircleCheck, CircleX, Flag, 
 import { lectureById } from "../data/index.js";
 import { useStore } from "../lib/store.jsx";
 import { Bar, Inline, ProgressRing } from "./ui.jsx";
+import { OptionReasons } from "./content/Figures.jsx";
 
 const LETTERS = "ABCDEFG";
 
@@ -106,6 +107,7 @@ function Results({ questions, answers, onRetry, onRetryWrong, title, elapsed }) 
                   <p className="rounded-lg bg-base-content/4 p-2.5 leading-relaxed">
                     <Inline text={q.explanation} />
                   </p>
+                  <OptionReasons options={q.options} correct={q.answer} chosen={answers[q.id]} why={q.why} />
                   <p className="text-xs text-faint">{lectureById[q.lectureId]?.short}</p>
                 </div>
               )}
@@ -278,11 +280,12 @@ export default function Quiz({ questions: initial, mode = "practice", minutes, t
         {mode === "practice" && isChecked && (
           <div className={`animate-rise mt-4 flex gap-3 rounded-xl p-3.5 ${chosen === q.answer ? "bg-success/10" : "bg-error/8"}`} role="status">
             {chosen === q.answer ? <CircleCheck size={19} className="mt-0.5 shrink-0 text-success" /> : <CircleX size={19} className="mt-0.5 shrink-0 text-error" />}
-            <div className="text-[0.93rem] leading-relaxed">
+            <div className="min-w-0 flex-1 text-[0.93rem] leading-relaxed">
               <p className="font-semibold">{chosen === q.answer ? "Correct" : `Not quite: the answer is ${LETTERS[q.answer]}`}</p>
               <p className="mt-0.5">
                 <Inline text={q.explanation} />
               </p>
+              <OptionReasons options={q.options} correct={q.answer} chosen={chosen} why={q.why} />
             </div>
           </div>
         )}
