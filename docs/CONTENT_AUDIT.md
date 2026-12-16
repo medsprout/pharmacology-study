@@ -128,3 +128,35 @@ no EPO adverse effects or iron prerequisite; no hydroxyurea mechanism.
 **Changes:** all of the above as marked additions; 4 cases; high-yield table and traps;
 12 flashcards, 6 MCQs, per-option reasoning for the 9 original MCQs; Arabic.
 
+
+## Antidepressants (23 slides)
+
+**Source check:** every slide compared with the notes. Mood neurobiology (s3), SSRI mechanism,
+drugs, uses, onset and adverse effects (s4–6; s6 is an image listing nausea, anxiety, drowsiness,
+insomnia, sexual dysfunction, drug interactions), SNRIs with the per-drug adverse-effect table,
+TCAs, MAOIs, atypical agents, the treatment-choice algorithm (optimise, switch, augment, combine)
+and serotonin syndrome (Hunter criteria, management) all match.
+
+**Source inconsistencies kept, not changed:** the SSRI slides jump from heading C to E (there is
+no D), and the SNRI slides name levomilnacipran in one place and milnacipran in another. Both are
+flagged in the Arabic review notes rather than silently corrected.
+
+**Gaps found**
+
+* The slides say benefit takes 2–12 weeks but not why (autoreceptor desensitisation, adaptation).
+* No pharmacokinetics: fluoxetine's long half-life (washout before MAOIs, little discontinuation),
+  paroxetine's discontinuation syndrome, CYP2D6/CYP1A2 inhibition and its consequences
+  (tamoxifen, codeine, theophylline, clozapine), citalopram QT.
+* "Drug interactions" and "sexual dysfunction" listed without mechanism; no hyponatraemia,
+  bleeding, suicidality warning, or mania switch.
+* TCAs: adverse effects not mapped to the receptors blocked; drug names (clomipramine for OCD,
+  secondary amines) and why bicarbonate works were thin; contraindications missing.
+* MAOIs: tyramine reaction mentioned but not explained (gut MAO-A, indirect sympathomimetic,
+  phentolamine); MAO-A vs MAO-B, moclobemide, washout periods missing.
+* Serotonin syndrome was not distinguished from NMS, anticholinergic toxicity and malignant
+  hyperthermia, which is a classic exam confusion.
+* No cross-class comparison, no cases, original MCQs had no per-option reasoning.
+
+**Changes:** all of the above as marked additions; toxidrome comparison table; class comparison
+section; 4 cases; high-yield table and traps; 12 flashcards, 7 MCQs, per-option reasoning for the
+10 original MCQs; Arabic for every addition.
