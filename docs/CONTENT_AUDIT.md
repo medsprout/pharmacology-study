@@ -268,3 +268,30 @@ ALS is examined.
 **Changes:** all of the above as marked additions; ALS section; comparison section (AD drugs and
 DMT efficacy groups); 4 interactive cases; high-yield table and traps; 12 flashcards, 7 MCQs,
 per-option reasoning for the 9 original MCQs; Arabic.
+
+## Opioid pharmacology (33 slides)
+
+**Source check:** every slide compared with the notes. All points matched except slide 15, a
+photograph of two locally marketed cough syrups (Pulmocodin, Tussiram) that the notes did not
+mention; it is now described in the clinical-uses section without claiming their exact contents.
+
+**Gaps found**
+
+* Pain: no analgesic ladder or adjuvant concept.
+* Mechanism: dorsal horn action given, but not the PAG/RVM descending-inhibition pathway; effects
+  (miosis, respiratory depression, nausea, cough, constipation, biliary and urinary effects) not
+  linked to receptor sites; selective tolerance not explained.
+* Cautions that follow from the effects (head injury, asthma, biliary colic, hypothyroidism,
+  pregnancy and neonatal abstinence, truncal rigidity) missing.
+* Safety: laxative co-prescription and peripheral antagonists; CYP3A4/2D6 and MAOI interactions
+  not named; oral bioavailability and opioid switching not covered.
+* Agents: fentanyl patch kinetics and heat, methadone half-life and rifampicin interaction,
+  tramadol's CYP2D6 metabolite, pethidine's antimuscarinic action, codeine deaths in children.
+* Agonism: potency vs efficacy, mixed agonist–antagonists, high-dose naloxone for buprenorphine,
+  and the reason naloxone is in sublingual buprenorphine.
+* OUD: mechanism of withdrawal (locus coeruleus rebound), clonidine/lofexidine, toxicity vs
+  withdrawal table, naloxone duration and re-sedation.
+* No drug comparison, no cases; original MCQs had no per-option reasoning.
+
+**Changes:** all of the above as marked additions; comparison section; 5 cases; high-yield table
+and traps; 12 flashcards, 7 MCQs, per-option reasoning for the 10 original MCQs; Arabic.
