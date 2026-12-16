@@ -295,3 +295,29 @@ mention; it is now described in the clinical-uses section without claiming their
 
 **Changes:** all of the above as marked additions; comparison section; 5 cases; high-yield table
 and traps; 12 flashcards, 7 MCQs, per-option reasoning for the 10 original MCQs; Arabic.
+
+## Anaesthetics I: general anaesthesia (24 slides)
+
+**Source check:** every slide compared with the notes, including the figures.
+
+**Slide content missing from the notes (restored, unmarked):** slide 15's bar chart of MAC values
+(isoflurane 1.2%, sevoflurane 2%, desflurane 6%, nitrous oxide 105%), with a matching Arabic list.
+
+**Gaps found**
+
+* Inhaled PK: the slide 14 figure names the blood/gas partition coefficient but the notes did not
+  explain why low solubility gives fast induction, the difference between potency (lipid
+  solubility) and speed (blood solubility), the counter-intuitive effect of cardiac output, or the
+  factors that change MAC.
+* No profile of the individual inhaled agents (why sevoflurane suits mask induction, desflurane's
+  irritancy, halothane's catecholamine sensitisation and hepatitis mechanism, nitrous oxide's
+  gas-space expansion, diffusion hypoxia and B₁₂ effect).
+* Malignant hyperthermia: RYR1, rising end-tidal CO₂ as the earliest sign, full management and
+  safe agents.
+* IV agents: mechanisms were not given per drug; reasons for choice (propofol antiemetic,
+  thiopental and porphyria, etomidate 11β-hydroxylase inhibition, ketamine catecholamine release
+  and bronchodilation, midazolam CYP3A4) and context-sensitive half-time missing.
+* No induction-agent comparison, no cases; original MCQs had no per-option reasoning.
+
+**Changes:** all of the above as marked additions; comparison section; 5 cases; high-yield table
+and traps; 12 flashcards, 7 MCQs, per-option reasoning for the 9 original MCQs; Arabic.
