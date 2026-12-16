@@ -239,3 +239,32 @@ s9 levodopa/carbidopa pathway, s16 MAO-B mechanism). The notes covered every sli
 
 **Changes:** all of the above as marked additions; comparison section; 4 cases; high-yield table
 and traps; 12 flashcards, 6 MCQs, per-option reasoning for the 9 original MCQs; Arabic.
+
+## Alzheimer's disease and multiple sclerosis (25 slides)
+
+**Source check:** every slide compared with the notes, including both "Clinical quick check"
+cases (s14, s24), which were already present and are kept in their original reveal form. The
+notes covered every slide.
+
+**Source gap:** slide 2 lists a learning objective to "summarise current ALS therapies and their
+limitations", but no slide covers ALS. Added a short, clearly marked ALS section (riluzole,
+edaravone, tofersen, limitations) so the objective can be met; check with the lecturer whether
+ALS is examined.
+
+**Gaps found**
+
+* AChE inhibitors: adverse effects and cardiac precautions given without the peripheral
+  cholinergic mechanism; rivastigmine's "no CYP" not explained (carbamate cleared by
+  cholinesterases); no succinylcholine interaction; respiratory and peptic ulcer cautions missing.
+* Memantine: why it spares normal signalling (fast, low-affinity block like Mg²⁺) not explained;
+  renal excretion (behind the slide's "review renal function") not stated.
+* Anti-amyloid: mechanism of ARIA and size of benefit missing.
+* MS: no explanation of heat sensitivity (Uhthoff), no pseudo-relapse; DMT adverse effects listed
+  without mechanism or the monitoring that follows from them (first-dose ECG, JCV, cholestyramine
+  washout, HBV screening, alemtuzumab autoimmunity); glatiramer and cladribine had no adverse
+  effects; symptomatic drugs named without mechanisms.
+* No comparison tables; original cases were reveal-only; original MCQs had no per-option reasoning.
+
+**Changes:** all of the above as marked additions; ALS section; comparison section (AD drugs and
+DMT efficacy groups); 4 interactive cases; high-yield table and traps; 12 flashcards, 7 MCQs,
+per-option reasoning for the 9 original MCQs; Arabic.
