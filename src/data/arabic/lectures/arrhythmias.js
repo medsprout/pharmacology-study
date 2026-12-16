@@ -81,7 +81,10 @@ export default {
     highYield: ["EAD: المرحلة 2-3، مع إطالة QT. DAD: المرحلة 4، مع فرط Ca²⁺ عبر NCX.", "Re-entry يحتاج one-way block."],
     examTips: ["دواء يطيل QT وسبّب torsades: الآلية EAD.", "تسمم digoxin مع فرط Ca²⁺ داخل الخلية: الآلية DAD."],
     confusions: ["EAD (قبل اكتمال عودة الاستقطاب، QT طويل) مقابل DAD (بعد اكتمالها، فرط كالسيوم)."],
-    extra: ["ربط torsades بـ EAD، وتسمم digoxin بـ DAD، أمثلة كلاسيكية من خارج المحاضرة."],
+    extra: ["ربط torsades بـ EAD، وتسمم digoxin بـ DAD، أمثلة كلاسيكية من خارج المحاضرة.",
+      "**أدوية تسبب اضطراب النظم بهذه الآليات**: زيادة automaticity: catecholamines و salbutamol و theophylline و caffeine وفرط الدرق ونقص K⁺. **EAD (QT طويل)**: مضادات النظم Ia و III و macrolides و fluoroquinolones و haloperidol و tricyclics و methadone و ondansetron، مع نقص K⁺ و Mg²⁺ وبطء القلب، والنتيجة **torsades de pointes**. **DAD (فرط Ca²⁺)**: **تسمم digoxin** و catecholamines. إحصار العقد: β-blockers و verapamil و diltiazem و digoxin و amiodarone و adenosine.",
+      "**لماذا نقص K⁺ و Mg²⁺ خطير؟** نقص K⁺ خارج الخلية يقلل تيارات K⁺ الخارجة (I_Kr) بشكل معاكس للمتوقع، فيطول عود الاستقطاب و QT ويزيد EAD؛ كما يزيد automaticity وارتباط digoxin. صحّح K⁺ و Mg²⁺ قبل إعطاء أدوية تطيل QT.",
+    ],
   },
 
   "refractory-ecg": {
@@ -152,5 +155,61 @@ export default {
     confusions: ["Mobitz I (العقدة AV، تدريجي، أقل خطراً) مقابل Mobitz II (هيس بوركنجي، مفاجئ، أخطر).", "Flutter (منتظم غالباً، sawtooth) مقابل AF (غير منتظم، بلا P)."],
     clinical: ["في أي بطء قلب أو إحصار: راجع أولاً الأدوية الحاصرة للعقد (β-blockers و verapamil و diltiazem و digoxin)."],
     extra: ["أن WPW هو المثال الكلاسيكي على AVRT مع الاستثارة المسبقة معلومة من خارج المحاضرة التي تتحدث عن السبيل الإضافي دون تسميته."],
+  },
+
+  drugs: {
+    body: `## لماذا هذا القسم؟
+الهدف الرابع للمحاضرة هو ربط الأدوية بآلياتها، لكن الشرائح تذكر فقط مثبطات العقدة والتخثر والأدوية التي نتجنبها. هنا نربط الأدوية بالقنوات التي تعلّمناها. **تصنيف Vaughan Williams** يجمع الأدوية حسب التيار الذي تحصره.
+
+## التصنيف
+- **Ia**: تحصر Na⁺ (متوسطة) و K⁺ ← بطء phase 0 وطول AP؛ يطول QRS و QT. الأدوية: quinidine و procainamide و disopyramide. السمية: torsades؛ quinidine يسبب cinchonism وإسهالاً؛ procainamide ذئبة دوائية؛ disopyramide آثار مضادة للكولين.
+- **Ib**: تحصر Na⁺ بسرعة دخول وخروج، خصوصاً في النسيج المتقفّر (ischaemic). الأدوية: lidocaine (وريدي) و mexiletine. الاستعمال: اضطرابات بطينية بعد الاحتشاء. السمية: عصبية (تنمّل، رجفان، تشوّش، اختلاج).
+- **Ic**: تحصر Na⁺ بانفكاك بطيء ← توصيل أبطأ جداً؛ يطول QRS. الأدوية: flecainide و propafenone. للـ AF و SVT في **قلب سليم بنيوياً** فقط؛ ممنوعة بعد الاحتشاء (تجربة CAST: زيادة الوفيات).
+- **II**: β-blockers ← ميل phase 4 أقل وتوصيل AV أبطأ؛ يطول PR. مثل metoprolol و propranolol و esmolol (وريدي، عمره النصفي حوالي 9 دقائق).
+- **III**: تحصر K⁺ (I_Kr) ← تطول phase 3 وفترة الحران؛ يطول QT. مثل amiodarone و sotalol و dofetilide و ibutilide. السمية: torsades (خصوصاً sotalol و dofetilide و ibutilide).
+- **IV**: verapamil و diltiazem تحصر L-type Ca²⁺ في العقدتين ← يطول PR. لإيقاف SVT والتحكم بنبض AF. تُتجنَّب في HFrEF وفي VT.
+- **أخرى**: adenosine (مستقبل A₁ ← خروج K⁺ ← إحصار AV مؤقت)، digoxin (مبهمي)، magnesium (لـ torsades)، atropine (لبطء القلب العرضي)، ivabradine (يحصر I_f).
+
+## كيف تكسر الأدوية دائرة re-entry
+1. الدائرة تبقى فقط إذا وجدت الموجة أمامها نسيجاً قابلاً للتنبيه.
+2. أدوية الصنف I تبطئ التوصيل أكثر حتى تموت الموجة في منطقة الإحصار.
+3. أدوية الصنف III تطيل فترة الحران فتجد الموجة العائدة نسيجاً غير قابل للتنبيه.
+4. مثبطات العقدة (II و IV و adenosine) تكسر الدوائر التي تمر عبر العقدة الأذينية البطينية.
+
+## Amiodarone
+- صنف III أساساً لكنه يملك تأثيرات الأصناف الأربعة؛ يطيل QT لكن torsades **نادر**.
+- محب للدهون جداً، حجم توزيع هائل، **عمر نصفي حوالي 50 يوماً**، ويحتوي اليود.
+- السمية: **تليّف رئوي**، **قصور أو فرط الدرق**، سمية كبدية، ترسبات قرنية، تحسّس ضوئي و**جلد رمادي مزرق**، بطء القلب.
+- يرفع مستوى **warfarin** و **digoxin**.
+
+## لماذا مثبطات العقدة خطيرة في pre-excited AF؟
+1. في WPW يوجد مسار إضافي (accessory pathway) يتجاوز العقدة وفترة حرانه قصيرة.
+2. في AF تقوم العقدة عادةً بتصفية معظم النبضات الأذينية (350–600).
+3. إحصار العقدة يدفع نبضات أكثر عبر المسار الإضافي.
+4. نبض بطيني سريع جداً قد يتحول إلى **VF**؛ الحل **cardioversion** كهربائي أو procainamide إذا كان المريض مستقراً.
+
+## AF باختصار
+- **ضبط النبض (rate control)**: β-blocker أو diltiazem/verapamil (ليس في HFrEF) أو digoxin.
+- **ضبط النظم (rhythm control)**: cardioversion، flecainide (قلب سليم)، amiodarone (مرض قلبي بنيوي).
+- **منع التخثر**: الأذين الرجفاني يكوّن خثرات تسبب السكتة؛ نقيّم الخطر بـ CHA₂DS₂-VASc ونستعمل DOAC أو warfarin.`,
+    highYield: ["Ia: ↑QRS و ↑QT؛ Ib: نسيج متقفّر؛ Ic: ↑QRS وممنوع بعد MI؛ II: β؛ III: ↑QT؛ IV: العقدة.", "Adenosine: عمر نصفي < 10 ثوانٍ، يحقن بسرعة؛ theophylline و caffeine تعاكسه، و dipyridamole يقوّيه.", "Amiodarone: رئة، درق، كبد، عين، جلد؛ يرفع digoxin و warfarin."],
+    examTips: ["مريض WPW مع AF سريع غير منتظم عريض QRS: تجنّب verapamil و adenosine؛ cardioversion أو procainamide.", "مريض بعد احتشاء و EF منخفض يحتاج ضبط نظم AF: amiodarone وليس flecainide."],
+    confusions: ["Amiodarone يطيل QT لكن نادراً ما يسبب torsades، بينما sotalol و dofetilide يسببانه كثيراً.", "Dihydropyridines (amlodipine) لا تبطئ العقدة؛ verapamil و diltiazem تبطئها."],
+  },
+
+  "exam-review": {
+    body: `## كيف تحلّ الحالات
+- **شابة مع تسرّع منتظم ضيق QRS بمعدل 190 ومستقرة، ولم تنفع المناورات المبهمية**: adenosine وريدي سريع؛ لأنه يكسر re-entry المعتمد على العقدة. Lidocaine خطأ لأنه يعمل على البطين.
+- **مسنّة على haloperidol أُعطيت erythromycin مع K⁺ و Mg²⁺ منخفضين، ثم VT متعدد الأشكال يلتف حول الخط القاعدي**: torsades de pointes بسبب EAD؛ أعطِ **magnesium sulfate** وريدياً وصحّح K⁺ وأوقف الأدوية المسببة.
+- **مريض WPW مع AF سريع جداً**: تجنّب verapamil؛ استعمل cardioversion أو procainamide.
+- **مريض على amiodarone لسنتين مع سعال وضيق نفس وتغيرات خلالية و TSH مرتفع**: سمية رئوية وقصور درق بسبب amiodarone.
+
+## أشهر الفخاخ
+- صعود SA node يعتمد على Ca²⁺ (L-type) وليس Na⁺؛ لذلك حاصرات Ca²⁺ تبطئه.
+- EAD = QT طويل (phase 2–3) ← torsades. DAD = فرط Ca²⁺ (phase 4) ← digoxin.
+- Mobitz I عقدي وغالباً حميد؛ Mobitz II تحت العقدة وقد يحتاج ناظمة.
+- Dihydropyridines لا تبطئ العقدة.`,
+    highYield: ["ذئبة دوائية ← procainamide.", "Cinchonism ← quinidine.", "اختلاج بعد مضاد نظم وريدي ← lidocaine.", "علاج torsades ← magnesium sulfate.", "يحصر I_f ← ivabradine.", "Bidirectional VT ← تسمم digoxin."],
+    examTips: ["مريض يشرب قهوة كثيراً ويأخذ theophylline ولم يستجب للـ adenosine: methylxanthines تحصر مستقبلات الأدينوزين.", "QTc 580 على sotalol: الخطر torsades de pointes."],
   },
 };

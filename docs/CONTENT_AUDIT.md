@@ -84,3 +84,26 @@ mechanism notes; β-blocker paradox; MRA/SGLT2i safety table; vasodilator sectio
 drugs-that-worsen-HF notes; digoxin PK; drug comparison table; 4 interactive cases; high-yield
 table and traps; 12 flashcards, 6 MCQs, per-option reasoning for the 10 original MCQs; Arabic.
 
+## Arrhythmias Part 1 (28 slides)
+
+**Coverage of the slides:** complete and accurate: conduction system (s3), ventricular and pacemaker
+action potentials (s4–5), mechanisms (s6–11), AP vs ECG and refractory periods (s12–13),
+classification (s14) and the 14 rhythm slides (s15–28, in the interactive rhythm atlas).
+
+**Gaps found**
+
+* **Objective 4 ("relate selected drugs, mechanisms, indications and side effects") has no matching
+  slide.** Drugs appear only as side notes (nodal blockers, avoid nodal blockers in pre-excited AF,
+  anticoagulate AF, theophylline/salbutamol). Added a marked section linking the Vaughan Williams
+  classes to the AP phases taught, with uses and signature toxicities; adenosine, amiodarone, AF
+  management and pre-excited AF explained.
+* The EAD/DAD slides were not connected to their clinical drug causes (torsades from QT-prolonging
+  drugs; DADs in digoxin toxicity) or to the role of K⁺/Mg²⁺.
+* No cases; original MCQs had no per-option reasoning.
+
+**Not changed:** the lecture is titled *Part 1*; the added drug section is a bridge and is labelled as
+going beyond the slides, so it does not stand in for a Part 2 lecture.
+
+**Changes:** arrhythmogenic-drug table; antiarrhythmic section; 4 cases; high-yield table and traps;
+12 flashcards, 7 MCQs, per-option reasoning for the 10 original MCQs; Arabic.
+
