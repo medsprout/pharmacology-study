@@ -181,7 +181,7 @@ export default {
     confusions: ["Entacapone (محيطي فقط) مقابل tolcapone (محيطي ومركزي، سمية كبدية)."],
     extra: [
       "لماذا يفيد حصر COMT؟ بعد حصر dopa decarboxylase بالـ carbidopa يصبح COMT الطريق المحيطي الرئيسي لتكسير levodopa، فيحوّله إلى **3-O-methyldopa** الذي ينافس levodopa على الدخول إلى الدماغ. حصر COMT يطيل نصف عمر levodopa ويثبّت وصوله ← وقت OFF أقل، لكن قد تزيد dyskinesia فتُخفض جرعة levodopa.",
-      "Entacapone قصير المفعول فيؤخذ مع كل جرعة levodopa (ويوجد في قرص ثلاثي levodopa/carbidopa/entacapone)، و opicapone طويل المفعول يؤخذ مرة واحدة ليلاً.",
+      "Entacapone قصير المفعول فيؤخذ مع كل جرعة levodopa (ويوجد في قرص ثلاثي levodopa / carbidopa / entacapone)، و opicapone طويل المفعول يؤخذ مرة واحدة ليلاً.",
     ],
   },
 

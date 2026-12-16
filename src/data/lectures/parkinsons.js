@@ -282,7 +282,7 @@ export default {
         {
           type: "p",
           src: "extra",
-          text: "Entacapone is short-acting, so it is taken with every levodopa dose (also as a single levodopa/carbidopa/entacapone tablet). Opicapone is long-acting and taken once daily at bedtime.",
+          text: "Entacapone is short-acting, so it is taken with every levodopa dose (also as a single levodopa + carbidopa + entacapone tablet). Opicapone is long-acting and taken once daily at bedtime.",
         },
       ],
     },

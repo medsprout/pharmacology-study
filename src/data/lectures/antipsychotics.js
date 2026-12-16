@@ -320,7 +320,7 @@ export default {
           src: "extra",
           items: [
             "**Why each happens:** agranulocytosis is idiosyncratic (immune-mediated), most often in the first months, about 1% of patients, so neutrophil counts are monitored frequently at first and then less often under a mandatory scheme. Seizures are dose-related. Constipation and urinary retention come from M blockade; hypotension from α₁ block; sedation and weight gain from H₁ and 5-HT₂C block.",
-            "Also important: **myocarditis/cardiomyopathy** (usually in the first 2 months: chest pain, tachycardia, fever), and **hypersalivation** (especially at night) despite its antimuscarinic action.",
+            "Also important: **myocarditis / cardiomyopathy** (usually in the first 2 months: chest pain, tachycardia, fever), and **hypersalivation** (especially at night) despite its antimuscarinic action.",
             "**Interaction:** clozapine is metabolised by **CYP1A2**. Tobacco smoke induces CYP1A2, so **stopping smoking can raise clozapine levels sharply** (toxicity, seizures); fluvoxamine and ciprofloxacin also raise levels.",
             "Patient advice: report sore throat, fever or flu-like illness at once (check neutrophils); report constipation early.",
           ],
@@ -411,7 +411,7 @@ export default {
           title: "Case 1: the eyes roll up",
           question: "A 19-year-old was given haloperidol yesterday for acute psychosis. Today his neck is twisted to one side, his eyes are fixed upwards and he is distressed. Temperature and BP are normal.",
           ask: "Best immediate treatment?",
-          options: ["Dantrolene", "IM benztropine (or procyclidine/diphenhydramine)", "Increase the haloperidol dose", "Propranolol"],
+          options: ["Dantrolene", "IM benztropine (or procyclidine / diphenhydramine)", "Increase the haloperidol dose", "Propranolol"],
           correct: 1,
           explanation: "Acute dystonia (torticollis, oculogyric crisis) within hours to days: an anticholinergic corrects the striatal DA/ACh imbalance within minutes.",
           why: [

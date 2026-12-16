@@ -68,7 +68,7 @@ function ReadingControls() {
     };
   }, [open]);
   return (
-    <div ref={box} className="relative">
+    <div ref={box} className="relative ml-auto">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -344,7 +344,9 @@ function Notes({ lecture, onSlide }) {
 
       {/* Section navigation (desktop): a plain rail beside the text */}
       <aside className="hidden xl:block">
-        <div className="sticky top-[5.25rem] max-h-[calc(100dvh-6.5rem)] overflow-y-auto pb-4">
+        {/* Height leaves room for the page footer, so a long contents list scrolls inside the rail
+            rather than being pushed up under the header at the end of the page. */}
+        <div className="sticky top-[5.25rem] max-h-[calc(100dvh-13.5rem)] overflow-y-auto pb-4">
           <div className="mb-3 flex items-baseline justify-between gap-2">
             <p className="kicker">Contents</p>
             <span className="text-[0.75rem] text-muted tabular-nums">{pct}% read</span>

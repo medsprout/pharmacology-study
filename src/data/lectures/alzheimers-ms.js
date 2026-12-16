@@ -318,7 +318,7 @@ export default {
             ["Glatiramer acetate", "Myelin-like decoy peptide; shifts autoreactive T-cell responses", ""],
             ["Fingolimod", "S1P modulator: traps lymphocytes in lymph nodes", "First-dose bradycardia, infection, macular oedema"],
             ["Teriflunomide", "Blocks pyrimidine synthesis in activated lymphocytes", "Hepatotoxicity, teratogenicity"],
-            ["Dimethyl fumarate", "Anti-inflammatory/antioxidant (Nrf2 modulation)", "Flushing, GI upset, lymphopenia"],
+            ["Dimethyl fumarate", "Anti-inflammatory / antioxidant (Nrf2 modulation)", "Flushing, GI upset, lymphopenia"],
             ["Ocrelizumab / ofatumumab", "Anti-CD20: deplete B cells", "Infusion reactions, infections; screen HBV, monitor immunoglobulins"],
             ["Natalizumab", "Blocks α4-integrin: stops leukocyte entry into CNS", "PML (progressive multifocal leukoencephalopathy); assess JCV"],
             ["Alemtuzumab", "Anti-CD52 on T and B cells: profound depletion/reconstitution", "Serious autoimmune and infection risks"],

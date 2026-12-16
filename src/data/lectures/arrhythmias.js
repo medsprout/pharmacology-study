@@ -448,7 +448,7 @@ export default {
     { q: "Specific treatment for torsades?", a: "IV magnesium sulfate (defibrillate if pulseless); correct K⁺, stop QT-prolonging drugs." },
     { q: "Adenosine mechanism and half-life?", a: "A₁ receptor → ↑ K⁺ efflux in AV node → transient block; t½ < 10 s (rapid IV bolus)." },
     { q: "What antagonises and what potentiates adenosine?", a: "Theophylline/caffeine antagonise; dipyridamole potentiates." },
-    { q: "Amiodarone toxicities?", a: "Pulmonary fibrosis, thyroid dysfunction, hepatotoxicity, corneal deposits/optic neuropathy, photosensitivity/blue-grey skin, bradycardia." },
+    { q: "Amiodarone toxicities?", a: "Pulmonary fibrosis, thyroid dysfunction, hepatotoxicity, corneal deposits/optic neuropathy, photosensitivity / blue-grey skin, bradycardia." },
     { q: "Arrhythmia mechanism in digoxin toxicity?", a: "Ca²⁺ overload → DADs (plus ↑ vagal tone → AV block); bidirectional VT is characteristic." },
     { q: "Ivabradine target and link to the pacemaker AP?", a: "Blocks I_f (HCN funny current) → flatter phase 4 → lower heart rate." },
     { q: "Procainamide adverse effect in slow acetylators?", a: "Drug-induced lupus." },
@@ -506,7 +506,7 @@ export default {
       q: "Re-entry requires:",
       options: ["A one-way block", "Increased automaticity", "Ca²⁺ overload", "QT prolongation"],
       answer: 0,
-      explanation: "A unidirectional block and differing conduction/refractoriness allow recirculation.",
+      explanation: "A unidirectional block and differing conduction / refractoriness allow recirculation.",
     },
     {
       q: "The immediate management of ventricular fibrillation is:",

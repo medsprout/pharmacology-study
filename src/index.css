@@ -1441,7 +1441,7 @@ body {
 
 @media (max-width: 479px) {
   .seg-compact > button {
-    padding-inline: 0.75rem;
+    padding-inline: 0.6rem;
   }
   .seg-compact > button svg {
     display: none;
