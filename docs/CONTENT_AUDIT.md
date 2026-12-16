@@ -214,3 +214,28 @@ on slide 3 is now drawn as a flow.
 
 **Changes:** all of the above as marked additions; comparison section; 5 cases; high-yield table
 and traps; 10 flashcards, 6 MCQs, per-option reasoning for the 9 original MCQs; Arabic.
+
+## Parkinson's disease (26 slides)
+
+**Source check:** every slide compared with the notes, including the image slides (s3 symptoms,
+s9 levodopa/carbidopa pathway, s16 MAO-B mechanism). The notes covered every slide point.
+
+**Gaps found**
+
+* Pathophysiology stopped at "↓ striatal dopamine": no direct/indirect pathway or dopamine–ACh
+  balance, so it was not clear why antimuscarinics help tremor but not bradykinesia, or why
+  amantadine helps dyskinesia.
+* Levodopa: no PK reason for wearing-off and peak-dose dyskinesia (short half-life, lost nigral
+  buffering); protein interaction not explained (amino-acid transporter); nausea mechanism and
+  the safe antiemetic (domperidone) missing; classic cautions (glaucoma, melanoma) missing.
+* Interactions stated without mechanism (MAOI hypertensive crisis, pyridoxine as decarboxylase
+  cofactor); no antipsychotic choice for PD psychosis.
+* MAO-B: amphetamine metabolites of selegiline, pethidine/tramadol/antidepressant interactions,
+  why no tyramine diet. COMT: 3-O-methyldopa mechanism, entacapone vs opicapone dosing.
+* Agonists: the slides forbid ergot agonists first-line but did not say why (fibrosis); agonist
+  withdrawal syndrome; apomorphine with domperidone, not ondansetron.
+* Safety: parkinsonism–hyperpyrexia syndrome, nil-by-mouth management.
+* No class comparison, no cases; original MCQs had no per-option reasoning.
+
+**Changes:** all of the above as marked additions; comparison section; 4 cases; high-yield table
+and traps; 12 flashcards, 6 MCQs, per-option reasoning for the 9 original MCQs; Arabic.
