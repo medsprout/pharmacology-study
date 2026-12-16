@@ -58,3 +58,29 @@ each class; class comparison matrix; 4 interactive cases; high-yield table and M
 11 flashcards and 7 MCQs added; per-option reasoning for the 8 original MCQs; Arabic for all new
 material.
 
+## Heart failure (19 slides)
+
+**Coverage of the slides:** complete and accurate (BP/CO determinants s3, mechanism s4, diagnosis s5,
+classification s6–8, goals s9, GDMT s10, ACEi/ARB s11, NPS/ARNI s12–13, β-blockers s14, MRA s15,
+SGLT2i s16, inotropes/CCBs s17, digoxin s18–19). EF cut-offs checked against the slide image
+(HFrEF ≤ 40%).
+
+**Gaps found**
+
+* **Objective 3 names vasodilators, but no slide covers them.** Added a *Vasodilators* section
+  (nitrates, hydralazine, hydralazine + isosorbide dinitrate), marked beyond the slides.
+* No adverse effects or contraindications for ACEi/ARB/ARNI (cough and angioedema via bradykinin,
+  hyperkalaemia, creatinine rise, bilateral renal artery stenosis, pregnancy). The Arabic layer
+  mentioned bradykinin; the English notes did not.
+* Why sacubitril needs an ARB, why it must never meet an ACEi, BNP vs NT-proBNP monitoring.
+* The β-blocker paradox (negative inotrope that improves survival) unexplained; carvedilol's α₁
+  block; when not to start.
+* SGLT2 inhibitor safety (genital infection, euglycaemic DKA); their role in HFmrEF/HFpEF.
+* Digoxin pharmacokinetics behind its toxicity (narrow TI, renal excretion, long t½, large Vd,
+  P-gp interactions); Frank–Starling basis for preload/afterload reduction.
+
+**Changes:** Frank–Starling foundations; RAAS-blocker pharmacology and adverse-effect table; ARNI
+mechanism notes; β-blocker paradox; MRA/SGLT2i safety table; vasodilator section; inotrope and
+drugs-that-worsen-HF notes; digoxin PK; drug comparison table; 4 interactive cases; high-yield
+table and traps; 12 flashcards, 6 MCQs, per-option reasoning for the 10 original MCQs; Arabic.
+
