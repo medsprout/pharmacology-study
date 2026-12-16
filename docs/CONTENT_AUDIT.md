@@ -344,3 +344,84 @@ three-step mechanism figure (s8) and the pH figure (s9). The notes covered every
 **Changes:** all of the above as marked additions; comparison section with the amide/ester
 spelling clue; 5 cases; high-yield table and traps; 12 flashcards, 6 MCQs, per-option reasoning for
 the 8 original MCQs; Arabic.
+
+---
+
+# Lectures added from the supplied PDFs
+
+Three lectures were added from `hyperlipidema.pdf`, `anticoagulants .pdf` and `arrhythmia 2.pdf`.
+Each PDF was rendered page by page (2880 px) and read both as images and as OCR text; every
+examinable point on every slide is in the notes, kept in the lecturer's wording, classifications
+and drug lists. Slide images were generated at the same three widths as the other lectures.
+Everything not on a slide is marked "Beyond the slides" (block `src: "extra"` or section
+`extra: true`), and each place where a slide is unclear, internally inconsistent or differs from
+standard references has a **Source note** in the English notes and a `review` item in the Arabic.
+
+## Hyperlipidaemia (18 slides, 4:3)
+
+**Lecturer:** Assist. Prof. Dr. Kamal Al-Yassiry. **Sections:** overview (s4), statins (s5–9),
+niacin (s10–11), fibrates (s12–13), bile-acid sequestrants (s14–15), ezetimibe (s16), other agents
+(s17), summary table (s18), plus a marked comparison section and an exam-review section with 5 cases.
+**Study items:** 10 key points, 28 flashcards, 16 MCQs, all with per-option reasoning; Arabic for all
+10 sections.
+
+**Could not be taken from the slides (flagged, added as marked extras or left out):**
+
+* Slides 1–3 are college title and vision pages with no pharmacology; slide 3 has the typo
+  "Dharmacology".
+* The deck lists **no adverse effects for niacin**; flushing (and aspirin pre-treatment),
+  hepatotoxicity, hyperglycaemia and hyperuricaemia were added from standard references and marked.
+* **Omega-3 fatty acids are only named** on slide 17, with no mechanism or use; the extra note is marked.
+* Ezetimibe's molecular target (NPC1L1) and the bile-acid resin drug-absorption interactions are
+  not on the slides; added as marked extras.
+
+## Antiplatelets, anticoagulants and fibrinolytics (16 slides)
+
+**Lecturer:** Dr. Reyadh Al-Rashidi. **Sections:** the four approaches (s2), platelet activation (s3),
+aspirin (s4), clopidogrel (s5), coagulation cascade (s6), heparin (s7), LMWH (s8), fondaparinux (s9),
+warfarin (s10), factor Xa inhibitors (s11), dabigatran (s12), DOACs vs warfarin (s13), fibrinolytics
+(s14–15), antifibrinolytics (s16), plus a marked comparison and an exam-review section with 6 cases.
+**Study items:** 12 key points, 36 flashcards, 20 MCQs with per-option reasoning; Arabic for all 16
+sections.
+
+**Source flags (slide wording kept, difference noted beside it):**
+
+* **Slide 6:** antithrombin III activity is "↑ by heparin (especially LMWH)". References describe
+  UFH as accelerating inhibition of both IIa and Xa, with LMWH acting mainly on Xa; the intended
+  meaning should be confirmed with the lecturer.
+* **Slide 8:** protamine is said to have "minimal effect on anti-Xa" next to "reverses ~60%".
+  References give full neutralisation of anti-IIa and about 60% of anti-Xa activity; the exam point
+  (reversal of LMWH is **partial**) is unaffected.
+* **Slide 11:** andexanet alfa is listed for edoxaban as well; its licence covers apixaban and
+  rivaroxaban, and use with edoxaban is off-label in most countries.
+
+## Arrhythmias Part 2: antiarrhythmic drugs (19 slides)
+
+**Lecturer:** Dr. Reyadh Al-Rashidi (subtitle "Mechanisms, clinical selection and safety").
+**Sections:** objectives (s2), Vaughan Williams classification (s3), rate control (s4), rhythm
+control (s5), class IA quinidine and disopyramide (s6–7), class IB lidocaine and mexiletine
+(s8–9), class IC flecainide and propafenone (s10–11), class II (s12), class III amiodarone,
+dronedarone and sotalol (s13–15), class IV (s16), other agents: atropine, magnesium sulfate,
+adenosine, digoxin (s17), key effects and risks (s18), and the full co-existing-conditions table
+with its key points (s19), plus a marked comparison and an exam-review section with 6 cases.
+**Study items:** 12 key points, 40 flashcards, 20 MCQs with per-option reasoning; Arabic for all
+15 sections. Part 1's drug bridge section now points to this lecture.
+
+**Source flags:**
+
+* **Slide 13:** the box "Slows AV node conduction and reduces heart rate" is a patch pasted over an
+  underlying box; the visible text is used. The slide calls amiodarone's β-blocking effect
+  "nonselective"; most references describe a non-competitive α- and β-blocking effect.
+* **Slide 14:** a patch covers part of the dronedarone key-point text; the visible wording
+  ("Less thyroid toxicity than amiodarone; rare serious hepatic and pulmonary toxicity can still
+  occur") is used, and anything hidden under the patch could not be recovered.
+* **Slide 18 vs slides 8–9:** slide 18 lists lidocaine and mexiletine among drugs that slow
+  conduction, while slides 8–9 say class IB has minimal effect on conduction velocity at
+  therapeutic doses. Both statements are kept with a note (IB slows conduction mainly in
+  depolarised, ischaemic tissue).
+* **Slide 19:** adds procainamide to class IA although slide 3 does not list it; the typos
+  "necesary" and "Hyportension" are corrected in the notes.
+* Class II and class IV slides give only the drugs, the mechanism and two adverse effects; the
+  uses, cautions and the reason the nodes depend on Ca²⁺ are marked extras. Practical details
+  (adenosine bolus technique and interactions, magnesium dose, amiodarone monitoring and
+  interactions, the CAST trial, the dronedarone outcome trials) are also marked extras.

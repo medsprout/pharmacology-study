@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, GraduationCap } from "lucide-react";
-import { categories } from "../data/index.js";
+import { categories, lectures } from "../data/index.js";
 import { lectureStatus, subjectProgress, useStore } from "../lib/store.jsx";
 import { CategoryIcon, ProgressRing, TONE } from "../components/ui.jsx";
 import { PageHeader } from "../components/campus.jsx";
@@ -44,7 +44,7 @@ export default function Subjects() {
   const { state } = useStore();
   return (
     <div className="space-y-6">
-      <PageHeader kicker="Your campus" title="Subjects" sub="Four body systems, twelve lectures. Each subject keeps its own colour so you always know where you are." />
+      <PageHeader kicker="Your campus" title="Subjects" sub={`Four body systems, ${lectures.length} lectures. Each subject keeps its own colour so you always know where you are.`} />
       <YearPicker />
       <div className="grid gap-5 md:grid-cols-2">
         {Object.entries(categories).map(([k, c], i) => {

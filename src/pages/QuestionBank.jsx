@@ -120,7 +120,7 @@ export default function QuestionBank() {
 
   return (
     <div className="space-y-6">
-      <PageHeader kicker="Practice" title="Question bank" sub={`${allMcqs.length} questions from all 12 lectures. Answer any question in place, or practise a filtered set.`}>
+      <PageHeader kicker="Practice" title="Question bank" sub={`${allMcqs.length} questions from all ${lectures.length} lectures. Answer any question in place, or practise a filtered set.`}>
         <StatTrio className="w-full md:w-[22rem]" items={[{ label: "Answered", value: answered.length }, { label: "Correct", value: correct }, { label: "Unanswered", value: allMcqs.length - answered.length }]} />
       </PageHeader>
 

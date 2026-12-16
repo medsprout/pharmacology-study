@@ -1,12 +1,12 @@
 # Pharmacology Study
 
-A study companion for twelve pharmacology lectures: typeset notes, the original slides, spaced-repetition flashcards, practice questions and timed exams. Progress is saved in the browser (localStorage) and never leaves it.
+A study companion for fifteen pharmacology lectures: typeset notes, the original slides, spaced-repetition flashcards, practice questions and timed exams. Progress is saved in the browser (localStorage) and never leaves it.
 
 **Live site:** https://medsprout.github.io/pharmacology-study/
 
 ## Lectures
 
-Antidepressants, antipsychotics, anxiolytics and hypnotics, Parkinson's disease, Alzheimer's disease and multiple sclerosis, opioids, general and local anaesthetics, diuretics, heart failure, arrhythmias and anaemia.
+Antidepressants, antipsychotics, anxiolytics and hypnotics, Parkinson's disease, Alzheimer's disease and multiple sclerosis, opioids, general and local anaesthetics, diuretics, heart failure, arrhythmias (part 1: physiology and mechanisms; part 2: antiarrhythmic drugs), hyperlipidaemia, anaemia, and antiplatelets, anticoagulants and fibrinolytics.
 
 ## How the notes are laid out
 

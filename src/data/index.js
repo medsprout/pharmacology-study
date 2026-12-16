@@ -9,14 +9,17 @@ import anesthetics2 from "./lectures/anesthetics-2.js";
 import diuretics from "./lectures/diuretics.js";
 import heartFailure from "./lectures/heart-failure.js";
 import arrhythmias from "./lectures/arrhythmias.js";
+import arrhythmias2 from "./lectures/arrhythmias-2.js";
 import anemia from "./lectures/anemia.js";
+import hyperlipidemia from "./lectures/hyperlipidemia.js";
+import anticoagulants from "./lectures/anticoagulants.js";
 
 // Each subject has its own pastel identity (see the campus tokens in index.css).
 export const categories = {
   cns: { label: "CNS Pharmacology", short: "CNS", tone: "lav", icon: "Brain", blurb: "Mood, psychosis, anxiety, movement disorders, dementia and pain." },
   anesthesia: { label: "Anesthesia", short: "Anesthesia", tone: "sky", icon: "Syringe", blurb: "General and local anaesthetics: agents, mechanisms and safety." },
-  cardio: { label: "Cardiovascular & Renal", short: "Cardio-renal", tone: "rose", icon: "HeartPulse", blurb: "Diuretics, heart failure and antiarrhythmic drugs." },
-  hematology: { label: "Hematology", short: "Hematology", tone: "butter", icon: "Droplets", blurb: "Anaemias and the drugs that treat them." },
+  cardio: { label: "Cardiovascular & Renal", short: "Cardio-renal", tone: "rose", icon: "HeartPulse", blurb: "Diuretics, heart failure, arrhythmias, antiarrhythmic and lipid-lowering drugs." },
+  hematology: { label: "Hematology", short: "Hematology", tone: "butter", icon: "Droplets", blurb: "Anaemias, antiplatelets, anticoagulants and fibrinolytics." },
 };
 
 export const lectures = [
@@ -31,7 +34,10 @@ export const lectures = [
   diuretics,
   heartFailure,
   arrhythmias,
+  arrhythmias2,
+  hyperlipidemia,
   anemia,
+  anticoagulants,
 ];
 
 export const lectureById = Object.fromEntries(lectures.map((l) => [l.id, l]));

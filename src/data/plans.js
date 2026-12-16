@@ -13,7 +13,7 @@ export const PREMIUM_LECTURES = [];
 
 // What each plan includes. "planned" marks features that do not exist yet.
 export const FEATURES = [
-  { label: "All 12 pharmacology lectures with slides", free: true, premium: true },
+  { label: "Every pharmacology lecture with its slides", free: true, premium: true },
   { label: "Arabic explanation for every section", free: true, premium: true },
   { label: "Spaced-repetition flashcards", free: true, premium: true },
   { label: "Question bank and timed exam simulation", free: true, premium: true },

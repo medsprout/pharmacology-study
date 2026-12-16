@@ -8,7 +8,9 @@
    "maoi",
    "atypical",
    "choosing",
-   "serotonin-syndrome"
+   "serotonin-syndrome",
+   "compare",
+   "exam-review"
   ],
   "cards": [
    "Mechanism of SSRIs?",
@@ -26,7 +28,19 @@
    "Contraindication theme f",
    "Mirtazapine mechanism?",
    "Antidote most used for s",
-   "Augmentation vs combinat"
+   "Augmentation vs combinat",
+   "Why do antidepressants t",
+   "Which SSRIs strongly inh",
+   "Why does fluoxetine rare",
+   "SSRI adverse effect in e",
+   "Why do SSRIs increase bl",
+   "Map TCA adverse effects ",
+   "Why are TCAs dangerous i",
+   "Mechanism of the MAOI 'c",
+   "Washout periods around M",
+   "Venlafaxine dose-related",
+   "Trazodone's notable adve",
+   "Serotonin syndrome vs NM"
   ],
   "mcqs": [
    "A patient with major dep",
@@ -38,7 +52,14 @@
    "The most widely used ant",
    "Which is a Hunter criter",
    "Adding lithium to an SSR",
-   "A patient on an SSRI has"
+   "A patient on an SSRI has",
+   "A woman taking tamoxifen",
+   "Orthostatic hypotension ",
+   "A patient on phenelzine ",
+   "A patient started fluoxe",
+   "Which antidepressant sho",
+   "Which feature favours se",
+   "A depressed patient taki"
   ]
  },
  "antipsychotics": {
@@ -51,7 +72,9 @@
    "adverse",
    "adherence",
    "clozapine",
-   "nms"
+   "nms",
+   "compare",
+   "exam-review"
   ],
   "cards": [
    "Positive symptoms of sch",
@@ -67,7 +90,19 @@
    "Latest-onset EPS?",
    "Duration of maintenance ",
    "Definition of treatment-",
-   "Treatment of NMS?"
+   "Treatment of NMS?",
+   "Name the four dopamine p",
+   "Why does D₂ blockade rai",
+   "Clozapine's receptor pro",
+   "List clozapine's adverse",
+   "Why can stopping smoking",
+   "Low-potency vs high-pote",
+   "Treatment of acute dysto",
+   "Treatment of akathisia?",
+   "Mechanism of tardive dys",
+   "Why does aripiprazole lo",
+   "Laboratory hallmark of N",
+   "Antipsychotics most asso"
   ],
   "mcqs": [
    "Antipsychotic efficacy i",
@@ -78,18 +113,28 @@
    "Treatment-resistant schi",
    "Fever, lead-pipe rigidit",
    "Evidence favours SGAs ov",
-   "All antipsychotics carry"
+   "All antipsychotics carry",
+   "Galactorrhoea on an anti",
+   "A patient on haloperidol",
+   "Which drug worsens tardi",
+   "A stable patient on cloz",
+   "Which antipsychotic is a",
+   "According to the lecture",
+   "Which adverse effect of "
   ]
  },
  "anxiolytics": {
   "sections": [
+   "basics",
    "antidepressants-anxiety",
    "buspirone",
    "barbiturates",
    "z-drugs",
    "melatonin",
    "others",
-   "comparison"
+   "comparison",
+   "compare",
+   "exam-review"
   ],
   "cards": [
    "When can the benzodiazep",
@@ -108,7 +153,17 @@
    "Ramelteon indication and",
    "Suvorexant mechanism?",
    "Benzodiazepine of choice",
-   "Which benzodiazepines ar"
+   "Which benzodiazepines ar",
+   "Why do barbiturates have",
+   "Why are barbiturates con",
+   "Why does a single dose o",
+   "How can phenobarbital el",
+   "Does flumazenil reverse ",
+   "Why does buspirone take ",
+   "Can buspirone treat benz",
+   "Strong CYP1A2 inhibitor ",
+   "Contraindication to suvo",
+   "Why are sedating antihis"
   ],
   "mcqs": [
    "A patient with GAD and a",
@@ -119,7 +174,13 @@
    "A blind patient has a no",
    "Adverse effects resembli",
    "Which statement about ba",
-   "Which drug is approved a"
+   "Which drug is approved a",
+   "Compared with benzodiaze",
+   "A woman on an oral contr",
+   "The short duration of a ",
+   "Which drug's sedative ef",
+   "A patient taking fluvoxa",
+   "A patient with GAD wants"
   ]
  },
  "parkinsons": {
@@ -134,7 +195,9 @@
    "comt",
    "agonists",
    "amantadine",
-   "safety"
+   "safety",
+   "compare",
+   "exam-review"
   ],
   "cards": [
    "Definition of parkinsoni",
@@ -153,7 +216,19 @@
    "Behavioural adverse effe",
    "Main role of amantadine ",
    "Skin sign with amantadin",
-   "Which PD patients may be"
+   "Which PD patients may be",
+   "Why do antimuscarinics h",
+   "What fraction of nigral ",
+   "Why does wearing-off dev",
+   "Why do protein meals red",
+   "Antiemetic of choice in ",
+   "Why does pyridoxine redu",
+   "Main adverse effect of e",
+   "Why does selegiline caus",
+   "Metabolite formed by COM",
+   "Antipsychotics acceptabl",
+   "Route of Parkinson treat",
+   "Antiemetic contraindicat"
   ],
   "mcqs": [
    "Carbidopa improves levod",
@@ -164,7 +239,13 @@
    "The best drug for troubl",
    "COMT inhibitors are:",
    "Which should NOT be used",
-   "Levodopa should be separ"
+   "Levodopa should be separ",
+   "Antimuscarinic drugs in ",
+   "A patient on selegiline ",
+   "Peak-dose dyskinesia is ",
+   "Why are ergot-derived do",
+   "A PD patient becomes psy",
+   "Entacapone prolongs levo"
   ]
  },
  "alzheimers-ms": {
@@ -176,7 +257,10 @@
    "memantine",
    "anti-amyloid",
    "ms-definition",
-   "ms-treatment"
+   "ms-treatment",
+   "als",
+   "compare",
+   "exam-review"
   ],
   "cards": [
    "Where do Aβ and tau accu",
@@ -194,7 +278,19 @@
    "Fingolimod mechanism and",
    "Natalizumab target and k",
    "Teriflunomide adverse ef",
-   "Ocrelizumab target?"
+   "Ocrelizumab target?",
+   "Why do AChE inhibitors c",
+   "Why does rivastigmine av",
+   "Effect of AChE inhibitor",
+   "Why does memantine need ",
+   "Why does ARIA occur?",
+   "Uhthoff phenomenon?",
+   "Fingolimod first-dose pr",
+   "How is teriflunomide rem",
+   "Screening before anti-CD",
+   "Baclofen mechanism and w",
+   "Riluzole mechanism and m",
+   "Long-term autoimmune ris"
   ],
   "mcqs": [
    "A 74-year-old with moder",
@@ -205,7 +301,14 @@
    "A patient on natalizumab",
    "First-dose bradycardia i",
    "The role of a 5-day meth",
-   "Teriflunomide works by:"
+   "Teriflunomide works by:",
+   "An AD patient on donepez",
+   "Why does memantine relat",
+   "Which patient has the hi",
+   "Before the first dose of",
+   "Progressive multifocal l",
+   "A drug for MS spasticity",
+   "Riluzole in ALS:"
   ]
  },
  "opioids": {
@@ -219,7 +322,9 @@
    "renal",
    "agents",
    "agonism",
-   "oud"
+   "oud",
+   "compare",
+   "exam-review"
   ],
   "cards": [
    "First-line drugs for neu",
@@ -238,7 +343,19 @@
    "Buprenorphine pharmacolo",
    "Signs of opioid withdraw",
    "Why repeat naloxone dose",
-   "Naloxone vs naltrexone?"
+   "Naloxone vs naltrexone?",
+   "Why do opioids cause mio",
+   "How do opioids activate ",
+   "Why are opioids hazardou",
+   "How should opioid-induce",
+   "Why does the oral morphi",
+   "Why does fever increase ",
+   "Effect of rifampicin on ",
+   "Why combine buprenorphin",
+   "Why can naloxone need re",
+   "Pupils in opioid toxicit",
+   "Drugs that relieve norad",
+   "Why does loperamide not "
   ],
   "mcqs": [
    "A patient has burning, e",
@@ -250,7 +367,14 @@
    "The most urgent sign of ",
    "Which drug is used for r",
    "Seizures and serotonin s",
-   "Fentanyl is favoured in "
+   "Fentanyl is favoured in ",
+   "Opioid-induced miosis is",
+   "A patient on regular mor",
+   "A patient on methadone m",
+   "Which feature distinguis",
+   "Fentanyl and morphine bo",
+   "Why is naloxone added to",
+   "Which drug relieves the "
   ]
  },
  "anesthetics-1": {
@@ -260,7 +384,9 @@
    "classification",
    "stages",
    "inhaled",
-   "iv"
+   "iv",
+   "compare",
+   "exam-review"
   ],
   "cards": [
    "Five desired effects of ",
@@ -279,7 +405,19 @@
    "Danger of SC thiopental?",
    "Induction agent for haem",
    "Ketamine's distinctive p",
-   "Midazolam reversal agent"
+   "Midazolam reversal agent",
+   "MAC values on slide 15?",
+   "Why does a low blood/gas",
+   "Property that determines",
+   "Effect of high cardiac o",
+   "Earliest sign of maligna",
+   "Why avoid nitrous oxide ",
+   "What is diffusion hypoxi",
+   "Why does halothane cause",
+   "Why does etomidate cause",
+   "Why is ketamine useful i",
+   "Why is propofol good for",
+   "Why does thiopental suit"
   ],
   "mcqs": [
    "The minimum alveolar con",
@@ -290,7 +428,14 @@
    "Which inhaled anaestheti",
    "Severe metabolic acidosi",
    "In the Guedel classifica",
-   "Inhaled anaesthetics can"
+   "Inhaled anaesthetics can",
+   "According to slide 15, w",
+   "Which property gives an ",
+   "At the end of a nitrous ",
+   "Which induction agent in",
+   "The earliest sign of mal",
+   "Which inhaled agent is m",
+   "Why is ketamine a good i"
   ]
  },
  "anesthetics-2": {
@@ -302,7 +447,9 @@
    "fibres",
    "mechanism",
    "pk",
-   "adverse"
+   "adverse",
+   "compare",
+   "exam-review"
   ],
   "cards": [
    "Spinal anaesthesia injec",
@@ -319,7 +466,19 @@
    "Why add epinephrine?",
    "LA that is not a vasodil",
    "Most common complication",
-   "Earliest signs of LA tox"
+   "Earliest signs of LA tox",
+   "What is use-dependent bl",
+   "Which property predicts ",
+   "Order of sensory loss wi",
+   "Why are esters more alle",
+   "Treatment of LA systemic",
+   "Why is bupivacaine so ca",
+   "Treatment of methaemoglo",
+   "Why does cocaine vasocon",
+   "Why does spinal anaesthe",
+   "Features and treatment o",
+   "Approximate maximum lido",
+   "Spelling clue for amides"
   ],
   "mcqs": [
    "Local anaesthetics act b",
@@ -329,16 +488,25 @@
    "Epinephrine with lidocai",
    "Esters are metabolised m",
    "The most common complica",
-   "Which LA should be avoid"
+   "Which LA should be avoid",
+   "The first symptom of LA ",
+   "Which is the specific tr",
+   "A patient with pseudocho",
+   "Which LA is a vasoconstr",
+   "Why does lidocaine have ",
+   "Hypotension soon after s"
   ]
  },
  "diuretics": {
   "sections": [
    "outcomes",
+   "basics",
    "loop",
    "thiazide",
    "k-sparing",
-   "other"
+   "other",
+   "compare",
+   "exam-review"
   ],
   "cards": [
    "Transporter blocked by l",
@@ -354,7 +522,18 @@
    "Why less gynaecomastia w",
    "Amiloride/triamterene me",
    "Acetazolamide uses?",
-   "Mannitol use?"
+   "Mannitol use?",
+   "Why do loop diuretics in",
+   "Why do loop and thiazide",
+   "How do thiazides lower u",
+   "Why is hyponatraemia com",
+   "Bumetanide vs furosemide",
+   "Why does IV furosemide r",
+   "Key interaction of thiaz",
+   "Why avoid eplerenone wit",
+   "Acid–base effect of acet",
+   "Why is mannitol contrain",
+   "Thiazide that still work"
   ],
   "mcqs": [
    "Which diuretic is most a",
@@ -364,7 +543,14 @@
    "A man on spironolactone ",
    "Hyperkalaemia risk with ",
    "Which diuretic causes hy",
-   "Acetazolamide acts mainl"
+   "Acetazolamide acts mainl",
+   "A patient on IV furosemi",
+   "An elderly woman starts ",
+   "Which diuretic is prefer",
+   "A heart-failure patient ",
+   "A climber takes a drug b",
+   "Furosemide and bumetanid",
+   "Which diuretic is contra"
   ]
  },
  "heart-failure": {
@@ -380,8 +566,11 @@
    "arni",
    "beta-blockers",
    "mra-sglt2",
+   "vasodilators",
    "inotropes",
-   "digoxin"
+   "digoxin",
+   "compare",
+   "exam-review"
   ],
   "cards": [
    "Normal ejection fraction",
@@ -401,7 +590,19 @@
    "Digoxin's mechanism?",
    "Visual sign of digoxin t",
    "Electrolyte that most in",
-   "Antidote for life-threat"
+   "Antidote for life-threat",
+   "Why does reducing preloa",
+   "Why do ACEi cause cough ",
+   "Why must sacubitril be c",
+   "Which natriuretic peptid",
+   "Why do β-blockers improv",
+   "Which HF β-blocker also ",
+   "Hydralazine + isosorbide",
+   "Serious adverse effect o",
+   "Why is digoxin not remov",
+   "How do amiodarone and ve",
+   "What does hyperkalaemia ",
+   "Why is milrinone called "
   ],
   "mcqs": [
    "A patient has LVEF 45%. ",
@@ -413,7 +614,13 @@
    "Ventricular arrhythmia f",
    "Milrinone increases cont",
    "Persistent congestion de",
-   "The best initial and mos"
+   "The best initial and mos",
+   "A patient develops facia",
+   "Which HF drug is contrai",
+   "A patient with HFrEF can",
+   "Why are β-blockers start",
+   "A woman with HFrEF and t",
+   "Digoxin level is high in"
   ]
  },
  "arrhythmias": {
@@ -425,7 +632,9 @@
    "mechanisms",
    "refractory-ecg",
    "classification",
-   "rhythms"
+   "rhythms",
+   "drugs",
+   "exam-review"
   ],
   "cards": [
    "Intrinsic rates of SA no",
@@ -446,7 +655,19 @@
    "Rhythm with ≥ 3 P-wave m",
    "Atrial flutter rates wit",
    "ECG of atrial fibrillati",
-   "What to avoid in pre-exc"
+   "What to avoid in pre-exc",
+   "Why are AV nodal blocker",
+   "Vaughan Williams class a",
+   "Why do class Ib drugs wo",
+   "Why are flecainide and p",
+   "Mechanism of drug-induce",
+   "Specific treatment for t",
+   "Adenosine mechanism and ",
+   "What antagonises and wha",
+   "Amiodarone toxicities?",
+   "Arrhythmia mechanism in ",
+   "Ivabradine target and li",
+   "Procainamide adverse eff"
   ],
   "mcqs": [
    "The plateau of the ventr",
@@ -458,7 +679,159 @@
    "Sawtooth waves with a ve",
    "Which drug class does NO",
    "Re-entry requires:",
-   "The immediate management"
+   "The immediate management",
+   "Which antiarrhythmic pre",
+   "A patient on sotalol dev",
+   "Adenosine fails to termi",
+   "Which drug's very long h",
+   "Class IV antiarrhythmics",
+   "A patient on digoxin dev",
+   "A 60-year-old with prior"
+  ]
+ },
+ "arrhythmias-2": {
+  "sections": [
+   "objectives",
+   "classification",
+   "rate-control",
+   "rhythm-control",
+   "class-ia",
+   "class-ib",
+   "class-ic",
+   "class-ii",
+   "class-iii",
+   "class-iv",
+   "other-agents",
+   "effects-risks",
+   "comorbidities",
+   "compare",
+   "exam-review"
+  ],
+  "cards": [
+   "Vaughan Williams class I",
+   "Class IB: mechanism, eff",
+   "Class IC: mechanism, eff",
+   "Class II effect and exam",
+   "Class III effect and exa",
+   "Class IV effect and exam",
+   "Rate control versus rhyt",
+   "Three groups of rate con",
+   "How does digoxin control",
+   "Four mechanisms targeted",
+   "Signature adverse effect",
+   "Contraindications of qui",
+   "What does disopyramide a",
+   "Special indication of di",
+   "Why avoid disopyramide i",
+   "Why are class IB drugs m",
+   "Indications of lidocaine",
+   "Adverse effects of lidoc",
+   "Mexiletine in one line?",
+   "What does use-dependent ",
+   "Proarrhythmia example wi",
+   "What does propafenone ad",
+   "Absolute rule about clas",
+   "Main adverse effects of ",
+   "Channels blocked by amio",
+   "Four organ toxicities of",
+   "Amiodarone half-life and",
+   "Dronedarone: use and con",
+   "Sotalol's dual action?",
+   "When is the torsades ris",
+   "Atropine: mechanism and ",
+   "Drug of choice for torsa",
+   "Adenosine: receptor, ion",
+   "Transient side effects o",
+   "Which drugs can cause to",
+   "Which drugs increase the",
+   "Safest antiarrhythmic in",
+   "Antiarrhythmic options i",
+   "Arrhythmia with low BP: ",
+   "Which class is preferred"
+  ],
+  "mcqs": [
+   "Which class shortens the",
+   "Strong Na⁺ channel block",
+   "The goal of rate control",
+   "Digoxin slows the ventri",
+   "Cinchonism is characteri",
+   "Disopyramide is useful i",
+   "Lidocaine is particularl",
+   "Which is an indication f",
+   "Flecainide is contraindi",
+   "Which class IC drug also",
+   "Which adverse effect is ",
+   "Dronedarone is contraind",
+   "Sotalol differs from ami",
+   "The drug of choice for t",
+   "Adenosine terminates PSV",
+   "Which pair can cause tor",
+   "In a patient with HFrEF ",
+   "For a patient with liver",
+   "A patient in AF has low ",
+   "Which drug is first-line"
+  ]
+ },
+ "hyperlipidemia": {
+  "sections": [
+   "overview",
+   "statins",
+   "niacin",
+   "fibrates",
+   "bile-acid",
+   "ezetimibe",
+   "others",
+   "summary-table",
+   "compare",
+   "exam-review"
+  ],
+  "cards": [
+   "Why must anti-hyperlipid",
+   "What does HMG CoA stand ",
+   "Enzyme inhibited by stat",
+   "How do statins lower pla",
+   "Statin pharmacokinetics?",
+   "Four pleiotropic effects",
+   "Brand names: atorvastati",
+   "Two main adverse effects",
+   "Statin contraindications",
+   "Statin interaction with ",
+   "Niacin mechanism?",
+   "Niacin route and excreti",
+   "Two uses of niacin?",
+   "Name three fibrates.",
+   "Fibrate mechanism?",
+   "Three adverse effects of",
+   "Fibrate interaction with",
+   "Name three bile acid seq",
+   "Mechanism of bile acid s",
+   "Extra use of cholestyram",
+   "Vitamin problem with bil",
+   "Ezetimibe mechanism?",
+   "Does ezetimibe reduce fa",
+   "What is PCSK9 and which ",
+   "Which class lowers LDL t",
+   "Which class raises HDL t",
+   "Which class lowers trigl",
+   "Which class can raise tr"
+  ],
+  "mcqs": [
+   "Statins lower plasma LDL",
+   "HMG CoA reductase cataly",
+   "Which is a contraindicat",
+   "The most serious muscle ",
+   "Which of the following i",
+   "Niacin lowers triglyceri",
+   "Which drug class raises ",
+   "Fibrates act by binding ",
+   "Lithiasis (gallstones) i",
+   "A patient on warfarin st",
+   "Bile acid sequestrants a",
+   "Cholestyramine has an ad",
+   "Which drug has no clinic",
+   "PCSK9 is:",
+   "According to the summary",
+   "Which statement about ni"
   ]
  },
  "anemia": {
@@ -469,7 +842,8 @@
    "iron-toxicity",
    "folate",
    "b12",
-   "others"
+   "others",
+   "exam-review"
   ],
   "cards": [
    "Most common cause of chr",
@@ -488,7 +862,19 @@
    "Why can't folic acid be ",
    "Why is hydroxocobalamin ",
    "B₁₂ maintenance regimen?",
-   "Hydroxyurea mechanism in"
+   "Hydroxyurea mechanism in",
+   "Why are ferrous salts pr",
+   "What does hepcidin do?",
+   "Antibiotics whose absorp",
+   "Earliest sign of respons",
+   "Is parenteral iron faste",
+   "Why does activated charc",
+   "Urine colour with defero",
+   "Oral iron chelator causi",
+   "Why does B₁₂ deficiency ",
+   "What is the methyl-folat",
+   "Why folinic acid, not fo",
+   "Main adverse effects of "
   ],
   "mcqs": [
    "Compared with parenteral",
@@ -499,7 +885,93 @@
    "Lifelong B₁₂ maintenance",
    "Which drug can cause fol",
    "Hydroxyurea helps sickle",
-   "Erythropoietin is indica"
+   "Erythropoietin is indica",
+   "A patient on oral iron s",
+   "Which laboratory result ",
+   "Which drug prescribed lo",
+   "A child with β-thalassae",
+   "A dialysis patient on ep",
+   "Why must high-dose metho"
+  ]
+ },
+ "anticoagulants": {
+  "sections": [
+   "approaches",
+   "platelets",
+   "aspirin",
+   "clopidogrel",
+   "coagulation",
+   "heparin",
+   "lmwh",
+   "fondaparinux",
+   "warfarin",
+   "xa-inhibitors",
+   "dabigatran",
+   "doac-vs-warfarin",
+   "fibrinolytics",
+   "antifibrinolytics",
+   "compare",
+   "exam-review"
+  ],
+  "cards": [
+   "Four pharmacological app",
+   "What links collagen to p",
+   "Which receptor does ADP ",
+   "Aspirin's antiplatelet m",
+   "How long does aspirin's ",
+   "Antiplatelet dose of asp",
+   "Contraindications to asp",
+   "Clopidogrel activation a",
+   "Rare serious adverse eff",
+   "What is DAPT and when is",
+   "Vitamin K-dependent fact",
+   "Which factors does antit",
+   "What does activated prot",
+   "Which test monitors the ",
+   "How does unfractionated ",
+   "Four side effects of unf",
+   "How does protamine rever",
+   "Anti-Xa : anti-IIa ratio",
+   "How well does protamine ",
+   "Fondaparinux: what, how ",
+   "Renal threshold to avoid",
+   "Warfarin mechanism?",
+   "Warfarin onset and INR t",
+   "Teratogenic effect of wa",
+   "Why does warfarin skin n",
+   "Antidote for warfarin?",
+   "Direct factor Xa inhibit",
+   "Which DOAC causes more G",
+   "Dabigatran: target, elim",
+   "When is warfarin used in",
+   "DOAC often chosen for ol",
+   "Where do plasminogen and",
+   "Alteplase time windows?",
+   "Main adverse effect of a",
+   "Tranexamic acid mechanis",
+   "Uses of desmopressin in "
+  ],
+  "mcqs": [
+   "Aspirin reduces platelet",
+   "Why does a single dose o",
+   "Reduced response to clop",
+   "Antithrombin III inhibit",
+   "Which adverse effect of ",
+   "Hyperkalaemia with hepar",
+   "Compared with unfraction",
+   "Protamine sulfate:",
+   "Fondaparinux is best des",
+   "Warfarin inhibits:",
+   "Which statement about wa",
+   "Skin necrosis early in w",
+   "The specific antidote fo",
+   "Direct factor Xa inhibit",
+   "Warfarin rather than a D",
+   "Compared with warfarin, ",
+   "Alteplase can be given f",
+   "Tranexamic acid acts by:",
+   "Desmopressin is used in:",
+   "Which drug is the antico"
   ]
  }
 }

@@ -251,6 +251,12 @@ export default {
           text: "Objective 4 asks you to relate drugs to mechanisms; the slides name only nodal blockers, anticoagulation and drugs to avoid. This section connects the drug classes to the channels you have just learnt (see the action-potential figure in section 3). The **Vaughan Williams classification** groups drugs by the current they mainly block.",
         },
         {
+          type: "callout",
+          tone: "primary",
+          title: "Covered in Part 2",
+          text: "The antiarrhythmic drugs are taught in full, from the lecturer's own slides, in **Arrhythmias: Part 2 (Antiarrhythmic Drugs)**. Use this section as a bridge from the action potential; use Part 2 for the drug details examined in the course.",
+        },
+        {
           type: "table",
           headers: ["Class", "Target and AP effect", "Drugs", "Main uses", "Signature toxicity"],
           rows: [
