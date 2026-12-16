@@ -321,3 +321,26 @@ and traps; 12 flashcards, 7 MCQs, per-option reasoning for the 10 original MCQs;
 
 **Changes:** all of the above as marked additions; comparison section; 5 cases; high-yield table
 and traps; 12 flashcards, 7 MCQs, per-option reasoning for the 9 original MCQs; Arabic.
+
+## Anaesthetics II: local and regional anaesthesia (13 slides)
+
+**Source check:** every slide compared with the notes, including the fibre table (s7), the
+three-step mechanism figure (s8) and the pH figure (s9). The notes covered every slide point.
+
+**Gaps found**
+
+* Regional: no explanation of dose differences, segmental epidural block, or why spinal
+  anaesthesia causes hypotension and bradycardia; baricity not mentioned.
+* Mechanism: no use-dependent block (and its link to lidocaine as a class IB antiarrhythmic); no
+  pKa/onset, protein binding/duration, lipid solubility/potency rules; why small fibres block first
+  not explained; order of block and recovery missing.
+* PK: PABA and ester allergy, pseudocholinesterase deficiency, hepatic dependence of amides,
+  maximum doses, cocaine's vasoconstriction mechanism, prilocaine's o-toluidine metabolite.
+* Adverse effects: the systemic toxicity sequence and its treatment (lipid emulsion), why
+  bupivacaine is cardiotoxic, methaemoglobinaemia and methylene blue, features and treatment of
+  post-dural puncture headache, epidural haematoma with anticoagulants.
+* No drug comparison, no cases; original MCQs had no per-option reasoning.
+
+**Changes:** all of the above as marked additions; comparison section with the amide/ester
+spelling clue; 5 cases; high-yield table and traps; 12 flashcards, 6 MCQs, per-option reasoning for
+the 8 original MCQs; Arabic.
