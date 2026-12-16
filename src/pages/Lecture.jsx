@@ -272,14 +272,16 @@ function Notes({ lecture, onSlide }) {
             >
               <header className="lsec-h measure mb-7">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="kicker flex items-center gap-1.5 tabular-nums">
-                    <span className="lsec-n">Section {i + 1}</span>
-                    <span>of {lecture.sections.length}</span>
+                  <p className="kicker flex flex-wrap items-center gap-x-1.5 gap-y-1 tabular-nums">
+                    <span className="lsec-n whitespace-nowrap">Section {i + 1}</span>
+                    <span className="whitespace-nowrap">of {lecture.sections.length}</span>
                     <span aria-hidden="true">·</span>
-                    <Clock size={11} aria-hidden="true" />
-                    <span>{minutes(s)} min</span>
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                      <Clock size={11} aria-hidden="true" />
+                      {minutes(s)} min
+                    </span>
                     {s.extra && (
-                      <span className="extra-chip ml-1 normal-case tracking-normal">
+                      <span className="extra-chip whitespace-nowrap normal-case tracking-normal">
                         <BookPlus size={11} aria-hidden="true" /> Beyond the slides
                       </span>
                     )}
@@ -493,7 +495,7 @@ export default function Lecture() {
               </span>
             </p>
           </div>
-          <div className="flex shrink-0 items-center gap-2 self-start lg:self-auto">
+          <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2 self-start lg:self-auto">
             <Segmented label="Lecture view" value={tab} onChange={setTab} options={options} className="seg-compact" />
             {tab === "notes" && <ReadingControls hasArabic />}
           </div>

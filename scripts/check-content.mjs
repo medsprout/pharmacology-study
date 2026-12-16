@@ -4,7 +4,7 @@
 // reading), so existing items must keep their place: new cards and questions are appended.
 // scripts/content-baseline.json records the first words of every item as it was when this check
 // was introduced; an item whose start changes is reported so a reorder is never silent.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { lectures } from "../src/data/index.js";
 
 const base = JSON.parse(readFileSync(new URL("./content-baseline.json", import.meta.url)));
@@ -38,6 +38,18 @@ for (const l of lectures) {
     if (m.why && m.why.length !== m.options.length) errors.push(`${l.id} mcq ${i}: why[] length differs from options`);
     if (new Set(m.options).size !== m.options.length) errors.push(`${l.id} mcq ${i}: duplicate options`);
   });
+  for (const [k, why] of Object.entries(l.mcqWhy || {})) {
+    const m = l.mcqs[k];
+    if (!m) errors.push(`${l.id} mcqWhy ${k}: no such MCQ`);
+    else if (m.why) errors.push(`${l.id} mcqWhy ${k}: MCQ already has its own why[]`);
+    else if (why.length !== m.options.length) errors.push(`${l.id} mcqWhy ${k}: ${why.length} reasons for ${m.options.length} options`);
+  }
+  const arPath = new URL(`../src/data/arabic/lectures/${l.id}.js`, import.meta.url);
+  if (existsSync(arPath)) {
+    const ar = (await import(arPath)).default;
+    for (const k of Object.keys(ar)) if (!ids.has(k)) errors.push(`${l.id}: Arabic entry "${k}" matches no section`);
+    for (const sid of ids) if (!ar[sid]) warn.push(`${l.id}: section "${sid}" has no Arabic explanation`);
+  }
   const b = base[l.id];
   if (!b) continue;
   for (const sid of b.sections) if (!ids.has(sid)) errors.push(`${l.id}: section id "${sid}" was removed (breaks saved reading progress)`);

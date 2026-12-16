@@ -58,7 +58,14 @@ const ROUTES = [
   "/lecture/antidepressants",
   "/lecture/diuretics",
   "/lecture/anemia",
+  "/lecture/antipsychotics",
+  "/lecture/anxiolytics",
+  "/lecture/parkinsons",
+  "/lecture/alzheimers-ms",
+  "/lecture/opioids",
+  "/lecture/anesthetics-2",
   "/lecture/arrhythmias/slides",
+  "/lecture/opioids/cases",
   "/lecture/arrhythmias/cards",
   "/lecture/arrhythmias/quiz",
   "/flashcards",
@@ -81,6 +88,8 @@ const STATES = [
   { route: "/lecture/arrhythmias", name: "reading-settings", run: `(()=>{const vis=(sel)=>[...document.querySelectorAll(sel)].find(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(b).visibility!=="hidden";});vis('button[aria-label="Reading settings"]')?.click();})()` },
   { route: "/lecture/arrhythmias", name: "contents", run: `(()=>{const vis=(sel)=>[...document.querySelectorAll(sel)].find(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(b).visibility!=="hidden";});vis('button[aria-label="Open contents"]')?.click();})()` },
   { route: "/lecture/arrhythmias", name: "arabic-open", run: `document.querySelectorAll(".ar-toggle").forEach(b=>b.getAttribute("aria-expanded")!=="true"&&b.click())` },
+  { route: "/lecture/opioids/cases", name: "case-answered", run: `(()=>{document.querySelectorAll('[role="radiogroup"][aria-label="Choose an answer"]').forEach(g=>{g.querySelectorAll("button")[1]?.click();});setTimeout(()=>[...document.querySelectorAll("button")].filter(b=>/check answer/i.test(b.textContent)).forEach(b=>b.click()),50);})()` },
+  { route: "/lecture/opioids/quiz", name: "mcq-answered", run: `(()=>{const b=[...document.querySelectorAll("main button")].find(b=>/^[A-E]$/.test(b.querySelector("span")?.textContent?.trim()||""));b?.click();})()` },
   { route: "/lecture/arrhythmias/cards", name: "card-flipped", run: `(()=>{const vis=(sel)=>[...document.querySelectorAll(sel)].find(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(b).visibility!=="hidden";});vis('button[aria-label="Show answer"]')?.click();})()` },
 ];
 

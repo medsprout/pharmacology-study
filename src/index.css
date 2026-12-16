@@ -1447,6 +1447,12 @@ body {
     display: none;
   }
 }
+/* Five lecture views (with Cases) on the narrowest phones. */
+@media (max-width: 379px) {
+  .seg-compact > button {
+    padding-inline: 0.5rem;
+  }
+}
 
 @utility no-scrollbar {
   scrollbar-width: none;
@@ -1647,7 +1653,7 @@ body {
   gap: 0.3rem;
   border-radius: 999px;
   padding: 0.12rem 0.55rem;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   background: color-mix(in oklab, var(--color-secondary) 12%, transparent);
