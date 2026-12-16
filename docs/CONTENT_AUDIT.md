@@ -190,3 +190,27 @@ no drug-by-drug comparison; no cases; original MCQs had no per-option reasoning.
 **Changes:** all of the above (marked where beyond the slides); drug comparison section; 5 cases;
 high-yield table and traps; 12 flashcards, 7 MCQs, per-option reasoning for the 9 original MCQs;
 Arabic for every addition.
+
+## Anxiolytic and hypnotic drugs II (33 slides)
+
+**Source check:** every slide compared with the notes, including the figures (s3 bridging graph,
+s6 buspirone vs alprazolam bars, s10 barbiturate durations of 1–2 days and 3–8 h, s21 Z-drug onset
+and duration, s31–32 advantage/disadvantage charts). Everything matched; the bridging strategy
+on slide 3 is now drawn as a flow.
+
+**Gaps found**
+
+* The lecture is part II and assumes the benzodiazepine lecture, so the GABA-A receptor and the
+  frequency-vs-duration contrast that explains barbiturate lethality were never set out here.
+  Added a marked foundations section that also covers sleep architecture and insomnia types.
+* Facts given without the reason: porphyria (ALA synthase induction), lethality (no ceiling,
+  GABA-mimetic action), CYP induction (named interacting drugs), tolerance narrowing the safety
+  margin, buspirone's slow onset and lack of cross-tolerance, Z-drugs' lack of anticonvulsant
+  action (α₁ selectivity), ramelteon's lack of dependence.
+* Missing practical pharmacology: flumazenil reversal of Z-drugs but not barbiturates; urinary
+  alkalinisation in phenobarbital overdose; fluvoxamine–ramelteon contraindication; suvorexant
+  contraindicated in narcolepsy; complex-sleep-behaviour warning; hypnotics in the elderly.
+* No drug-to-problem comparison, no cases; original MCQs had no per-option reasoning.
+
+**Changes:** all of the above as marked additions; comparison section; 5 cases; high-yield table
+and traps; 10 flashcards, 6 MCQs, per-option reasoning for the 9 original MCQs; Arabic.
