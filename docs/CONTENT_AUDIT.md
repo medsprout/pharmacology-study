@@ -160,3 +160,33 @@ flagged in the Arabic review notes rather than silently corrected.
 **Changes:** all of the above as marked additions; toxidrome comparison table; class comparison
 section; 4 cases; high-yield table and traps; 12 flashcards, 7 MCQs, per-option reasoning for the
 10 original MCQs; Arabic for every addition.
+
+## Antipsychotics (22 slides)
+
+**Source check:** every slide compared with the notes. Symptoms, classification, FGA/SGA
+mechanisms, D₂ occupancy (s7), actions, uses, adverse effects and EPS timeline, adherence,
+cautions, maintenance, TRS pathway and NMS matched.
+
+**Slide content that was missing from the notes (restored, unmarked):**
+
+* Slide 2: the **four dopamine pathways** and what each does in schizophrenia or as a drug effect.
+* Slide 18: clozapine's receptor profile (strong 5-HT₂A, weak D₂; D₁/D₃/D₄/D₅, M₁–₃, H₁,
+  5-HT₁A, α₁).
+* Slide 19: clozapine's adverse effects (agranulocytosis with WBC monitoring, bone marrow
+  suppression, seizures, orthostatic hypotension, weight gain, constipation, urinary retention,
+  dry mouth, sedation). The Arabic layer previously said the lecture did not name them; corrected.
+* Slide 21: the NMS clinical vignette, now an interactive case.
+
+**Possible source error, flagged not changed:** slide 18 calls clozapine a 5-HT₁A *antagonist*;
+standard references describe it as a partial *agonist* (consistent with slide 8). A source note
+asks students to confirm with the lecturer.
+
+**Gaps found:** no receptor-to-side-effect mapping; potency vs side effects not explained; no
+treatment for each EPS or mechanism of TD (and the anticholinergic trap); no PK or LAI
+pharmacology; no aripiprazole partial agonism; no QT or metabolic monitoring; no clozapine
+myocarditis, hypersalivation or smoking/CYP1A2 interaction; no NMS mechanism, risk factors or CK;
+no drug-by-drug comparison; no cases; original MCQs had no per-option reasoning.
+
+**Changes:** all of the above (marked where beyond the slides); drug comparison section; 5 cases;
+high-yield table and traps; 12 flashcards, 7 MCQs, per-option reasoning for the 9 original MCQs;
+Arabic for every addition.
