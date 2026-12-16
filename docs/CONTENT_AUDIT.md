@@ -107,3 +107,24 @@ going beyond the slides, so it does not stand in for a Part 2 lecture.
 **Changes:** arrhythmogenic-drug table; antiarrhythmic section; 4 cases; high-yield table and traps;
 12 flashcards, 7 MCQs, per-option reasoning for the 10 original MCQs; Arabic.
 
+## Drugs for anaemia (no slide images)
+
+**Source:** the lecture lists `Anemia.pptx` as its source, but the file was never added to the
+repository (no slide images, nothing in git history), so a slide-by-slide comparison was **not
+possible**. The existing notes were checked against Katzung and the BNF instead; every statement
+was consistent (elemental iron per salt, iron-deficit formula, deferoxamine, B₁₂ regimens, folate
+masking, EPO, hydroxyurea). Two points are kept as written but worth confirming with the lecturer:
+the oral dose of **200–400 mg elemental iron daily** (Katzung's figure; many current guidelines use
+lower or alternate-day dosing, now mentioned as an option beyond the slides) and pentoxifylline
+"↓ SVR".
+
+**Gaps found:** no anaemia classification by MCV; no iron absorption physiology (DMT1, ferroportin,
+hepcidin) to explain ferrous salts, empty-stomach dosing and interactions; no interactions
+(tetracyclines, quinolones, levothyroxine, PPIs); no response monitoring; no course of acute iron
+poisoning, deferoxamine PK, oral chelators; no B₁₂/folate biochemistry explaining why folate masks
+B₁₂ deficiency (methyl-folate trap vs methylmalonyl-CoA mutase), no MMA/homocysteine distinction;
+no EPO adverse effects or iron prerequisite; no hydroxyurea mechanism.
+
+**Changes:** all of the above as marked additions; 4 cases; high-yield table and traps;
+12 flashcards, 6 MCQs, per-option reasoning for the 9 original MCQs; Arabic.
+
