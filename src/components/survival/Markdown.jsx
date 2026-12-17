@@ -17,8 +17,8 @@ const ALERT = {
 
 /* ---------- inline ---------- */
 
-// **bold**, *italic*, `code`. Split on all three at once so nesting order cannot matter.
-const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
+// **bold**, *italic*, `code`, [[glossary term]]. Split on all four at once so nesting order cannot matter.
+const INLINE = /(\*\*[^*]+\*\*|\[\[[^\]]+\]\]|\*[^*]+\*|`[^`]+`)/g;
 
 function Inline({ text }) {
   if (!text) return null;
@@ -26,6 +26,7 @@ function Inline({ text }) {
   return parts.map((p, i) => {
     if (!p) return null;
     if (p.startsWith("**") && p.endsWith("**")) return <strong key={i}>{p.slice(2, -2)}</strong>;
+    if (p.startsWith("[[") && p.endsWith("]]")) return <span key={i} className="font-medium">{p.slice(2, -2)}</span>;
     if (p.startsWith("`") && p.endsWith("`")) return <code key={i}>{p.slice(1, -1)}</code>;
     if (p.startsWith("*") && p.endsWith("*")) return <em key={i}>{p.slice(1, -1)}</em>;
     return <Fragment key={i}>{p}</Fragment>;
@@ -143,18 +144,23 @@ function Block({ b }) {
   }
 }
 
-export default function Markdown({ source, className = "", skipTitle = false }) {
+export default function Markdown({ source, className = "", skipTitle = false, skipMustKnow = false }) {
   const blocks = useMemo(() => {
     const all = parseMarkdown(source);
-    // The page header already shows the title and the lecturer line beneath it, so a summary
-    // opened in the app drops its own leading `# Title` and the italic line after it.
-    if (!skipTitle || all[0]?.type !== "h" || all[0].level !== 1) return all;
-    const rest = all.slice(1);
-    if (rest[0]?.type === "p" && /^\*.*\*$/.test(rest[0].text)) rest.shift();
+    let rest = all;
+    if (skipTitle && rest[0]?.type === "h" && rest[0].level === 1) {
+      rest = rest.slice(1);
+      if (rest[0]?.type === "p" && /^\*.*\*$/.test(rest[0].text)) rest = rest.slice(1);
+    }
+    if (skipMustKnow && rest[0]?.type === "h" && /must-know facts/i.test(rest[0].text)) {
+      let cut = 1;
+      while (cut < rest.length && !(rest[cut].type === "h" && rest[cut].level <= 2)) cut++;
+      rest = rest.slice(cut);
+    }
     return rest;
-  }, [source, skipTitle]);
+  }, [source, skipTitle, skipMustKnow]);
   return (
-    <div className={className}>
+    <div className={className} dir="ltr">
       {blocks.map((b, i) => (
         <Block key={i} b={b} />
       ))}

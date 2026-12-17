@@ -6,14 +6,13 @@ import { questionsFor, subjectKey, subjectMinutes, wrongQuestions } from "../lib
 import { useStore } from "../lib/store.jsx";
 import { shuffle } from "../components/ui.jsx";
 import { EmptyState } from "../components/campus.jsx";
+import { ArText, BilingualKeyPoints } from "../components/Arabic.jsx";
+import { bilingualMetaFor } from "../data/arabic/index.js";
 import Markdown from "../components/survival/Markdown.jsx";
 import Quiz from "../components/Quiz.jsx";
 
 /**
  * One subject: its summary, then a test on it.
- *
- * The whole subject is a single scrolling page. There are no steps to work through and no
- * screen between the subject list and the text — the summary is the page.
  */
 
 function SelfTest({ subject, lecture }) {
@@ -57,12 +56,12 @@ function SelfTest({ subject, lecture }) {
 export default function SurvivalSubject() {
   const { slug } = useParams();
   const { state, survivalStep } = useStore();
-  // The loaded text carries the subject it belongs to, so switching subjects shows the
-  // skeleton again without having to clear state on the way in.
   const [loaded, setLoaded] = useState({ slug: null, md: null, failed: false });
 
   const subject = survivalSubjectBySlug[slug];
   const lecture = subject ? lectureFor(subject) : null;
+  const meta = lecture ? bilingualMetaFor(lecture.id) : null;
+  const bilingual = state.settings.readingMode !== "english";
 
   useEffect(() => {
     if (!subject) return undefined;
@@ -80,7 +79,6 @@ export default function SurvivalSubject() {
   const md = loaded.slug === slug ? loaded.md : null;
   const failed = loaded.slug === slug && loaded.failed;
 
-  // Old links used the lecture id (/survival/parkinsons). Send them to the subject's slug.
   if (!subject) {
     const byLecture = Object.values(survivalSubjectBySlug).find((s) => s.lectureId === slug);
     if (byLecture) return <Navigate to={`/survival/${byLecture.slug}`} replace />;
@@ -101,6 +99,7 @@ export default function SurvivalSubject() {
   const key = subjectKey(subject);
   const done = Boolean(state.survival?.steps?.[`${key}:read`]);
   const minutes = subjectMinutes(subject);
+  const hasBiMustKnow = Boolean(bilingual && lecture?.keyPoints?.length && meta?.keyPoints?.length);
 
   return (
     <article className="mx-auto max-w-3xl">
@@ -109,8 +108,13 @@ export default function SurvivalSubject() {
       </Link>
 
       <header className="mt-4 mb-8">
-        <h1 className="h-display">{subject.title}</h1>
-        <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.9rem] text-muted">
+        <h1 dir="ltr" className="h-display">{subject.title}</h1>
+        {bilingual && meta?.titleAr && (
+          <p className="bi-lec-ar" dir="rtl" lang="ar">
+            <ArText text={meta.titleAr} />
+          </p>
+        )}
+        <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.9rem] text-muted" dir="ltr">
           {lecture && <span>{lecture.lecturer}</span>}
           {lecture && minutes ? <span aria-hidden="true">·</span> : null}
           {minutes ? <span>about {minutes} min</span> : null}
@@ -140,7 +144,22 @@ export default function SurvivalSubject() {
         </div>
       )}
 
-      {md && <Markdown source={md} skipTitle className="animate-rise" />}
+      {md && hasBiMustKnow && (
+        <section className="surface mb-10 px-5 py-6 sm:px-8 sm:py-7" aria-labelledby="surv-mk">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="surv-mk" dir="ltr" className="h-section">Must-know facts</h2>
+            <span lang="ar" dir="rtl" className="font-arabic text-[0.86rem] font-semibold text-primary">
+              الحقائق الامتحانية الأساسية
+            </span>
+          </div>
+          <p dir="ltr" className="mt-1 text-[0.88rem] text-muted italic">
+            If you read nothing else, master these core concepts in English and Arabic.
+          </p>
+          <BilingualKeyPoints keyPoints={lecture.keyPoints} metaKeyPoints={meta.keyPoints} bilingual />
+        </section>
+      )}
+
+      {md && <Markdown source={md} skipTitle skipMustKnow={hasBiMustKnow} className="animate-rise" />}
 
       {md && (
         <div className="mt-12 space-y-8 border-t border-base-content/10 pt-8">

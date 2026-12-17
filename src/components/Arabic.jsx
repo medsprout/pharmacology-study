@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   Activity,
   ArrowLeftRight,
+  BookPlus,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -18,130 +19,27 @@ import {
   Workflow,
 } from "lucide-react";
 import { loadArabic } from "../data/arabic/index.js";
+import { ArText, tokenizeBidi } from "../lib/bidi.jsx";
+import { parseArabicUnits, parseExtraItems } from "../lib/bilingual.js";
+import { Inline } from "./ui.jsx";
 
-/* ---------- Mixed-direction text ----------
-   Latin-script runs inside Arabic text (drug names, terms, abbreviations, doses)
-   are isolated left-to-right, so punctuation and parentheses stay put.
-   A run may start with a number that belongs to it ("5 mg", "40 °C", "5-HT") and must start
-   with a Latin or Greek letter; it continues over letters, digits, sub/superscripts and the
-   punctuation found inside terms, and never ends on a space, comma or full stop. */
-const MID = "A-Za-z0-9_\\u0370-\\u03FF\\u2070-\\u209F⁺⁻₀-₉²³µ°%'’+\\-–−×÷=≈/.,:&()\\s";
-const END = "A-Za-z0-9_\\u0370-\\u03FF\\u2070-\\u209F⁺⁻₀-₉²³µ°%)";
-const LATIN = new RegExp(`((?:\\d+(?:[.,]\\d+)?\\s?(?:°\\s?)?[-–]?)?[A-Za-z\\u0370-\\u03FF](?:[${MID}]*[${END}])?)`, "g");
+export { ArText };
 
-/* Keep parentheses balanced inside each LTR run so they don't flip across the bidi boundary. */
-function splitRuns(text) {
-  const parts = String(text).split(LATIN);
-  for (let i = 1; i < parts.length; i += 2) {
-    let p = parts[i];
-    const open = (p.match(/\(/g) || []).length;
-    const close = (p.match(/\)/g) || []).length;
-    if (open > close && parts[i + 1]?.startsWith(")")) {
-      p += ")";
-      parts[i + 1] = parts[i + 1].slice(1);
-    } else if (close > open && p.endsWith(")")) {
-      p = p.slice(0, -1);
-      parts[i + 1] = ")" + (parts[i + 1] || "");
-    }
-    parts[i] = p;
-  }
-  return parts;
-}
-
-/* "مصطلح عربي (English term)": the English is a gloss. The chip itself sets it apart,
-   so the brackets are dropped instead of hanging loose around it. */
-function Runs({ text }) {
-  const parts = splitRuns(text);
-  const gloss = new Set();
-  for (let i = 1; i < parts.length; i += 2) {
-    if (!/\(\s*$/.test(parts[i - 1])) continue;
-    // A gloss may hold several terms joined by "و" or commas: "(natriuresis و diuresis)".
-    let j = i;
-    while (j + 2 < parts.length && /^[\sو،,]+$/.test(parts[j + 1])) j += 2;
-    const run = parts.slice(i, j + 1).filter((_, k) => k % 2 === 0);
-    if (/^\s*\)/.test(parts[j + 1] || "") && run.every((p) => !/[()]/.test(p))) {
-      parts[i - 1] = parts[i - 1].replace(/\s*\(\s*$/, " ");
-      parts[j + 1] = parts[j + 1].replace(/^\s*\)/, "");
-      for (let k = i; k <= j; k += 2) gloss.add(k);
-    }
-  }
-  return parts.map((p, i) => {
-    if (!(i % 2)) return p;
-    // One run holding "K⁺ (K⁺ efflux)": the term, then its gloss as a chip of its own.
-    const m = !gloss.has(i) && p.match(/^([^()]+?)\s*\(([^()]+)\)$/);
-    if (m)
-      return (
-        <span key={i}>
-          <bdi dir="ltr" className="ar-term">
-            {m[1]}
-          </bdi>{" "}
-          <bdi dir="ltr" className="ar-term is-gloss">
-            {m[2]}
-          </bdi>
-        </span>
-      );
-    return (
-      <bdi key={i} dir="ltr" className={gloss.has(i) ? "ar-term is-gloss" : "ar-term"}>
-        {p}
-      </bdi>
-    );
-  });
-}
-
-export function ArText({ text }) {
-  return String(text)
-    .split(/(\*\*[^*]+\*\*)/g)
-    .map((p, i) =>
-      p.startsWith("**") && p.endsWith("**") ? (
-        <strong key={i}>
-          <Runs text={p.slice(2, -2)} />
-        </strong>
-      ) : (
-        <Runs key={i} text={p} />
-      ),
-    );
-}
-
-/* ---------- Structure ----------
-   body markup → units. Each "## heading" opens a unit; a unit holds paragraphs,
-   bullet lists and numbered steps. The unit's heading says what it teaches,
-   and that decides how it is shown. */
-function parse(body = "") {
-  const units = [{ title: "", blocks: [] }];
-  for (const raw of body.split("\n")) {
-    const line = raw.trim();
-    const unit = units[units.length - 1];
-    const last = unit.blocks[unit.blocks.length - 1];
-    if (!line) {
-      if (last?.t === "p") last.done = true;
-      continue;
-    }
-    if (line.startsWith("## ")) units.push({ title: line.slice(3), blocks: [] });
-    else if (line.startsWith("- ")) last?.t === "ul" ? last.items.push(line.slice(2)) : unit.blocks.push({ t: "ul", items: [line.slice(2)] });
-    else if (/^\d+\.\s/.test(line)) {
-      const item = line.replace(/^\d+\.\s/, "");
-      last?.t === "ol" ? last.items.push(item) : unit.blocks.push({ t: "ol", items: [item] });
-    } else if (last?.t === "p" && !last.done) last.text += " " + line;
-    else unit.blocks.push({ t: "p", text: line });
-  }
-  return units.filter((u) => u.title || u.blocks.length);
-}
-
-/* Order matters: the first match wins ("مقارنة الآثار الجانبية" is a comparison,
-   "مضادات الاستطباب" a caution, "علاج التسمم" management). */
+/* ---------- Unit semantic classification ---------- */
 const KINDS = [
-  { kind: "compare", re: /مقارنة|المقارنة|الفرق|الفروق|خلط|مقابل/, label: "Comparison", Icon: ArrowLeftRight },
-  { kind: "caution", re: /مضاد(ات)? الاستطباب|موانع|تنبيه|تحذير|^خطر|احتياط|الأكثر عرضة|عوامل الخطر|لا إجازات/, label: "Important", Icon: TriangleAlert },
-  { kind: "treat", re: /^علاج|^العلاج|تدبير|خوارزمية|متى نعطي/, label: "Management", Icon: Stethoscope },
-  { kind: "mechanism", re: /آلية|كيف (يعمل|يحدث|يتطو)|مراحل|خطوة بخطوة|النشاط المُحرَّض/, label: "Mechanism", Icon: Workflow },
-  { kind: "adverse", re: /الآثار الجانبية|السمّ?ي|التسمّ?م|فرط الحرارة الخبيث/, label: "Adverse effects", Icon: Activity },
-  { kind: "concept", re: /^تعريف|مفهوم|الفكرة/, label: "Key concept", Icon: Lightbulb },
-  { kind: "uses", re: /الاستطباب|الاستعمال|لماذا نستخدم|من قد يستفيد|دواعي/, label: "Indications", Icon: CircleCheck },
-  { kind: "pk", re: /الحرائك|البداية|مدة التأثير|طرق الإعطاء/, label: "Pharmacokinetics", Icon: Clock },
-  { kind: "drugs", re: /^الأدوية|الأمثلة|^مجموعات|^أنواع|مكوّنا الدواء/, label: "Drugs", Icon: Pill },
-  { kind: "key", re: /نقاط مهمة|مفاتيح/, label: "Key points", Icon: Star },
+  { kind: "compare", re: /مقارنة|المقارنة|الفرق|الفروق|خلط|مقابل/, label: "Comparison", labelAr: "مقارنة", Icon: ArrowLeftRight },
+  { kind: "caution", re: /مضاد(ات)? الاستطباب|موانع|تنبيه|تحذير|^خطر|احتياط|الأكثر عرضة|عوامل الخطر|لا إجازات/, label: "Clinical caution", labelAr: "تنبيه سريري", Icon: TriangleAlert },
+  { kind: "treat", re: /^علاج|^العلاج|تدبير|خوارزمية|متى نعطي/, label: "Clinical management", labelAr: "التدبير السريري", Icon: Stethoscope },
+  { kind: "mechanism", re: /آلية|آليات|كيف (يعمل|تعمل|يحدث|يتطو|تكسر)|مراحل|خطوة بخطوة|النشاط المُحرَّض/, label: "Mechanism", labelAr: "آلية العمل", Icon: Workflow },
+  { kind: "adverse", re: /الآثار الجانبية|السمّ?ي|التسمّ?م|فرط الحرارة الخبيث/, label: "Adverse effects", labelAr: "الآثار الجانبية", Icon: Activity },
+  { kind: "concept", re: /^تعريف|مفهوم|الفكرة/, label: "Medical concept", labelAr: "مفهوم طبي", Icon: Lightbulb },
+  { kind: "uses", re: /الاستطباب|الاستعمال|لماذا نستخدم|من قد يستفيد|دواعي/, label: "Indications", labelAr: "الاستطبابات", Icon: CircleCheck },
+  { kind: "pk", re: /الحرائك|بدء التأثير|متى يبدأ|البداية|مدة التأثير|طرق الإعطاء/, label: "Clinical note", labelAr: "ملاحظة سريرية", Icon: Clock },
+  { kind: "drugs", re: /^الأدوية|الأمثلة|^مجموعات|^أنواع|مكوّنا الدواء/, label: "Agents", labelAr: "الأدوية", Icon: Pill },
+  { kind: "key", re: /نقاط مهمة|ملاحظات مهمة|مفاتيح/, label: "Clinical note", labelAr: "ملاحظة سريرية", Icon: Star },
 ];
-const kindOf = (title) => KINDS.find((k) => k.re.test(title)) || null;
+
+const kindOf = (title = "") => KINDS.find((k) => k.re.test(title)) || null;
 const isMemory = (s = "") => /تذكّ?ر|حيلة|mnemonic/i.test(s);
 
 /** "**term**: rest" / "**term:** rest" → { term, rest } */
@@ -150,13 +48,16 @@ function labelled(s) {
   return m ? { term: m[1], rest: m[2] } : null;
 }
 
-/** A paragraph or list that is only drug names joined by "و" / commas → name pills. */
+/** A paragraph or list that is purely drug names joined by "و" / commas → clean LTR name pills. */
 function drugNames(text, min = 2) {
-  const stripped = text.replace(/\*\*/g, "");
-  const rest = stripped.replace(LATIN, "").replace(/[\sو،,.]/g, "");
-  if (rest.length) return null;
-  const names = stripped.match(LATIN) || [];
-  return names.length >= min ? names : null;
+  const stripped = String(text ?? "").replace(/\*\*/g, "").trim();
+  if (!stripped) return null;
+  const tokens = tokenizeBidi(stripped);
+  if (!tokens.every((t) => t.dir === "ltr" || /^[\sو،,.]+$/.test(t.text))) return null;
+  const names = tokens.filter((t) => t.dir === "ltr").map((t) => t.text.trim());
+  if (names.length < min) return null;
+  if (!names.every((n) => /^[A-Za-z][A-Za-z0-9 -]{2,34}$/.test(n))) return null;
+  return names;
 }
 
 function Pills({ names }) {
@@ -173,7 +74,7 @@ function Pills({ names }) {
 
 /* ---------- Mechanism: steps that can be walked through one at a time ---------- */
 const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-const arNum = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[d]);
+export const arNum = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[d]);
 
 function Steps({ items, mechanism }) {
   const [cur, setCur] = useState(null);
@@ -233,7 +134,7 @@ function Steps({ items, mechanism }) {
   );
 }
 
-/* ---------- Lists, by what they hold ---------- */
+/* ---------- Lists & Structured Tables ---------- */
 function TermRows({ items, tone }) {
   return (
     <dl className={`ar-terms ${tone ? `tone-${tone}` : ""}`}>
@@ -262,9 +163,6 @@ function TermRows({ items, tone }) {
   );
 }
 
-/* ---------- Comparisons ---------- */
-
-/** "**السبب**: nociceptive: a. neuropathic: b." on every row → attribute × entity table. */
 function pairTable(items) {
   const rows = [];
   let cols = null;
@@ -282,7 +180,6 @@ function pairTable(items) {
   return cols ? { head: ["", ...cols], rows } : null;
 }
 
-/** "الغثيان: buspirone 8% مقابل alprazolam 0%." on every row → two-column numbers table. */
 function versusTable(items) {
   const rows = [];
   for (const x of items) {
@@ -291,7 +188,6 @@ function versusTable(items) {
     rows.push([m[1], m[2], m[3]]);
   }
   if (rows.length < 3) return null;
-  // Names given once in the first row ("buspirone 8%") become the column heads.
   const name = (s) => s.match(/^([A-Za-z][A-Za-z-]+)\s+(.+)$/);
   const a = name(rows[0][1]);
   const b = name(rows[0][2]);
@@ -339,7 +235,6 @@ function CompareTable({ t }) {
   );
 }
 
-/** "**Donepezil**: a؛ b؛ c" for 2-4 drugs → profiles side by side, one fact per line. */
 function profiles(items) {
   if (items.length < 2 || items.length > 4) return null;
   const ls = items.map(labelled);
@@ -403,16 +298,21 @@ function List({ items, kind }) {
 function Para({ text }) {
   const names = drugNames(text);
   if (names) return <Pills names={names} />;
-  const key = text.match(/^\**(الفكرة الأساسية|الخلاصة|القاعدة)\**\s*[:：]\s*(.+)$/s);
-  if (key)
+  const key = text.match(/^\**(الفكرة الأساسية|الخلاصة|القاعدة|ملاحظة من المحاضرة)\**\s*[:：]\s*(.+)$/s);
+  if (key) {
+    const isClinicalNote = key[1] === "ملاحظة من المحاضرة";
     return (
-      <p className="ar-keyline">
+      <div className="ar-keyline">
         <span className="ar-keyline-label">
-          <Lightbulb size={14} aria-hidden="true" /> {key[1]}
+          <Lightbulb size={14} aria-hidden="true" />
+          <span>{isClinicalNote ? "Clinical note · ملاحظة سريرية" : key[1]}</span>
         </span>
-        <ArText text={key[2]} />
-      </p>
+        <p className="mt-1">
+          <ArText text={key[2]} />
+        </p>
+      </div>
     );
+  }
   return (
     <p>
       <ArText text={text} />
@@ -420,7 +320,10 @@ function Para({ text }) {
   );
 }
 
-function Unit({ unit }) {
+/**
+ * Renders one parsed Arabic unit (`## heading` + blocks) inside an RTL explanation stream.
+ */
+export function ArabicUnit({ unit }) {
   const k = kindOf(unit.title);
   const memory = isMemory(unit.title);
   const framed = k?.kind === "caution";
@@ -428,16 +331,22 @@ function Unit({ unit }) {
     <section className={`ar-unit ${k ? `kind-${k.kind}` : ""} ${framed ? "is-framed" : ""}`}>
       {unit.title && (
         <header className="ar-unit-h">
-          {k && (
-            <span className="ar-kicker" dir="ltr">
-              <k.Icon size={13} strokeWidth={2.2} aria-hidden="true" />
-              {k.label}
-            </span>
-          )}
-          {memory && (
-            <span className="ar-kicker is-memory" dir="ltr">
-              <Sparkles size={13} aria-hidden="true" /> Memory trick
-            </span>
+          {(k || memory) && (
+            <div className="mb-1 flex flex-wrap items-center gap-2">
+              {k && (
+                <span className="ar-kicker" dir="ltr">
+                  <k.Icon size={12.5} strokeWidth={2.2} aria-hidden="true" />
+                  <span>{k.label}</span>
+                  <span aria-hidden="true" className="opacity-45">|</span>
+                  <span lang="ar" dir="rtl" className="ar-kicker-ar">{k.labelAr}</span>
+                </span>
+              )}
+              {memory && (
+                <span className="ar-kicker is-memory" dir="ltr">
+                  <Sparkles size={12.5} aria-hidden="true" /> Memory aid · تذكّر
+                </span>
+              )}
+            </div>
           )}
           <h4>
             <ArText text={unit.title} />
@@ -446,16 +355,43 @@ function Unit({ unit }) {
       )}
       <div className="ar-unit-body">
         {unit.blocks.map((b, i) =>
-          b.t === "ol" ? <Steps key={i} items={b.items} mechanism={k?.kind === "mechanism"} /> : b.t === "ul" ? <List key={i} items={b.items} kind={k?.kind} /> : <Para key={i} text={b.text} />,
+          b.t === "ol" ? (
+            <Steps key={i} items={b.items} mechanism={k?.kind === "mechanism"} />
+          ) : b.t === "ul" ? (
+            <List key={i} items={b.items} kind={k?.kind} />
+          ) : (
+            <Para key={i} text={b.text} />
+          ),
         )}
       </div>
     </section>
   );
 }
 
-/* ---------- Exam kit: High-Yield, Exam Tips (as recall prompts), Confusions, Clinical ---------- */
+/**
+ * Renders paced Arabic `Beyond the slides` explanations directly associated with extra blocks.
+ */
+export function ArabicExtraExplain({ blocks }) {
+  if (!blocks?.length) return null;
+  return (
+    <div className="bi-ar-explain is-extra measure mt-4" lang="ar" dir="rtl">
+      <p className="bi-ar-badge" dir="ltr">
+        <BookPlus size={12} aria-hidden="true" />
+        <span>Reference explanation</span>
+        <span aria-hidden="true" className="opacity-45">|</span>
+        <span lang="ar" dir="rtl" className="font-arabic tracking-normal normal-case">الشرح العلمي الإضافي</span>
+      </p>
+      <div className="ar-unit-body mt-2">
+        {blocks.map((b, i) => (
+          <Para key={i} text={b.text} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
-/** "scenario: answer" → a prompt whose answer is revealed on tap. */
+/* ---------- Bilingual Section Synthesis: Clinical Importance, High-Yield, Distinctions, Exam Recall ---------- */
+
 function splitTip(s) {
   const i = s.search(/[:：]\s/);
   if (i < 10) return null;
@@ -496,95 +432,174 @@ function Tip({ text, reveal }) {
   );
 }
 
-/** One grouped list, like a Settings screen: a small header per group, rows below. */
-function Group({ icon: Icon, tone, label, sub, action, children }) {
+function BilingualHeader({ icon: Icon, tone, en, ar, action }) {
   return (
-    <section className="ar-group" aria-label={label}>
-      <header className="ar-group-h">
-        <Icon size={14} strokeWidth={2.1} className={tone} aria-hidden="true" />
-        <span dir="ltr" className="ar-group-label">
-          {label}
-        </span>
-        {sub && <span className="ar-group-sub">· {sub}</span>}
-        {action}
-      </header>
-      {children}
-    </section>
+    <header className="bi-band-h" dir="ltr">
+      <span className={`bi-band-icon ${tone}`} aria-hidden="true">
+        <Icon size={14} strokeWidth={2.2} />
+      </span>
+      <span className="bi-band-en">{en}</span>
+      <span className="bi-band-sep" aria-hidden="true">|</span>
+      <span className="bi-band-ar" lang="ar" dir="rtl">{ar}</span>
+      {action && <span className="ml-auto">{action}</span>}
+    </header>
   );
 }
 
-function Kit({ entry }) {
-  const hy = entry.highYield || [];
-  const tips = entry.examTips || [];
-  const conf = entry.confusions || [];
-  const clin = entry.clinical || [];
-  const [all, setAll] = useState(false);
-  if (!hy.length && !tips.length && !conf.length && !clin.length) return null;
-  const recall = tips.some((x) => splitTip(x));
+export function BilingualSynthesis({ clinical = [], highYield = [], confusions = [], examTips = [], review = [] }) {
+  const [allTips, setAllTips] = useState(false);
+  const hasAny = clinical.length > 0 || highYield.length > 0 || confusions.length > 0 || examTips.length > 0 || review.length > 0;
+  if (!hasAny) return null;
+  const hasRecall = examTips.some((x) => splitTip(x));
+
   return (
-    <div className="ar-kit">
-      {hy.length > 0 && (
-        <Group icon={Star} tone="text-primary" label="High-Yield" sub="للحفظ">
-          <ol className="ar-rows is-numbered">
-            {hy.map((x, i) => (
+    <div className="bi-synthesis measure mt-7 space-y-5">
+      {clinical.length > 0 && (
+        <aside className="bi-clinical" aria-label="Clinical importance">
+          <BilingualHeader icon={Stethoscope} tone="text-primary" en="Clinical importance" ar="الأهمية السريرية" />
+          <ul className="bi-clinical-list" lang="ar" dir="rtl" role="list">
+            {clinical.map((x, i) => (
               <li key={i}>
+                <ArText text={x} />
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+
+      {highYield.length > 0 && (
+        <section className="bi-hy" aria-label="High-yield points">
+          <BilingualHeader icon={Star} tone="text-primary" en="High-yield points" ar="نقاط امتحانية" />
+          <ul className="bi-hy-list" lang="ar" dir="rtl" role="list">
+            {highYield.map((x, i) => (
+              <li key={i}>
+                <span className="bi-hy-dot" aria-hidden="true" />
                 <span>
                   <ArText text={x} />
                 </span>
               </li>
             ))}
-          </ol>
-        </Group>
-      )}
-      {tips.length > 0 && (
-        <Group
-          icon={ListOrdered}
-          tone="text-secondary"
-          label="Exam Tips"
-          sub={recall ? "فكّر بالجواب أولاً" : "لأسئلة MCQ"}
-          action={
-            recall && (
-              <button type="button" className="ar-link ms-auto" onClick={() => setAll((v) => !v)}>
-                {all ? "إخفاء الأجوبة" : "كشف الكل"}
-              </button>
-            )
-          }
-        >
-          <ul className="ar-rows">
-            {tips.map((x, i) => (
-              <Tip key={i} text={x} reveal={all} />
-            ))}
           </ul>
-        </Group>
+        </section>
       )}
-      {conf.length > 0 && (
-        <Group icon={ArrowLeftRight} tone="text-warning" label="Common Confusions">
-          <ul className="ar-rows">
-            {conf.map((x, i) => (
+
+      {confusions.length > 0 && (
+        <section className="bi-distinctions" aria-label="Key distinctions">
+          <BilingualHeader icon={ArrowLeftRight} tone="text-warning" en="Key distinctions" ar="فروق امتحانية مهمة" />
+          <ul className="ar-rows mt-2" lang="ar" dir="rtl">
+            {confusions.map((x, i) => (
               <li key={i}>
                 <ArText text={x} />
               </li>
             ))}
           </ul>
-        </Group>
+        </section>
       )}
-      {clin.length > 0 && (
-        <Group icon={Stethoscope} tone="text-success" label="Clinical Pearl">
-          <ul className="ar-rows">
-            {clin.map((x, i) => (
-              <li key={i}>
+
+      {examTips.length > 0 && (
+        <section className="bi-recall" aria-label="Exam recall">
+          <BilingualHeader
+            icon={ListOrdered}
+            tone="text-secondary"
+            en="Exam recall"
+            ar="تكتيكات وأسئلة امتحانية"
+            action={
+              hasRecall ? (
+                <button type="button" className="ar-link font-arabic" lang="ar" dir="rtl" onClick={() => setAllTips((v) => !v)}>
+                  {allTips ? "إخفاء الأجوبة" : "كشف الكل"}
+                </button>
+              ) : null
+            }
+          />
+          <ul className="ar-rows mt-2" lang="ar" dir="rtl">
+            {examTips.map((x, i) => (
+              <Tip key={i} text={x} reveal={allTips} />
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {review.length > 0 && (
+        <aside className="ar-review" lang="ar" dir="rtl">
+          <p className="ar-review-h">
+            <TriangleAlert size={14} aria-hidden="true" /> للمراجعة: ملاحظة حول المصدر
+          </p>
+          <ul className="ar-list mt-1">
+            {review.map((x, j) => (
+              <li key={j}>
                 <ArText text={x} />
               </li>
             ))}
           </ul>
-        </Group>
+        </aside>
       )}
     </div>
   );
 }
 
-function Extra({ items }) {
+/**
+ * Integrated bilingual summary / high-yield key points for the end of every lecture and Survival Mode.
+ */
+export function BilingualKeyPoints({ keyPoints = [], metaKeyPoints = [], bilingual = true }) {
+  if (!keyPoints.length) return null;
+  if (!bilingual || !metaKeyPoints?.length) {
+    return (
+      <ol className="measure mt-5 divide-y divide-base-content/8 border-y border-base-content/8" dir="ltr">
+        {keyPoints.map((k, i) => (
+          <li key={i} className="grid grid-cols-[2rem_1fr] py-2.5">
+            <span className="pt-0.5 text-[0.85rem] font-semibold text-faint tabular-nums">{i + 1}</span>
+            <span>
+              <Inline text={k} />
+            </span>
+          </li>
+        ))}
+      </ol>
+    );
+  }
+
+  return (
+    <ol className="bi-kp-list measure mt-6" role="list">
+      {keyPoints.map((k, i) => {
+        const m = metaKeyPoints[i];
+        return (
+          <li key={i} className="bi-kp-item">
+            <div className="bi-kp-head" dir="ltr">
+              <span className="bi-kp-num tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="bi-kp-concept">{m?.concept || `Key point ${i + 1}`}</h3>
+            </div>
+            <p className="bi-kp-en" dir="ltr" lang="en">
+              <Inline text={k} />
+            </p>
+            {m?.ar && (
+              <p className="bi-kp-ar" dir="rtl" lang="ar">
+                <ArText text={m.ar} />
+              </p>
+            )}
+            {m?.note && (
+              <div className="bi-kp-note" dir="rtl" lang="ar">
+                <span className="bi-kp-note-tag" dir="ltr">
+                  <Clock size={12} aria-hidden="true" />
+                  <span>Clinical note</span>
+                  <span aria-hidden="true" className="opacity-45">|</span>
+                  <span lang="ar" dir="rtl" className="font-arabic">ملاحظة سريرية</span>
+                </span>
+                <p className="mt-1">
+                  <ArText text={m.note} />
+                </p>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/* ---------- Legacy collapsible panel (kept for "English only · On tap" reading mode) ---------- */
+
+function ExtraDrawer({ items }) {
   const [open, setOpen] = useState(false);
+  const blocks = parseExtraItems(items);
   return (
     <aside className="ar-extra">
       <button type="button" className="ar-extra-h" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
@@ -595,13 +610,11 @@ function Extra({ items }) {
       </button>
       <div className="ar-reveal" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
         <div className="overflow-hidden" inert={!open}>
-          <ul className="ar-list pt-2">
-            {items.map((x, j) => (
-              <li key={j}>
-                <ArText text={x} />
-              </li>
+          <div className="ar-unit-body pt-2.5">
+            {blocks.map((b, j) => (
+              <Para key={j} text={b.text} />
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </aside>
@@ -621,8 +634,7 @@ export function useArabic(lectureId) {
   return data;
 }
 
-/** What the panel holds, said before it is opened: "آلية بالخطوات · ٣ أسئلة امتحان". */
-function summary(entry, units) {
+function panelSummary(entry, units) {
   const bits = [];
   const n = units.filter((u) => u.title).length;
   if (n > 1) bits.push(`${arNum(n)} محاور`);
@@ -633,12 +645,11 @@ function summary(entry, units) {
   return bits;
 }
 
-/* One disclosure per section. The English notes above are never touched. */
 export function ArabicPanel({ entry, id, open, onToggle }) {
   if (!entry) return null;
   const panel = `ar-${id}`;
-  const units = parse(entry.body);
-  const bits = summary(entry, units);
+  const units = parseArabicUnits(entry.body);
+  const bits = panelSummary(entry, units);
   return (
     <div className={`ar-shell ${open ? "is-open" : ""}`}>
       <button type="button" className="ar-toggle" aria-expanded={open} aria-controls={panel} onClick={onToggle} lang="ar" dir="rtl">
@@ -654,24 +665,16 @@ export function ArabicPanel({ entry, id, open, onToggle }) {
       {open && (
         <div id={panel} className="ar animate-rise" lang="ar" dir="rtl">
           {units.map((u, i) => (
-            <Unit key={i} unit={u} />
+            <ArabicUnit key={i} unit={u} />
           ))}
-          <Kit entry={entry} />
-          {entry.extra?.length > 0 && <Extra items={entry.extra} />}
-          {entry.review?.length > 0 && (
-            <aside className="ar-review">
-              <p className="ar-review-h">
-                <TriangleAlert size={14} aria-hidden="true" /> للمراجعة: نقطة غير واضحة في المصدر
-              </p>
-              <ul className="ar-list">
-                {entry.review.map((x, j) => (
-                  <li key={j}>
-                    <ArText text={x} />
-                  </li>
-                ))}
-              </ul>
-            </aside>
-          )}
+          <BilingualSynthesis
+            clinical={entry.clinical}
+            highYield={entry.highYield}
+            confusions={entry.confusions}
+            examTips={entry.examTips}
+            review={entry.review}
+          />
+          {entry.extra?.length > 0 && <ExtraDrawer items={entry.extra} />}
         </div>
       )}
     </div>

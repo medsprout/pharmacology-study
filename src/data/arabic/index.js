@@ -1,14 +1,16 @@
 // Arabic explanations, one file per lecture, keyed by section id.
-// Loaded on demand so the English notes never wait for them.
+// Loaded on demand so initial bundle weight stays small.
 //
 // Each section entry:
 //   body       Arabic explanation. Blank line = new paragraph, "## " = subheading,
 //              "- " = bullet, "1. " = numbered step. Latin-script runs (drug names,
-//              medical terms) are shown left-to-right automatically.
-//   highYield  facts to memorise            examTips   MCQ tactics
-//   confusions look-alike drugs/concepts    clinical   bedside relevance
-//   extra      clarification from outside the lecture (shown labelled as such)
+//              medical terms, inequalities) are isolated left-to-right automatically.
+//   highYield  facts to memorise            examTips   MCQ tactics & recall prompts
+//   confusions look-alike drugs/concepts    clinical   bedside & clinical importance
+//   extra      clarification from standard pharmacology references (paired with extra blocks)
 //   review     points in the source that are unclear and need checking
+import { bilingualMeta, bilingualMetaFor, sectionTitleAr } from "./bilingual-meta.js";
+
 const loaders = import.meta.glob("./lectures/*.js");
 
 const cache = new Map();
@@ -21,3 +23,5 @@ export function loadArabic(lectureId) {
 }
 
 export const hasArabic = (lectureId) => Boolean(loaders[`./lectures/${lectureId}.js`]);
+
+export { bilingualMeta, bilingualMetaFor, sectionTitleAr };

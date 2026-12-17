@@ -22,7 +22,7 @@ const empty = {
   // ("<lectureId>:read" -> ts). Scores and "questions I got wrong" come from `answers` above,
   // so a subject's test and its full lecture quiz feed one set of figures.
   survival: { steps: {} },
-  settings: { theme: "system", fontScale: 1, readerScale: 1, sidebarCollapsed: false, showArabic: false, year: "", name: "", goals: { sections: 3, questions: 10, cards: 20 } },
+  settings: { theme: "system", fontScale: 1, readerScale: 1, sidebarCollapsed: false, readingMode: "bilingual", showArabic: true, year: "", name: "", goals: { sections: 3, questions: 10, cards: 20 } },
 };
 
 function load() {

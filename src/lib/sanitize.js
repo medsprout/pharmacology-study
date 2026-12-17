@@ -127,7 +127,8 @@ export function sanitizeState(raw, empty) {
     fontScale: Number.isFinite(s.fontScale) && s.fontScale >= 0.9 && s.fontScale <= 1.2 ? Math.round(s.fontScale * 100) / 100 : 1,
     readerScale: oneOf(s.readerScale, READER_SCALES, 1),
     sidebarCollapsed: s.sidebarCollapsed === true,
-    showArabic: s.showArabic === true,
+    readingMode: oneOf(s.readingMode, ["bilingual", "english"], "bilingual"),
+    showArabic: s.showArabic !== false,
     year: oneOf(s.year, ["", "1", "2", "3", "4", "5", "6"], ""),
     name: str(s.name, 30),
     goals: {

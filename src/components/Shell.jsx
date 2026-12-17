@@ -271,7 +271,7 @@ function ProfileButtonStatic({ name, year }) {
 
 function SiteFooter() {
   return (
-    <footer className="mx-auto flex w-full max-w-[clamp(80rem,70vw,100rem)] flex-col gap-2 border-t border-base-content/8 px-4 pt-5 pb-32 text-[0.78rem] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 lg:pb-8">
+    <footer className="mx-auto flex w-full max-w-[clamp(80rem,70vw,100rem)] flex-col gap-2 border-t border-base-content/8 px-4 pt-5 pb-36 text-[0.78rem] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 lg:pb-8">
       <p>{COPYRIGHT}</p>
       <nav aria-label="Legal">
         <ul className="flex flex-wrap gap-x-4 gap-y-1">
@@ -291,8 +291,8 @@ function SiteFooter() {
 function MobileTabs() {
   const { pathname } = useLocation();
   return (
-    <nav className="tabbar fixed right-[max(0.75rem,env(safe-area-inset-right))] bottom-[calc(0.6rem+env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))] z-40 mx-auto max-w-md rounded-[1.75rem] text-frame-content lg:hidden" aria-label="Main">
-      <ul className="grid grid-cols-7 px-0.5 py-1.5">
+    <nav className="tabbar fixed right-[max(0.5rem,env(safe-area-inset-right))] bottom-[calc(0.55rem+env(safe-area-inset-bottom))] left-[max(0.5rem,env(safe-area-inset-left))] z-40 mx-auto max-w-md rounded-[1.75rem] text-frame-content lg:hidden" aria-label="Main">
+      <ul className="grid grid-cols-7 px-1 py-1.5">
         {MOBILE.map((n) => {
           const on = n.match(pathname);
           return (
@@ -300,12 +300,12 @@ function MobileTabs() {
               <Link
                 to={n.to}
                 aria-current={on ? "page" : undefined}
-                className={`group flex flex-col items-center gap-0.5 rounded-[1.2rem] py-1 text-[0.625rem] font-semibold transition-colors ${on ? "text-frame-content" : "frame-muted"}`}
+                className={`group flex flex-col items-center gap-0.5 rounded-[1.1rem] py-1 text-[0.6875rem] leading-tight font-semibold transition-colors ${on ? "text-frame-content" : "frame-muted"}`}
               >
-                <span className={`grid h-7 w-full max-w-10 place-items-center rounded-full transition-[background-color,transform] duration-200 group-active:scale-90 ${on ? "bg-mint text-mint-ink" : ""}`}>
-                  <n.icon size={19} strokeWidth={on ? 2.2 : 1.8} aria-hidden="true" />
+                <span className={`grid h-6.5 w-full max-w-9 place-items-center rounded-full transition-[background-color,transform] duration-200 group-active:scale-90 ${on ? "bg-mint text-mint-ink" : ""}`}>
+                  <n.icon size={17} strokeWidth={on ? 2.2 : 1.8} aria-hidden="true" />
                 </span>
-                {n.label}
+                <span className="max-w-full overflow-visible whitespace-nowrap px-0 tracking-tight">{n.label}</span>
               </Link>
             </li>
           );

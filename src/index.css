@@ -143,7 +143,7 @@
   --font-sans: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   /* One family for UI and reading keeps the platform typographically consistent. */
   --font-serif: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --font-arabic: "IBM Plex Sans Arabic", "SF Arabic", "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Noto Sans Arabic", "SF Arabic", "Segoe UI", "Geeza Pro", Tahoma, sans-serif;
   --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -374,24 +374,33 @@ body {
   color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
 }
 
-.ar {
+.ar,
+.bi-ar-explain {
   --hair: color-mix(in oklab, var(--color-base-content) 9%, transparent);
-  --soft: color-mix(in oklab, var(--color-base-content) 3.5%, transparent);
-  padding: 1.4rem 1.45rem 1.55rem;
+  --soft: color-mix(in oklab, var(--color-base-content) 3.8%, transparent);
   font-family: var(--font-arabic);
-  font-size: calc(1.0625rem * var(--reader-scale, 1));
-  line-height: 2;
+  font-size: calc(1.055rem * var(--reader-scale, 1));
+  line-height: 1.94;
   text-align: start;
   text-wrap: pretty;
+}
+.ar {
+  padding: 1.4rem 1.45rem 1.55rem;
 }
 @media (max-width: 639px) {
   .ar {
     padding: 1.15rem 1.05rem 1.3rem;
-    font-size: calc(1.05rem * var(--reader-scale, 1));
-    line-height: 1.95;
+  }
+  .ar,
+  .bi-ar-explain {
+    font-size: calc(1.035rem * var(--reader-scale, 1));
+    line-height: 1.9;
   }
 }
-.ar strong {
+.ar strong,
+.bi-ar-explain strong,
+.bi-synthesis strong,
+.bi-kp-list strong {
   font-weight: 650;
 }
 .ar p + p,
@@ -404,39 +413,40 @@ body {
 .ar dl + p,
 .ar p + dl,
 .ar p + .ar-table-wrap,
-.ar .ar-table-wrap + p {
-  margin-top: 0.8em;
+.ar .ar-table-wrap + p,
+.ar-unit-body > * + * {
+  margin-top: 0.72em;
 }
 
-/* English inside Arabic: the Latin face on a faint tint, isolated so it never bends the RTL line. */
+/* English terminology & numeric expressions embedded inside Arabic RTL text:
+   isolated left-to-right (<bdi dir="ltr">), optically balanced with IBM Plex Sans Arabic,
+   preserving natural parentheses without wrapping every term in noisy boxes. */
 .ar-term {
   font-family: var(--font-sans);
-  font-size: 0.86em;
-  font-weight: 500;
-  letter-spacing: 0;
-  padding: 0.05em 0.34em;
-  margin-inline: 0.05em;
-  border-radius: 0.32em;
-  background: color-mix(in oklab, var(--color-base-content) 5%, transparent);
-  color: color-mix(in oklab, var(--color-base-content) 86%, transparent);
+  font-size: 0.92em;
+  font-weight: 560;
+  letter-spacing: -0.004em;
+  color: color-mix(in oklab, var(--color-base-content) 94%, var(--color-primary));
   unicode-bidi: isolate;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
-.ar strong .ar-term {
-  font-weight: 600;
+.ar-term.is-paren {
+  font-size: 0.89em;
+  font-weight: 520;
+  color: color-mix(in oklab, var(--color-base-content) 76%, transparent);
+}
+.ar-num {
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+}
+strong .ar-term,
+strong .ar-term.is-paren,
+strong .ar-num {
+  font-weight: 660;
   color: var(--color-base-content);
-  background: color-mix(in oklab, var(--color-primary) 8%, transparent);
-}
-/* "مصطلح (English)": the English is a gloss, so it is quieter than the term it explains. */
-.ar-term.is-gloss,
-.ar strong .ar-term.is-gloss {
-  font-size: 0.8em;
-  font-weight: 480;
-  background: transparent;
-  color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-base-content) 12%, transparent);
 }
 .ar-table .ar-term,
 .ar-profiles .ar-term {
@@ -445,32 +455,39 @@ body {
 
 /* ----- units ----- */
 .ar-unit + .ar-unit {
-  margin-top: 1.6rem;
+  margin-top: 1.35rem;
 }
 .ar-unit:not(.is-framed) + .ar-unit:not(.is-framed) {
-  padding-top: 1.5rem;
+  padding-top: 1.2rem;
   border-top: 1px solid var(--hair);
 }
 .ar-unit-h {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 .ar-unit-h h4 {
-  font-size: 1.12em;
+  font-size: 1.07em;
   font-weight: 650;
-  line-height: 1.6;
+  line-height: 1.62;
+  color: var(--color-base-content);
 }
 .ar-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  margin-inline-end: 0.5rem;
+  gap: 0.32rem;
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: color-mix(in oklab, var(--color-base-content) 50%, transparent);
+  color: color-mix(in oklab, var(--color-primary) 78%, var(--color-base-content));
+}
+.ar-kicker-ar {
+  font-family: var(--font-arabic);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .ar-kicker.is-memory {
   color: var(--color-secondary);
@@ -479,9 +496,10 @@ body {
   color: var(--color-warning);
 }
 .ar-unit.is-framed {
-  padding: 0.95rem 1.1rem 1.05rem;
+  padding: 0.9rem 1.05rem 1rem;
   border-radius: 0.75rem;
   background: color-mix(in oklab, var(--color-warning) 7%, transparent);
+  border-inline-start: 2.5px solid var(--color-warning);
 }
 
 /* ----- bullet list ----- */
@@ -1709,4 +1727,234 @@ body {
 }
 .case-opt.is-mute {
   opacity: 0.55;
+}
+
+/* ---------- Integrated Bilingual Medical Textbook System ----------
+   Editorial pairing of English (LTR) concepts with their immediate Arabic (RTL)
+   explanations, Clinical Importance callouts, High-Yield points, and Key Points.
+   No heavy nested cards around individual sentences: hierarchy comes from
+   directional alignment, refined MedSprout emerald rails, and balanced typography. */
+
+.bi-lec-ar {
+  margin-top: 0.4rem;
+  max-width: 44rem;
+  font-family: var(--font-arabic);
+  font-size: clamp(1.12rem, 0.98rem + 0.55vw, 1.38rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: color-mix(in oklab, var(--color-primary) 72%, var(--color-base-content));
+  text-align: start;
+}
+
+.bi-sec-ar {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid color-mix(in oklab, var(--color-base-content) 8%, transparent);
+  font-family: var(--font-arabic);
+  font-size: clamp(1.04rem, 0.96rem + 0.35vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.65;
+  color: color-mix(in oklab, var(--color-primary) 75%, var(--color-base-content));
+  text-align: start;
+}
+
+.bi-ar-explain {
+  position: relative;
+  padding: 0.85rem 1.15rem 0.95rem;
+  border-radius: 0.75rem;
+  border-inline-start: 2.5px solid color-mix(in oklab, var(--color-primary) 45%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 2.8%, color-mix(in oklab, var(--color-base-200) 42%, transparent));
+}
+[data-theme="graphite"] .bi-ar-explain {
+  background: color-mix(in oklab, var(--color-primary) 4.2%, color-mix(in oklab, var(--color-base-300) 35%, transparent));
+  border-inline-start-color: color-mix(in oklab, var(--color-primary) 52%, transparent);
+}
+.bi-ar-explain.is-extra {
+  border-inline-start-color: color-mix(in oklab, var(--color-secondary) 50%, transparent);
+  background: color-mix(in oklab, var(--color-secondary) 3.2%, color-mix(in oklab, var(--color-base-200) 38%, transparent));
+}
+[data-theme="graphite"] .bi-ar-explain.is-extra {
+  background: color-mix(in oklab, var(--color-secondary) 4.5%, color-mix(in oklab, var(--color-base-300) 32%, transparent));
+}
+@media (max-width: 639px) {
+  .bi-ar-explain {
+    padding: 0.78rem 0.92rem 0.88rem;
+  }
+}
+
+.bi-ar-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-secondary) 82%, var(--color-base-content));
+}
+
+/* Bilingual section synthesis headers (Clinical Importance, High-Yield Points, Distinctions, Recall) */
+.bi-band-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+.bi-band-icon {
+  display: inline-grid;
+  place-items: center;
+}
+.bi-band-en {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-base-content) 76%, transparent);
+}
+.bi-band-sep {
+  color: color-mix(in oklab, var(--color-base-content) 28%, transparent);
+}
+.bi-band-ar {
+  font-family: var(--font-arabic);
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: color-mix(in oklab, var(--color-base-content) 82%, transparent);
+}
+
+/* Clinical importance / الأهمية السريرية */
+.bi-clinical {
+  padding: 0.9rem 1.1rem 1rem;
+  border-radius: 0.85rem;
+  border-inline-start: 3px solid var(--color-primary);
+  background: color-mix(in oklab, var(--color-primary) 6%, transparent);
+}
+[data-theme="graphite"] .bi-clinical {
+  background: color-mix(in oklab, var(--color-primary) 7.5%, transparent);
+}
+.bi-clinical .bi-band-en,
+.bi-clinical .bi-band-ar {
+  color: color-mix(in oklab, var(--color-primary) 86%, var(--color-base-content));
+}
+.bi-clinical-list {
+  margin-top: 0.5rem;
+  font-family: var(--font-arabic);
+  font-size: calc(1.01rem * var(--reader-scale, 1));
+  line-height: 1.88;
+  text-align: start;
+}
+.bi-clinical-list > li + li {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid color-mix(in oklab, var(--color-primary) 14%, transparent);
+}
+
+/* High-yield points / نقاط امتحانية */
+.bi-hy {
+  padding-top: 0.85rem;
+  border-top: 1px solid color-mix(in oklab, var(--color-base-content) 11%, transparent);
+}
+.bi-hy-list {
+  margin-top: 0.55rem;
+  font-family: var(--font-arabic);
+  font-size: calc(1rem * var(--reader-scale, 1));
+  line-height: 1.86;
+  text-align: start;
+}
+.bi-hy-list > li {
+  display: grid;
+  grid-template-columns: 0.85rem 1fr;
+  align-items: start;
+  padding: 0.32rem 0;
+}
+.bi-hy-dot {
+  margin-top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--color-primary);
+}
+
+/* Bilingual Lecture Summary / Key Points */
+.bi-kp-list {
+  border-top: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+}
+.bi-kp-item {
+  padding: 1.05rem 0 1.15rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+}
+.bi-kp-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.bi-kp-num {
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+}
+.bi-kp-concept {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 680;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--color-base-content);
+}
+.bi-kp-en {
+  margin-top: 0.3rem;
+  padding-inline-start: 1.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: color-mix(in oklab, var(--color-base-content) 76%, transparent);
+}
+.bi-kp-ar {
+  margin-top: 0.55rem;
+  padding: 0.6rem 0.95rem 0.65rem;
+  border-radius: 0.65rem;
+  border-inline-start: 2.5px solid color-mix(in oklab, var(--color-primary) 42%, transparent);
+  background: color-mix(in oklab, var(--color-primary) 2.6%, color-mix(in oklab, var(--color-base-200) 38%, transparent));
+  font-family: var(--font-arabic);
+  font-size: calc(1.02rem * var(--reader-scale, 1));
+  line-height: 1.9;
+  text-align: start;
+  color: var(--color-base-content);
+}
+[data-theme="graphite"] .bi-kp-ar {
+  background: color-mix(in oklab, var(--color-primary) 4%, color-mix(in oklab, var(--color-base-300) 32%, transparent));
+}
+.bi-kp-note {
+  margin-top: 0.45rem;
+  padding: 0.55rem 0.95rem 0.65rem;
+  border-radius: 0.65rem;
+  border-inline-start: 2.5px solid color-mix(in oklab, var(--color-secondary) 55%, transparent);
+  background: color-mix(in oklab, var(--color-secondary) 4.5%, transparent);
+  font-family: var(--font-arabic);
+  font-size: calc(0.97rem * var(--reader-scale, 1));
+  line-height: 1.85;
+  text-align: start;
+}
+.bi-kp-note-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-secondary) 85%, var(--color-base-content));
+}
+@media (max-width: 639px) {
+  .bi-kp-en {
+    padding-inline-start: 0;
+  }
 }
