@@ -13,6 +13,8 @@ import {
   Library,
   ListChecks,
   PanelLeft,
+  Flame,
+  Stethoscope,
   Search,
 } from "lucide-react";
 import { categories, lectureById } from "../data/index.js";
@@ -30,6 +32,10 @@ const STUDY = [
   { to: "/questions", label: "Question bank", icon: ListChecks, match: (p) => p.startsWith("/questions") },
   { to: "/exam", label: "Exam simulation", icon: ClipboardCheck, match: (p) => p.startsWith("/exam") },
 ];
+const EXAMS = [
+  { to: "/survival", label: "Survival Mode", icon: Flame, match: (p) => p.startsWith("/survival") },
+  { to: "/qbank", label: "Qbank", icon: Stethoscope, match: (p) => p.startsWith("/qbank") },
+];
 const PLAN = [
   { to: "/planner", label: "Study planner", icon: CalendarDays, match: (p) => p.startsWith("/planner") },
   { to: "/progress", label: "Analytics", icon: ChartColumn, match: (p) => p.startsWith("/progress") },
@@ -39,6 +45,8 @@ const MOBILE = [
   { to: "/library", label: "Lectures", icon: Library, match: (p) => p.startsWith("/library") || p.startsWith("/lecture/") || p.startsWith("/subjects") },
   { to: "/flashcards", label: "Cards", icon: Layers, match: (p) => p.startsWith("/flashcards") },
   { to: "/questions", label: "Practice", icon: ListChecks, match: (p) => p.startsWith("/questions") || p.startsWith("/exam") },
+  { to: "/survival", label: "Survival", icon: Flame, match: (p) => p.startsWith("/survival") },
+  { to: "/qbank", label: "Qbank", icon: Stethoscope, match: (p) => p.startsWith("/qbank") },
   { to: "/planner", label: "Plan", icon: CalendarDays, match: (p) => p.startsWith("/planner") || p.startsWith("/progress") },
 ];
 const PAGES = {
@@ -46,6 +54,8 @@ const PAGES = {
   library: "Lectures",
   flashcards: "Flashcards",
   questions: "Question bank",
+  qbank: "Qbank",
+  survival: "Survival Mode",
   exam: "Exam simulation",
   planner: "Study planner",
   progress: "Analytics",
@@ -183,6 +193,12 @@ function Sidebar({ collapsed, onToggle }) {
               <NavItem key={n.to} item={n} collapsed={collapsed} pathname={pathname} />
             ))}
           </ul>
+          {!collapsed ? <p className="frame-muted mt-5 mb-1.5 px-3 text-[0.6875rem] font-semibold tracking-wider uppercase">Exams</p> : <div className="mx-auto my-3 h-px w-6 bg-frame-content/12" />}
+          <ul className="space-y-0.5">
+            {EXAMS.map((n) => (
+              <NavItem key={n.to} item={n} collapsed={collapsed} pathname={pathname} />
+            ))}
+          </ul>
           {!collapsed ? <p className="frame-muted mt-5 mb-1.5 px-3 text-[0.6875rem] font-semibold tracking-wider uppercase">Plan</p> : <div className="mx-auto my-3 h-px w-6 bg-frame-content/12" />}
           <ul className="space-y-0.5">
             {PLAN.map((n) => (
@@ -276,7 +292,7 @@ function MobileTabs() {
   const { pathname } = useLocation();
   return (
     <nav className="tabbar fixed right-[max(0.75rem,env(safe-area-inset-right))] bottom-[calc(0.6rem+env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))] z-40 mx-auto max-w-md rounded-[1.75rem] text-frame-content lg:hidden" aria-label="Main">
-      <ul className="grid grid-cols-5 px-1.5 py-1.5">
+      <ul className="grid grid-cols-7 px-0.5 py-1.5">
         {MOBILE.map((n) => {
           const on = n.match(pathname);
           return (
@@ -284,10 +300,10 @@ function MobileTabs() {
               <Link
                 to={n.to}
                 aria-current={on ? "page" : undefined}
-                className={`group flex flex-col items-center gap-0.5 rounded-[1.2rem] py-1 text-[0.6875rem] font-semibold transition-colors ${on ? "text-frame-content" : "frame-muted"}`}
+                className={`group flex flex-col items-center gap-0.5 rounded-[1.2rem] py-1 text-[0.625rem] font-semibold transition-colors ${on ? "text-frame-content" : "frame-muted"}`}
               >
-                <span className={`grid h-8 w-12 place-items-center rounded-full transition-[background-color,transform] duration-200 group-active:scale-90 ${on ? "bg-mint text-mint-ink" : ""}`}>
-                  <n.icon size={20} strokeWidth={on ? 2.2 : 1.8} aria-hidden="true" />
+                <span className={`grid h-7 w-full max-w-10 place-items-center rounded-full transition-[background-color,transform] duration-200 group-active:scale-90 ${on ? "bg-mint text-mint-ink" : ""}`}>
+                  <n.icon size={19} strokeWidth={on ? 2.2 : 1.8} aria-hidden="true" />
                 </span>
                 {n.label}
               </Link>

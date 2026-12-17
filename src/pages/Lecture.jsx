@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BookOpen, BookPlus, Check, Clock, FileText, Images, Layers, ListChecks, ListTree, Stethoscope, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, BookPlus, Check, Clock, FileText, Flame, Images, Layers, ListChecks, ListTree, Stethoscope, X } from "lucide-react";
 import { lectureProgress, useStore } from "../lib/store.jsx";
 import Blocks, { Numbering } from "../components/Blocks.jsx";
 import { Case } from "../components/content/Figures.jsx";
@@ -8,6 +8,7 @@ import { ArabicPanel, useArabic } from "../components/Arabic.jsx";
 import { numberLecture } from "../components/content/select.js";
 import QuickRecall from "../components/QuickRecall.jsx";
 import { isLocked } from "../data/plans.js";
+import { hasSurvival } from "../data/survival/index.js";
 import { LockedLecture } from "../components/PremiumGate.jsx";
 import { AnimatePresence, fade, m, pop, sheet, useDragControls, useFocusTrap } from "../components/motion.jsx";
 import { recallBySection } from "../lib/recall.js";
@@ -498,6 +499,20 @@ export default function Lecture() {
             </p>
           </div>
           <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2 self-start lg:self-auto">
+            {hasSurvival(lecture.id) && (
+              // Two ways to study the same lecture: these full notes, or the condensed
+              // exam-night pass. Full Learning is unchanged — this only adds the way across.
+              <Segmented
+                label="Study mode"
+                value="full"
+                onChange={(v) => v === "survival" && nav(`/survival/${lecture.id}`)}
+                options={[
+                  { value: "full", label: "Full Learning", icon: BookOpen },
+                  { value: "survival", label: "Survival", icon: Flame },
+                ]}
+                className="seg-compact"
+              />
+            )}
             <Segmented label="Lecture view" value={tab} onChange={setTab} options={options} className="seg-compact" />
             {tab === "notes" && <ReadingControls hasArabic />}
           </div>

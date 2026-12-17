@@ -13,6 +13,16 @@ const SECTION_IDS = Object.fromEntries(lectures.map((l) => [l.id, new Set(l.sect
 const MCQ_IDS = new Set(allMcqs.map((q) => q.id));
 const CARD_IDS = new Set(allFlashcards.map((c) => c.id));
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+// Qbank ids are checked by shape, not against the question list: importing 300+ imported
+// exam questions here would pull the whole Qbank into the first download, and this file is
+// loaded on every visit. An id that no longer exists is simply ignored when it is read.
+const QBANK_ID = /^(murtadha|reyadh|kamal|hayder)-q\d{3}$/;
+const QBANK_MODES = ["practice", "exam"];
+const MAX_QBANK = 2000;
+// Survival Mode steps, kept in step with SURVIVAL_STEPS in src/data/survival/index.js. Listed
+// here rather than imported so this file stays free of the survival plans on first load.
+const SURVIVAL_STEPS = new Set(["rapid", "mustKnow", "compare", "traps", "recall", "mcq", "sprint"]);
+const MAX_SURVIVAL = 500;
 const THEMES = new Set(["light", "dark", "system"]);
 const KINDS = new Set(["read", "cards", "quiz"]);
 const READER_SCALES = [0.9, 1, 1.1, 1.2];
@@ -72,6 +82,48 @@ export function sanitizeState(raw, empty) {
         .filter((i) => isObj(i) && LECTURE_IDS.has(i.lectureId) && KINDS.has(i.kind) && typeof i.date === "string" && ISO_DAY.test(i.date))
         .map((i) => ({ id: str(i.id, 40) || Math.random().toString(36).slice(2), lectureId: i.lectureId, kind: i.kind, date: i.date, done: i.done === true }))
         .slice(0, 500);
+  }
+
+  if (isObj(d.qbank)) {
+    for (const id of own(d.qbank.answers).slice(0, MAX_QBANK)) {
+      const a = d.qbank.answers[id];
+      if (QBANK_ID.test(id) && isObj(a) && typeof a.correct === "boolean")
+        out.qbank.answers[id] = { correct: a.correct, pick: int(a.pick, 0, 15, null), at: ts(a.at) || 0 };
+    }
+    for (const kind of ["bookmarks", "flagged"]) {
+      for (const id of own(d.qbank[kind]).slice(0, MAX_QBANK))
+        if (QBANK_ID.test(id)) out.qbank[kind][id] = ts(d.qbank[kind][id]) || 0;
+    }
+    if (Array.isArray(d.qbank.sessions))
+      out.qbank.sessions = d.qbank.sessions
+        .filter(isObj)
+        .map((x) => ({
+          mode: oneOf(x.mode, QBANK_MODES, "practice"),
+          doctorId: str(x.doctorId, 20),
+          label: str(x.label, 120),
+          score: int(x.score, 0, 10000, 0),
+          total: int(x.total, 0, 10000, 0),
+          seconds: int(x.seconds, 0, 86400, 0),
+          at: ts(x.at) || 0,
+        }))
+        .filter((x) => x.total > 0 && x.score <= x.total)
+        .slice(-200);
+  }
+
+  if (isObj(d.survival)) {
+    // Step keys are "<lectureId>:<step>"; both halves are checked against the real course,
+    // so a hand-edited key cannot create a lecture or a step that does not exist.
+    for (const key of own(d.survival.steps).slice(0, MAX_SURVIVAL)) {
+      const [lectureId, step] = key.split(":");
+      if (LECTURE_IDS.has(lectureId) && SURVIVAL_STEPS.has(step)) out.survival.steps[key] = ts(d.survival.steps[key]) || 0;
+    }
+    for (const id of own(d.survival.sprints).slice(0, MAX_SURVIVAL)) {
+      const r = d.survival.sprints[id];
+      if (!LECTURE_IDS.has(id) || !isObj(r)) continue;
+      const total = int(r.total, 1, 100, 0);
+      const score = int(r.score, 0, 100, 0);
+      if (total && score <= total) out.survival.sprints[id] = { score, total, at: ts(r.at) || 0 };
+    }
   }
 
   const s = isObj(d.settings) ? d.settings : {};
