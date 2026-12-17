@@ -1,0 +1,294 @@
+{
+ "doctors": [
+  {
+   "id": "murtadha",
+   "name": "Dr. Murtadha Abdulameer",
+   "subject": "Pharmacology",
+   "sourceFile": "EXAM_BANK_MURTADHA_REVIEW_V16.pdf",
+   "draft": "Audit review V16 — PARTIAL REVIEW, not a final bank",
+   "tone": "lav",
+   "initials": "MA",
+   "order": 1,
+   "auditNotes": [
+    "EXAM BANK 100",
+    "Dr. Murtadha Abdulameer | Audit review V16",
+    "79 retained questions | 1 additional classification question",
+    "PARTIAL REVIEW — NOT A FINAL BANK",
+    "MASTER AUDIT (in progress): Q081 added from B3 p. 149; Q017 source glyphs corrected.",
+    "Page-index comparison confirmed 195 duplicate rendered-page occurrences. This reduces",
+    "repeat review, but exhaustive question-level coverage is not yet certified.",
+    "Lecture map",
+    "L1 Antidepressant Agents — PDF pp. 1–23 | 26 questions",
+    "L2 Antipsychotic Drugs — PDF pp. 24–45 | 16 questions",
+    "L3 Anesthetics I — PDF pp. 46–69 | 29 questions",
+    "L4 Anesthetics II — PDF pp. 70–82 | 8 questions",
+    "Source inventory | actual PDF pages",
+    "B1 Telegram 2 (20261215-141500).pdf — 127 pp.",
+    "B2 Telegram 3 (10).pdf — 888 pp.",
+    "B3 Telegram (20261215-141500).pdf — 158 pp.",
+    "B4 Telegram 4 (10).pdf — 620 pp.",
+    "B5 Telegram 5 (9).pdf — 469 pp.",
+    "Total bank pages: 2262. Screening and targeted comparisons are not equivalent to exhaustive",
+    "question-level coverage.",
+    "EXAM BANK 100 / MURTADHA / REVIEW DRAFT                                                      1",
+    "L1 Antidepressant Agents",
+    "26 questions · MCQ / clinical cases"
+   ],
+   "lectures": [
+    {
+     "id": "murtadha-l1",
+     "key": "L1",
+     "number": 1,
+     "title": "Antidepressant Agents"
+    },
+    {
+     "id": "murtadha-l2",
+     "key": "L2",
+     "number": 2,
+     "title": "Antipsychotic Drugs"
+    },
+    {
+     "id": "murtadha-l3",
+     "key": "L3",
+     "number": 3,
+     "title": "Anesthetics I"
+    },
+    {
+     "id": "murtadha-l4",
+     "key": "L4",
+     "number": 4,
+     "title": "Anesthetics II"
+    }
+   ]
+  },
+  {
+   "id": "reyadh",
+   "name": "Dr. Reyadh Al-Rashidi",
+   "subject": "Pharmacology",
+   "sourceFile": "EXAM_BANK_100_Riyadh_review_v15.pdf",
+   "draft": "V15 review draft — not a final master audit",
+   "tone": "rose",
+   "initials": "RA",
+   "order": 2,
+   "auditNotes": [
+    "EXAM BANK 100 | V15 REVIEW DRAFT",
+    "EXAM BANK 100",
+    "Dr. Reyadh Al-Rashidi | Pharmacology | V15",
+    "REVIEW DRAFT — NOT A FINAL MASTER AUDIT",
+    "144 cumulative working questions. Two new source-verified figure questions. Earlier records remain",
+    "subject to the master audit. Stable IDs retained.",
+    "L1 | Antihypertensive Drugs | 20 questions",
+    "L2 | Diuretics | 27 questions",
+    "L3 | Heart Failure | 28 questions",
+    "L4 | Antiarrhythmics | 34 questions",
+    "L5 | Anticoagulants | 35 questions",
+    "Source register",
+    "Lecture: Telegram(20261215-140509).pdf (82 pages).",
+    "B1: Telegram 2(8).pdf | 127 pages",
+    "B2: Telegram 3(8).pdf | 888 pages",
+    "B3: Telegram 4(8).pdf | 620 pages",
+    "B4: Telegram 5(7).pdf | 469 pages",
+    "B5: Telegram(9).pdf | 158 pages",
+    "Coverage and limitations",
+    "V15 completed visual question dispositions on B2 pp282–284 and indexed 141 answer keys across",
+    "pp285–306. Remaining key explanations, other bank gaps and reverse audit remain outstanding.",
+    "1",
+    "EXAM BANK 100 | V15 REVIEW DRAFT",
+    "L1 | Antihypertensive Drugs"
+   ],
+   "lectures": [
+    {
+     "id": "reyadh-l1",
+     "key": "L1",
+     "number": 1,
+     "title": "Antihypertensive Drugs"
+    },
+    {
+     "id": "reyadh-l2",
+     "key": "L2",
+     "number": 2,
+     "title": "Diuretics"
+    },
+    {
+     "id": "reyadh-l3",
+     "key": "L3",
+     "number": 3,
+     "title": "Heart Failure"
+    },
+    {
+     "id": "reyadh-l4",
+     "key": "L4",
+     "number": 4,
+     "title": "Antiarrhythmics"
+    },
+    {
+     "id": "reyadh-l5",
+     "key": "L5",
+     "number": 5,
+     "title": "Anticoagulants"
+    }
+   ]
+  },
+  {
+   "id": "kamal",
+   "name": "Dr. Kamal Al-Yassiry",
+   "subject": "Pharmacology",
+   "sourceFile": "Kamal_Exam_Bank_Review_v7.pdf",
+   "draft": "Review draft 07 — partial coverage",
+   "tone": "butter",
+   "initials": "KA",
+   "order": 3,
+   "auditNotes": [
+    "EXAM BANK 100",
+    "Dr. Kamal Al-Yassiry | Pharmacology",
+    "REVIEW DRAFT 07 - partial coverage",
+    "Anemia and Hyperlipidemia | 22 provisionally accepted study items",
+    "Scope and verification status",
+    "Question text: supplied banks only. Answer evidence: Kamal Al-Yassiry lecture PDF only. Original",
+    "question wording and option order retained, with normalized line wrapping and typographic",
+    "ligatures. Clinical examples are for exam study, not prescribing guidance.",
+    "Bank   Source filename / identifier     PDF pages  Low-text pages",
+    "B1     Telegram 2(10).pdf               127        21",
+    "B2     Telegram 3(20261215-141543).pdf  888        265",
+    "B3     Telegram(20261215-141437).pdf    158        7",
+    "B4     Telegram 5(10).pdf               469        318",
+    "B5     Telegram 4(20261215-141536).pdf  620        497",
+    "Total  Five banks                       2262       1108",
+    "Round 7: following the initial visual screening of all 1,108 low-text pages, 80 pages received a larger-scale reverse visual",
+    "review (B2: 32; B5: 48). Six additional original candidate pages were reopened. Focused text-candidate and recurrence",
+    "checks found no additional eligible unique item. The 22 previously accepted items are retained.",
+    "L1: Anemia - Kamal lecture file, PDF pp. 3–21. L2: Hyperlipidemia - same file, PDF pp. 24–39. All",
+    "citations use actual PDF page numbers.",
+    "The master audit remains incomplete: detailed reverse review of remaining low-text pages, full sequential question-level",
+    "semantic review, and comprehensive duplicate verification are not certified. Initial visual screening does not equal full",
+    "semantic coverage. Only the provisionally accepted subset appears here.",
+    "EXAM BANK 100 / REVIEW DRAFT 07                                                                                               1",
+    "Anemia"
+   ],
+   "lectures": [
+    {
+     "id": "kamal-l1",
+     "key": "L1",
+     "number": 1,
+     "title": "Anemia"
+    },
+    {
+     "id": "kamal-l2",
+     "key": "L2",
+     "number": 2,
+     "title": "Hyperlipidemia"
+    }
+   ]
+  },
+  {
+   "id": "hayder",
+   "name": "Dr. Hayder AlMoosawy",
+   "subject": "CNS Pharmacology",
+   "sourceFile": "EXAM_BANK_100_Hayder_REVIEW_DRAFT_V18.pdf",
+   "draft": "Review draft V18 / master audit in progress",
+   "tone": "sky",
+   "initials": "HA",
+   "order": 4,
+   "auditNotes": [
+    "EXAM BANK 100",
+    "Dr. Hayder AlMoosawy | CNS pharmacology",
+    "REVIEW DRAFT V18 / MASTER AUDIT",
+    "61 retained MCQs: Parkinson disease (17), Alzheimer disease and multiple sclerosis (17), opioid",
+    "pharmacology (27). Q051 remains retired. Next stable identifier: Q063.",
+    "Source inventory",
+    "Lecture PDF: 84 pages. L1: pp. 1–26; L2: pp. 27–51; L3: pp. 52–84. Banks: B1 Telegram 4(9),",
+    "620 pages; B2 Telegram 3(9), 888 pages; B3 Telegram 2(9), 127 pages; B4 Telegram 5(8), 469",
+    "pages; B5 Telegram (10), 158 pages.",
+    "Audit round V18",
+    "The 41 earlier normalized text matches were independently rerun against their original source",
+    "pages; all 41 matched. The other 20 require visual comparison as recorded in V17. Thirty",
+    "lecture pages were visually reopened in V18. Three detached source/conflict/repetition",
+    "annotations were restored to their respective questions (Q032, Q018, Q036). Questions are",
+    "regrouped by lecture and stable identifier.",
+    "Scope limitation",
+    "All five banks had an initial screening reported in earlier rounds. Exhaustive page-by-page",
+    "visual retrieval, full distractor verification and duplicate reconciliation are not certified",
+    "complete. No new questions were admitted in V18. This is a review draft, not a final exhaustive",
+    "bank.",
+    "EXAM BANK 100 / REVIEW DRAFT V18                                                                 1",
+    "L1 | Parkinson disease"
+   ],
+   "lectures": [
+    {
+     "id": "hayder-l1",
+     "key": "L1",
+     "number": 1,
+     "title": "Parkinson disease"
+    },
+    {
+     "id": "hayder-l2",
+     "key": "L2",
+     "number": 2,
+     "title": "Alzheimer disease and multiple sclerosis"
+    },
+    {
+     "id": "hayder-l3",
+     "key": "L3",
+     "number": 3,
+     "title": "Opioid pharmacology"
+    }
+   ]
+  }
+ ],
+ "variantGroups": [
+  {
+   "id": "v1",
+   "questionIds": [
+    "murtadha-q065",
+    "murtadha-q066"
+   ],
+   "identical": false,
+   "crossDoctor": false
+  },
+  {
+   "id": "v2",
+   "questionIds": [
+    "murtadha-q071",
+    "hayder-q015"
+   ],
+   "identical": true,
+   "crossDoctor": true
+  },
+  {
+   "id": "v3",
+   "questionIds": [
+    "murtadha-q054",
+    "hayder-q009"
+   ],
+   "identical": true,
+   "crossDoctor": true
+  },
+  {
+   "id": "v4",
+   "questionIds": [
+    "murtadha-q002",
+    "hayder-q005"
+   ],
+   "identical": true,
+   "crossDoctor": true
+  },
+  {
+   "id": "v5",
+   "questionIds": [
+    "murtadha-q077",
+    "reyadh-q039"
+   ],
+   "identical": true,
+   "crossDoctor": true
+  },
+  {
+   "id": "v6",
+   "questionIds": [
+    "reyadh-q015",
+    "reyadh-q140"
+   ],
+   "identical": true,
+   "crossDoctor": false
+  }
+ ]
+}
