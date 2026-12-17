@@ -15,6 +15,13 @@ const empty = {
   days: [], // ISO dates with activity
   log: {}, // ISO date -> { sections, answered, correct, reviews } (recorded from this version on)
   plan: { examDate: "", items: [] }, // study planner: items { id, lectureId, kind, date, done }
+  // Qbank (previous-exam questions, kept apart from the lecture quizzes above so neither
+  // skews the other's accuracy). answers: qId -> { correct, pick, at }; marks: qId -> flags.
+  qbank: { answers: {}, bookmarks: {}, flagged: {}, sessions: [] },
+  // Survival Mode. Only what cannot be derived: which subjects a student marked revised
+  // ("<lectureId>:read" -> ts). Scores and "questions I got wrong" come from `answers` above,
+  // so a subject's test and its full lecture quiz feed one set of figures.
+  survival: { steps: {} },
   settings: { theme: "system", fontScale: 1, readerScale: 1, sidebarCollapsed: false, showArabic: false, year: "", name: "", goals: { sections: 3, questions: 10, cards: 20 } },
 };
 
@@ -97,6 +104,60 @@ export function StoreProvider({ children }) {
     });
   }, []);
 
+  /* ---------- Qbank ---------- */
+
+  // One answer in the Qbank. Counted in the day log (it is real study) but kept out of
+  // `answers`, so lecture-quiz accuracy and Qbank accuracy stay separate figures.
+  const qbankAnswer = useCallback((qId, correct, pick) => {
+    setState((s) => {
+      let log = bump(s, "answered");
+      if (correct) log = bump({ ...s, log }, "correct");
+      return {
+        ...s,
+        days: touchDay(s),
+        log,
+        qbank: { ...s.qbank, answers: { ...s.qbank.answers, [qId]: { correct, pick, at: Date.now() } } },
+      };
+    });
+  }, []);
+
+  /** Toggle a per-question mark: "bookmarks" (save for later) or "flagged" (come back to it). */
+  const qbankMark = useCallback((kind, qId) => {
+    setState((s) => {
+      const cur = { ...s.qbank[kind] };
+      if (cur[qId]) delete cur[qId];
+      else cur[qId] = Date.now();
+      return { ...s, qbank: { ...s.qbank, [kind]: cur } };
+    });
+  }, []);
+
+  const qbankSession = useCallback((entry) => {
+    setState((s) => ({
+      ...s,
+      qbank: { ...s.qbank, sessions: [...s.qbank.sessions, { ...entry, at: Date.now() }].slice(-200) },
+    }));
+  }, []);
+
+  /** Clear Qbank attempts only; bookmarks, flags and the rest of the app are untouched. */
+  const qbankResetAnswers = useCallback(() => {
+    setState((s) => ({ ...s, qbank: { ...s.qbank, answers: {}, sessions: [] } }));
+  }, []);
+
+  /* ---------- Survival Mode ---------- */
+
+  /** Mark a subject revised, or unmark it. */
+  const survivalStep = useCallback((lectureId, step, done) => {
+    setState((s) => {
+      const key = `${lectureId}:${step}`;
+      const steps = { ...s.survival.steps };
+      const want = done ?? !steps[key];
+      if (!want) delete steps[key];
+      else steps[key] = Date.now();
+      // Marking a subject revised is study, so it keeps the streak honest; unmarking is a correction.
+      return { ...s, days: want ? touchDay(s) : s.days, survival: { ...s.survival, steps } };
+    });
+  }, []);
+
   const setSetting = useCallback((k, v) => {
     setState((s) => ({ ...s, settings: { ...s.settings, [k]: v } }));
   }, []);
@@ -116,8 +177,8 @@ export function StoreProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ state, markSection, recordAnswer, recordSession, rateCard, setSetting, resetProgress, setPlan, importData }),
-    [state, markSection, recordAnswer, recordSession, rateCard, setSetting, resetProgress, setPlan, importData],
+    () => ({ state, markSection, recordAnswer, recordSession, rateCard, setSetting, resetProgress, setPlan, importData, qbankAnswer, qbankMark, qbankSession, qbankResetAnswers, survivalStep }),
+    [state, markSection, recordAnswer, recordSession, rateCard, setSetting, resetProgress, setPlan, importData, qbankAnswer, qbankMark, qbankSession, qbankResetAnswers, survivalStep],
   );
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

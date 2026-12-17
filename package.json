@@ -6,12 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/licenses.mjs && vite build",
+    "build:survival": "node scripts/build-survival-md.mjs",
     "lint": "oxlint",
     "test:responsive": "node scripts/responsive-audit.mjs",
     "preview": "vite preview",
     "licenses": "node scripts/licenses.mjs",
     "audit": "npm audit --omit=dev && node scripts/licenses.mjs && node scripts/scan-secrets.mjs",
-    "check:content": "node scripts/check-content.mjs"
+    "check:content": "node scripts/check-content.mjs",
+    "check:survival": "node scripts/check-survival.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",

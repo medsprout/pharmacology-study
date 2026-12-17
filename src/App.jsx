@@ -14,6 +14,8 @@ const pages = {
   Subject: () => import("./pages/Subject.jsx"),
   QuestionBank: () => import("./pages/QuestionBank.jsx"),
   Planner: () => import("./pages/Planner.jsx"),
+  Survival: () => import("./pages/Survival.jsx"),
+  SurvivalSubject: () => import("./pages/SurvivalSubject.jsx"),
   Profile: () => import("./pages/Profile.jsx"),
   Plans: () => import("./pages/Plans.jsx"),
 };
@@ -25,6 +27,8 @@ const Subjects = lazy(pages.Subjects);
 const Subject = lazy(pages.Subject);
 const QuestionBank = lazy(pages.QuestionBank);
 const Planner = lazy(pages.Planner);
+const Survival = lazy(pages.Survival);
+const SurvivalSubject = lazy(pages.SurvivalSubject);
 const Profile = lazy(pages.Profile);
 const Plans = lazy(pages.Plans);
 if (typeof window !== "undefined") {
@@ -33,6 +37,10 @@ if (typeof window !== "undefined") {
   if ("requestIdleCallback" in window) requestIdleCallback(warm, { timeout: 4000 });
   else setTimeout(warm, 2500);
 }
+// The Qbank carries ~300 kB of imported exam questions, so it is deliberately left out of
+// the idle prefetch above: it loads when a student opens it, not on every visit.
+const Qbank = lazy(() => import("./pages/Qbank.jsx"));
+const QbankDoctor = lazy(() => import("./pages/QbankDoctor.jsx"));
 const ProgressPage = lazy(() => import("./pages/ProgressPage.jsx"));
 const Admin = lazy(() => import("./pages/Admin.jsx"));
 const Legal = lazy(() => import("./pages/Legal.jsx"));
@@ -61,8 +69,12 @@ export default function App() {
           <Route path="/library" element={<Library />} />
           <Route path="/lecture/:id" element={<Lecture />} />
           <Route path="/lecture/:id/:tab" element={<Lecture />} />
+          <Route path="/survival" element={<Survival />} />
+          <Route path="/survival/:slug" element={<SurvivalSubject />} />
           <Route path="/flashcards" element={<FlashcardsPage />} />
           <Route path="/questions" element={<QuestionBank />} />
+          <Route path="/qbank" element={<Qbank />} />
+          <Route path="/qbank/:doctorId" element={<QbankDoctor />} />
           <Route path="/exam" element={<ExamPage />} />
           <Route path="/planner" element={<Planner />} />
           <Route path="/progress" element={<ProgressPage />} />
