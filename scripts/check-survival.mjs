@@ -7,13 +7,18 @@
 //   * every Rapid Review heading comes from the closed RAPID_HEADS vocabulary;
 //   * every trap tag comes from the closed TRAP_TAGS vocabulary;
 //   * MCQ and flashcard picks are in range, and the quick test and Final Sprint do not overlap;
-//   * no plan carries any free text of its own.
+//   * no plan carries any free text of its own;
+//   * every subject in survival-mode/index.js has a markdown file, and every file is listed.
 //
 // The last check is the important one: if a plan ever grows a string field that is not a
 // known label, this fails, so prose cannot be smuggled into Survival Mode without review.
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { lectureById, lectures, stripMarkup } from "../src/data/index.js";
 import { RAPID_HEADS, TRAP_TAGS, spreadIndices, survivalFor, survivalPlans } from "../src/data/survival/index.js";
 
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 const warn = [];
 const RAPID_SET = new Set(RAPID_HEADS);
@@ -120,6 +125,47 @@ for (const [id, plan] of Object.entries(survivalPlans)) {
 const missing = lectures.filter((l) => !survivalPlans[l.id]);
 for (const l of missing) warn.push(`${l.id}: no survival plan yet`);
 
+/* ---------- the subject index, its files, and whether they are still in sync ---------- */
+
+const { subjects } = await import(pathToFileURL(join(root, "survival-mode/index.js")).href);
+const seenSlug = new Set();
+const seenPath = new Set();
+
+for (const sub of subjects) {
+  for (const field of ["slug", "title", "path"]) if (!sub[field]) errors.push(`survival-mode/index.js: a subject is missing "${field}"`);
+  if (seenSlug.has(sub.slug)) errors.push(`survival-mode/index.js: duplicate slug "${sub.slug}"`);
+  if (seenPath.has(sub.path)) errors.push(`survival-mode/index.js: duplicate path "${sub.path}"`);
+  seenSlug.add(sub.slug);
+  seenPath.add(sub.path);
+  if (!sub.path.endsWith(".md")) errors.push(`${sub.slug}: path "${sub.path}" is not a .md file`);
+  if (sub.lectureId && !lectureById[sub.lectureId]) errors.push(`${sub.slug}: no lecture "${sub.lectureId}"`);
+
+  const abs = join(root, "survival-mode", sub.path);
+  if (!existsSync(abs)) {
+    errors.push(`${sub.slug}: survival-mode/${sub.path} does not exist — run npm run build:survival`);
+    continue;
+  }
+  const md = readFileSync(abs, "utf8");
+  if (!md.startsWith("# ")) errors.push(`${sub.slug}: summary does not open with a "# " title`);
+  // A markdown table whose rows do not match its header silently drops cells when rendered.
+  const lines = md.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i].startsWith("|") || !/^\|[\s:|-]*-[\s:|-]*\|?$/.test(lines[i + 1] || "")) continue;
+    const width = lines[i].split(/(?<!\\)\|/).length;
+    for (let j = i + 2; j < lines.length && lines[j].startsWith("|"); j++)
+      if (lines[j].split(/(?<!\\)\|/).length !== width) errors.push(`${sub.slug}: table row ${j + 1} has a different width from its header`);
+  }
+}
+
+// Every markdown file on disk should be registered, or it is dead weight nobody can reach.
+for (const file of readdirSync(join(root, "survival-mode"), { recursive: true, withFileTypes: true })) {
+  if (!file.name.endsWith(".md")) continue;
+  const rel = join(file.parentPath || file.path, file.name).slice(join(root, "survival-mode").length + 1).split("\\").join("/");
+  if (!seenPath.has(rel)) warn.push(`survival-mode/${rel} is not listed in survival-mode/index.js`);
+}
+
+for (const l of lectures) if (survivalPlans[l.id] && !subjects.some((sub) => sub.lectureId === l.id)) warn.push(`${l.id}: has a plan but no subject in survival-mode/index.js`);
+
 if (process.argv.includes("--report")) {
   for (const [id, plan] of Object.entries(survivalPlans)) {
     const s = survivalFor(id);
@@ -137,5 +183,7 @@ const refs = Object.keys(survivalPlans).reduce((n, id) => {
   const s = survivalFor(id);
   return n + s.rapid.reduce((m, g) => m + g.items.length, 0) + s.compare.length + s.traps.length;
 }, 0);
-console.log(`survival: ${planned}/${lectures.length} lectures · ${refs} lecture references · ${errors.length} errors · ${warn.length} warnings`);
+console.log(
+  `survival: ${planned}/${lectures.length} lectures · ${refs} lecture references · ${subjects.length} subjects · ${errors.length} errors · ${warn.length} warnings`,
+);
 process.exit(errors.length ? 1 : 0);

@@ -18,11 +18,10 @@ const empty = {
   // Qbank (previous-exam questions, kept apart from the lecture quizzes above so neither
   // skews the other's accuracy). answers: qId -> { correct, pick, at }; marks: qId -> flags.
   qbank: { answers: {}, bookmarks: {}, flagged: {}, sessions: [] },
-  // Survival Mode. Only what cannot be derived: which revision steps a student ticked off
-  // ("<lectureId>:<stepKey>" -> ts) and each lecture's best Final Sprint result. MCQ answers,
-  // weak topics and "questions I got wrong" all come from `answers` above, so the quick tests
-  // feed the same accuracy figures as the full lecture quizzes. The exam date lives in `plan`.
-  survival: { steps: {}, sprints: {} },
+  // Survival Mode. Only what cannot be derived: which subjects a student marked revised
+  // ("<lectureId>:read" -> ts). Scores and "questions I got wrong" come from `answers` above,
+  // so a subject's test and its full lecture quiz feed one set of figures.
+  survival: { steps: {} },
   settings: { theme: "system", fontScale: 1, readerScale: 1, sidebarCollapsed: false, showArabic: false, year: "", name: "", goals: { sections: 3, questions: 10, cards: 20 } },
 };
 
@@ -146,7 +145,7 @@ export function StoreProvider({ children }) {
 
   /* ---------- Survival Mode ---------- */
 
-  /** Tick a revision step off (or untick it): `lectureId` + one of SURVIVAL_STEPS. */
+  /** Mark a subject revised, or unmark it. */
   const survivalStep = useCallback((lectureId, step, done) => {
     setState((s) => {
       const key = `${lectureId}:${step}`;
@@ -154,17 +153,8 @@ export function StoreProvider({ children }) {
       const want = done ?? !steps[key];
       if (!want) delete steps[key];
       else steps[key] = Date.now();
-      // Ticking a step is study, so it keeps the streak honest; unticking is just a correction.
+      // Marking a subject revised is study, so it keeps the streak honest; unmarking is a correction.
       return { ...s, days: want ? touchDay(s) : s.days, survival: { ...s.survival, steps } };
-    });
-  }, []);
-
-  /** Record a Final Sprint result, keeping the best score for the lecture. */
-  const survivalSprint = useCallback((lectureId, score, total) => {
-    setState((s) => {
-      const prev = s.survival.sprints[lectureId];
-      const best = prev && prev.score / prev.total >= score / total ? prev : { score, total, at: Date.now() };
-      return { ...s, survival: { ...s.survival, sprints: { ...s.survival.sprints, [lectureId]: best } } };
     });
   }, []);
 
@@ -187,8 +177,8 @@ export function StoreProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ state, markSection, recordAnswer, recordSession, rateCard, setSetting, resetProgress, setPlan, importData, qbankAnswer, qbankMark, qbankSession, qbankResetAnswers, survivalStep, survivalSprint }),
-    [state, markSection, recordAnswer, recordSession, rateCard, setSetting, resetProgress, setPlan, importData, qbankAnswer, qbankMark, qbankSession, qbankResetAnswers, survivalStep, survivalSprint],
+    () => ({ state, markSection, recordAnswer, recordSession, rateCard, setSetting, resetProgress, setPlan, importData, qbankAnswer, qbankMark, qbankSession, qbankResetAnswers, survivalStep }),
+    [state, markSection, recordAnswer, recordSession, rateCard, setSetting, resetProgress, setPlan, importData, qbankAnswer, qbankMark, qbankSession, qbankResetAnswers, survivalStep],
   );
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

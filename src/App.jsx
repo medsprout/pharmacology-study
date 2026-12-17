@@ -15,7 +15,7 @@ const pages = {
   QuestionBank: () => import("./pages/QuestionBank.jsx"),
   Planner: () => import("./pages/Planner.jsx"),
   Survival: () => import("./pages/Survival.jsx"),
-  SurvivalLecture: () => import("./pages/SurvivalLecture.jsx"),
+  SurvivalSubject: () => import("./pages/SurvivalSubject.jsx"),
   Profile: () => import("./pages/Profile.jsx"),
   Plans: () => import("./pages/Plans.jsx"),
 };
@@ -28,7 +28,7 @@ const Subject = lazy(pages.Subject);
 const QuestionBank = lazy(pages.QuestionBank);
 const Planner = lazy(pages.Planner);
 const Survival = lazy(pages.Survival);
-const SurvivalLecture = lazy(pages.SurvivalLecture);
+const SurvivalSubject = lazy(pages.SurvivalSubject);
 const Profile = lazy(pages.Profile);
 const Plans = lazy(pages.Plans);
 if (typeof window !== "undefined") {
@@ -70,7 +70,7 @@ export default function App() {
           <Route path="/lecture/:id" element={<Lecture />} />
           <Route path="/lecture/:id/:tab" element={<Lecture />} />
           <Route path="/survival" element={<Survival />} />
-          <Route path="/survival/:id" element={<SurvivalLecture />} />
+          <Route path="/survival/:slug" element={<SurvivalSubject />} />
           <Route path="/flashcards" element={<FlashcardsPage />} />
           <Route path="/questions" element={<QuestionBank />} />
           <Route path="/qbank" element={<Qbank />} />

@@ -19,9 +19,9 @@ const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 const QBANK_ID = /^(murtadha|reyadh|kamal|hayder)-q\d{3}$/;
 const QBANK_MODES = ["practice", "exam"];
 const MAX_QBANK = 2000;
-// Survival Mode steps, kept in step with SURVIVAL_STEPS in src/data/survival/index.js. Listed
-// here rather than imported so this file stays free of the survival plans on first load.
-const SURVIVAL_STEPS = new Set(["rapid", "mustKnow", "compare", "traps", "recall", "mcq", "sprint"]);
+// Survival Mode keeps one flag per subject. The older per-step keys are still accepted so a
+// student who used the first version of Survival Mode does not have that progress wiped.
+const SURVIVAL_STEPS = new Set(["read", "rapid", "mustKnow", "compare", "traps", "recall", "mcq", "sprint"]);
 const MAX_SURVIVAL = 500;
 const THEMES = new Set(["light", "dark", "system"]);
 const KINDS = new Set(["read", "cards", "quiz"]);
@@ -111,18 +111,11 @@ export function sanitizeState(raw, empty) {
   }
 
   if (isObj(d.survival)) {
-    // Step keys are "<lectureId>:<step>"; both halves are checked against the real course,
-    // so a hand-edited key cannot create a lecture or a step that does not exist.
+    // Keys are "<lectureId>:<step>"; both halves are checked against the real course, so a
+    // hand-edited key cannot create a lecture or a step that does not exist.
     for (const key of own(d.survival.steps).slice(0, MAX_SURVIVAL)) {
       const [lectureId, step] = key.split(":");
       if (LECTURE_IDS.has(lectureId) && SURVIVAL_STEPS.has(step)) out.survival.steps[key] = ts(d.survival.steps[key]) || 0;
-    }
-    for (const id of own(d.survival.sprints).slice(0, MAX_SURVIVAL)) {
-      const r = d.survival.sprints[id];
-      if (!LECTURE_IDS.has(id) || !isObj(r)) continue;
-      const total = int(r.total, 1, 100, 0);
-      const score = int(r.score, 0, 100, 0);
-      if (total && score <= total) out.survival.sprints[id] = { score, total, at: ts(r.at) || 0 };
     }
   }
 

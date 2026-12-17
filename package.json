@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/licenses.mjs && vite build",
+    "build:survival": "node scripts/build-survival-md.mjs",
     "lint": "oxlint",
     "test:responsive": "node scripts/responsive-audit.mjs",
     "preview": "vite preview",

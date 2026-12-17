@@ -1,8 +1,8 @@
-import { allFlashcards, allMcqs, lectureById, lectures } from "../index.js";
+import { allFlashcards, allMcqs, lectureById } from "../index.js";
 import plans from "./plans.js";
 
 /**
- * Survival Mode: a condensed, exam-night view of a lecture.
+ * The source the Survival Mode summaries are generated from.
  *
  * The rule that shapes this whole module: Survival Mode never stores its own medical prose.
  * A plan is a list of *references* into the lecture the student is already reading —
@@ -10,8 +10,9 @@ import plans from "./plans.js";
  * the lecture's own flashcards and MCQs. Everything a student reads here is therefore the
  * lecture's own wording, rendered by the same block components as the full notes.
  *
- * That gives three things the brief asked for at once: nothing is fabricated, nothing is
- * duplicated, and a lecture edit flows straight through to its survival view.
+ * scripts/build-survival-md.mjs turns what `survivalFor` returns into the markdown under
+ * survival-mode/, which is what the app actually renders. Keeping the references here means a
+ * summary is never hand-written: regenerate it and it matches its lecture again.
  */
 
 /** Headings allowed above a group of Rapid Review references. Labels only — never claims. */
@@ -93,22 +94,5 @@ export function survivalFor(lectureId) {
     sprintMcq: pick(mcqs, plan.sprintMcq),
   };
 }
-
-/** The parts a student can tick off, in the order they are studied. Used for progress. */
-export const SURVIVAL_STEPS = [
-  { key: "rapid", label: "Rapid Review", blurb: "The high-yield cut of the lecture." },
-  { key: "mustKnow", label: "Must-Know Facts", blurb: "The lecture's own key points." },
-  { key: "compare", label: "Drug Comparisons", blurb: "Side by side, where students mix them up." },
-  { key: "traps", label: "Exam Traps", blurb: "The distinctions questions are built on." },
-  { key: "recall", label: "Active Recall", blurb: "Answer before you reveal." },
-  { key: "mcq", label: "Quick MCQ Test", blurb: "Apply it, then see why." },
-];
-
-export const survivalLectures = lectures.filter((l) => plans[l.id]);
-export const hasSurvival = (lectureId) => Boolean(plans[lectureId]);
-export const SURVIVAL_TOTAL = survivalLectures.length;
-
-/** Total minutes to revise everything, for the dashboard's "time needed" figure. */
-export const SURVIVAL_MINUTES = survivalLectures.reduce((n, l) => n + (plans[l.id].minutes || 0), 0);
 
 export { plans as survivalPlans };
